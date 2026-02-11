@@ -1,0 +1,175 @@
+package com.dlz.boot.app.sys.system.service.impl;
+
+import com.dlz.boot.app.sys.auth.aspect.RoleConstant;
+import com.dlz.boot.app.sys.system.entity.Role;
+import com.dlz.boot.app.sys.system.entity.RoleMenu;
+import com.dlz.boot.app.sys.system.entity.RoleScope;
+import com.dlz.boot.app.sys.system.service.IRoleService;
+import com.dlz.boot.app.sys.system.vo.RoleVO;
+import com.dlz.boot.app.sys.system.wrapper.RoleWrapper;
+import com.dlz.boot.comm.constant.Const;
+import com.dlz.boot.comm.utils.Func;
+import com.dlz.boot.core.secure.utils.AuthUtil;
+import com.dlz.comm.exception.ValidateException;
+import com.dlz.comm.util.StringUtils;
+import com.dlz.comm.util.ValUtil;
+import com.dlz.comm.util.tree.TreeComm;
+import com.dlz.comm.util.tree.TreeUtil;
+import com.dlz.framework.db.modal.DB;
+import com.dlz.framework.db.modal.para.WrapperQuery;
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.validation.annotation.Validated;
+
+import javax.validation.constraints.NotEmpty;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static com.dlz.boot.comm.constant.Const.DlzConstant.API_SCOPE_CATEGORY;
+import static com.dlz.boot.comm.constant.Const.DlzConstant.DATA_SCOPE_CATEGORY;
+
+/**
+ * 服务实现类
+ *
+ * @author dk
+ */
+@Service
+@Validated
+@AllArgsConstructor
+public class RoleServiceImpl implements IRoleService {
+
+
+	@Override
+	public List<TreeComm> tree() {
+		List<String> userRole = AuthUtil.getUserRole();
+		String excludeRole = null;
+		if (!userRole.contains(RoleConstant.ADMINISTRATOR)) {
+			excludeRole = RoleConstant.ADMINISTRATOR;
+		}
+		return TreeUtil.toTree(DB.sqlSelect("key.role.list").addPara("excludeRole", excludeRole).queryList(TreeComm.class));
+	}
+
+	@Override
+	@Transactional(rollbackFor = Exception.class)
+	public boolean grant(@NotEmpty List<Long> roleIds, List<Long> menuIds, List<Long> dataScopeIds, List<Long> apiScopeIds) {
+		return grantRoleMenu(roleIds, menuIds) && grantDataScope(roleIds, dataScopeIds) && grantApiScope(roleIds, apiScopeIds);
+	}
+
+	private boolean grantRoleMenu(List<Long> roleIds, List<Long> menuIds) {
+		// 防止越权配置管理员角色
+		long adminCount = DB.query(Role.class).eq(Role::getRoleAlias, RoleConstant.ADMINISTRATOR).in(Role::getId, roleIds).count();
+		if (!AuthUtil.isAdministrator() && adminCount > 0) {
+			throw new ValidateException("无权配置管理员角色!");
+		}
+		// 删除角色配置的菜单集合
+		DB.delete(RoleMenu.class).in(RoleMenu::getRoleId, roleIds).excute();
+		// 组装配置
+		List<RoleMenu> roleMenus = new ArrayList<>();
+		roleIds.forEach(roleId -> menuIds.forEach(menuId -> {
+			RoleMenu roleMenu = new RoleMenu();
+			roleMenu.setRoleId(roleId);
+			roleMenu.setMenuId(menuId);
+			roleMenus.add(roleMenu);
+		}));
+		// 新增配置
+		DB.saveBatch(roleMenus);
+		// 递归设置下属角色菜单集合
+		recursionRoleMenu(roleIds, menuIds);
+		return true;
+	}
+
+	private void recursionRoleMenu(List<Long> roleIds, List<Long> menuIds) {
+		roleIds.forEach(roleId -> DB.query(Role.class).eq(Role::getParentId, roleId).queryBeanList().forEach(role -> {
+			List<RoleMenu> roleMenuList = DB.query(RoleMenu.class).eq(RoleMenu::getRoleId, role.getId()).queryBeanList();
+			// 子节点过滤出父节点删除的菜单集合
+			List<Long> collectRoleMenuIds = roleMenuList.stream().map(RoleMenu::getMenuId).filter(menuId -> !menuIds.contains(menuId)).collect(Collectors.toList());
+			if (collectRoleMenuIds.size() > 0) {
+				// 删除子节点权限外的菜单集合
+				DB.delete(RoleMenu.class).eq(RoleMenu::getRoleId, role.getId()).in(RoleMenu::getMenuId, collectRoleMenuIds).excute();
+				// 递归设置下属角色菜单集合
+				recursionRoleMenu(Collections.singletonList(role.getId()), menuIds);
+			}
+		}));
+	}
+
+	private boolean grantDataScope(List<Long> roleIds, List<Long> dataScopeIds) {
+		// 删除角色配置的数据权限集合
+		DB.delete(RoleScope.class).eq(RoleScope::getScopeCategory, DATA_SCOPE_CATEGORY).in(RoleScope::getRoleId, roleIds).excute();
+		// 组装配置
+		List<RoleScope> roleDataScopes = new ArrayList<>();
+		roleIds.forEach(roleId -> dataScopeIds.forEach(scopeId -> {
+			RoleScope roleScope = new RoleScope();
+			roleScope.setScopeCategory(DATA_SCOPE_CATEGORY);
+			roleScope.setRoleId(roleId);
+			roleScope.setScopeId(scopeId);
+			roleDataScopes.add(roleScope);
+		}));
+		// 新增配置
+		DB.saveBatch(roleDataScopes);
+		return true;
+	}
+
+	private boolean grantApiScope(List<Long> roleIds, List<Long> apiScopeIds) {
+		// 删除角色配置的接口权限集合
+		DB.delete(RoleScope.class).eq(RoleScope::getScopeCategory, API_SCOPE_CATEGORY).in(RoleScope::getRoleId, roleIds).excute();
+		// 组装配置
+		List<RoleScope> roleApiScopes = new ArrayList<>();
+		roleIds.forEach(roleId -> apiScopeIds.forEach(scopeId -> {
+			RoleScope roleScope = new RoleScope();
+			roleScope.setScopeCategory(API_SCOPE_CATEGORY);
+			roleScope.setScopeId(scopeId);
+			roleScope.setRoleId(roleId);
+			roleApiScopes.add(roleScope);
+		}));
+		// 新增配置
+		DB.saveBatch(roleApiScopes);
+		return true;
+	}
+
+
+
+	@Override
+	public boolean submit(Role role) {
+		if (!AuthUtil.isAdministrator()) {
+			if (ValUtil.toStr(role.getRoleAlias()).equals(RoleConstant.ADMINISTRATOR)) {
+				throw new ValidateException("无权限创建超管角色！");
+			}
+		}
+		if (StringUtils.isEmpty(role.getParentId())) {
+			role.setParentId(Const.DlzConstant.TOP_PARENT_ID);
+		}
+		if (role.getParentId() > 0) {
+//			Role parent = DB.getById(Role.class,role.getParentId());
+			if (ValUtil.toLongZero(role.getParentId()) == ValUtil.toLongZero(role.getId())) {
+				throw new ValidateException("父节点不可选择自身!");
+			}
+		}
+		role.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
+		return DB.insertOrUpdate(role)>0;
+	}
+
+	@Override
+	public List<RoleVO> search(String roleName, Long parentId) {
+		final WrapperQuery<Role> query = DB.query(Role.class);
+		if (StringUtils.isNotEmpty(roleName)) {
+			query.lk(Role::getRoleName, roleName);
+		}
+		if (StringUtils.isNotEmpty(parentId) && parentId > 0L) {
+			query.eq(Role::getParentId, parentId);
+		}
+		return RoleWrapper.build().listNodeVO(query.queryBeanList());
+	}
+
+	@Override
+	public boolean removeRole(String ids) {
+		int cnt = DB.query(Role.class).in(Role::getParentId, Func.toLongList(ids)).count();
+		if (cnt > 0) {
+			throw new ValidateException("请先删除子节点!");
+		}
+		return DB.removeByIds(Role.class,ids)>0;
+	}
+
+}

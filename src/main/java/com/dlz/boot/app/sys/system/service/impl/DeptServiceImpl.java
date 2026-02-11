@@ -1,0 +1,141 @@
+package com.dlz.boot.app.sys.system.service.impl;
+
+import com.dlz.boot.app.sys.system.cache.SysCache;
+import com.dlz.boot.app.sys.system.entity.Dept;
+import com.dlz.boot.app.sys.system.service.IDeptService;
+import com.dlz.boot.app.sys.system.vo.DeptVO;
+import com.dlz.boot.app.sys.system.wrapper.DeptWrapper;
+import com.dlz.boot.comm.constant.Const;
+import com.dlz.boot.comm.utils.Func;
+import com.dlz.boot.core.secure.utils.AuthUtil;
+import com.dlz.comm.consts.Str;
+import com.dlz.comm.exception.ValidateException;
+import com.dlz.comm.util.StringUtils;
+import com.dlz.comm.util.ValUtil;
+import com.dlz.comm.util.tree.TreeComm;
+import com.dlz.comm.util.tree.TreeUtil;
+import com.dlz.framework.db.modal.DB;
+import com.dlz.framework.db.modal.para.WrapperQuery;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+/**
+ * 服务实现类
+ *
+ * @author dk
+ */
+@Service
+public class DeptServiceImpl implements IDeptService {
+	private static final String PARENT_ID = "parentId";
+
+	@Override
+	public List<DeptVO> lazyList(Long parentId, Map<String, Object> param) {
+		// 判断点击搜索但是没有查询条件的情况
+		if (StringUtils.isEmpty(param.get(PARENT_ID)) && param.size() == 1) {
+			parentId = 0L;
+		}
+		// 判断数据权限控制,非超管角色只可看到本级及以下数据
+		if (ValUtil.toLongZero(parentId) == 0L && !AuthUtil.isAdministrator()) {
+			Long deptId = Func.firstLong(AuthUtil.getDeptId());
+			Dept dept = SysCache.getDept(deptId);
+			if (dept.getParentId() != 0) {
+				parentId = dept.getParentId();
+			}
+		}
+		// 判断点击搜索带有查询条件的情况
+		if (StringUtils.isEmpty(param.get(PARENT_ID)) && param.size() > 1 && ValUtil.toLongZero(parentId) == 0L) {
+			parentId = null;
+		}
+		return DB.sqlSelect("key.dept.lazyList")
+				.addPara("parentId", parentId)
+				.addParas(param)
+				.queryList(DeptVO.class);
+	}
+
+	@Override
+	public List<TreeComm> tree() {
+		return TreeUtil.toTree(DB.sqlSelect("key.dept.tree").queryList(TreeComm.class));
+	}
+
+	@Override
+	public List<TreeComm> lazyTree(Long parentId) {
+		return TreeUtil.toTree(DB.sqlSelect("key.dept.lazyTree").addPara("parentId", parentId).queryList(TreeComm.class));
+	}
+
+	@Override
+	public String getDeptIds(String deptNames) {
+		List<Dept> deptList = DB.query(Dept.class).in(Dept::getDeptName, Func.toStrList(deptNames)).queryBeanList();
+		if (deptList != null && deptList.size() > 0) {
+			return deptList.stream().map(dept -> ValUtil.toStr(dept.getId())).distinct().collect(Collectors.joining(","));
+		}
+		return null;
+	}
+
+	@Override
+	public String getDeptIdsByFuzzy(String deptNames) {
+		final WrapperQuery<Dept> queryWrapper = DB.query(Dept.class);
+		queryWrapper.or(wrapper -> {
+			List<String> names = Func.toStrList(deptNames);
+			names.forEach(name -> wrapper.lk(Dept::getDeptName, name));
+		});
+		List<Dept> deptList = queryWrapper.queryBeanList();
+		if (deptList != null && deptList.size() > 0) {
+			return deptList.stream().map(dept -> ValUtil.toStr(dept.getId())).distinct().collect(Collectors.joining(","));
+		}
+		return null;
+	}
+
+	@Override
+	public List<String> getDeptNames(String deptIds) {
+		return DB.select(Dept.class,Dept::getDeptName).in(Dept::getId, deptIds).queryStrList();
+	}
+
+	@Override
+	public List<Dept> getDeptChild(Long deptId) {
+		return DB.query(Dept.class).lk(Dept::getAncestors, deptId).queryBeanList();
+	}
+
+	@Override
+	public boolean removeDept(String ids) {
+		int cnt = DB.query(Dept.class).in(Dept::getParentId, ids).count();
+		if (cnt > 0) {
+			throw new ValidateException("请先删除子节点!");
+		}
+		return DB.removeByIds(Dept.class,ids)>0;
+	}
+
+	@Override
+	public boolean submit(Dept dept) {
+		if (StringUtils.isEmpty(dept.getParentId())) {
+			dept.setParentId(Const.DlzConstant.TOP_PARENT_ID);
+			dept.setAncestors(String.valueOf(Const.DlzConstant.TOP_PARENT_ID));
+		}
+		if (dept.getParentId() > 0) {
+			Dept parent = DB.getById(Dept.class,dept.getParentId());
+			if (ValUtil.toLongZero(dept.getParentId()) == ValUtil.toLongZero(dept.getId())) {
+				throw new ValidateException("父节点不可选择自身!");
+			}
+			String ancestors = parent.getAncestors() +  Str.COMMA + dept.getParentId();
+			dept.setAncestors(ancestors);
+		}
+		dept.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
+		return DB.insertOrUpdate(dept)>0;
+	}
+
+	@Override
+	public List<DeptVO> search(String deptName, Long parentId) {
+		final WrapperQuery<Dept> queryWrapper = DB.query(Dept.class);
+		if (StringUtils.isNotEmpty(deptName)) {
+			queryWrapper.lk(Dept::getDeptName, deptName);
+		}
+		if (StringUtils.isNotEmpty(parentId) && parentId > 0L) {
+			queryWrapper.eq(Dept::getParentId, parentId);
+		}
+		List<Dept> deptList = queryWrapper.queryBeanList();
+		return DeptWrapper.build().listNodeVO(deptList);
+	}
+
+}

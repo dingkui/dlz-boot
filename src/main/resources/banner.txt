@@ -1,0 +1,7 @@
+${AnsiColor.BRIGHT_RED}APP  ：${spring.application.name}(${spring.profiles.active}) Spring Boot: ${spring-boot.version}
+${AnsiColor.BRIGHT_GREEN}URL  : http://127.0.0.1:${server.port}${server.servlet.context-path:/doc.html}
+DB   : ${spring.datasource.username}/******@${spring.datasource.url}
+REDIS: ***@${spring.redis.host}:${spring.redis.port}/${spring.redis.database}
+swagger：${dlz.boot.swagger.enable} knife4j：${knife4j.enable}
+ga: ${dlz.boot.ga.enable} host:${dlz.boot.ga.host} apply-sites:${dlz.boot.ga.apply-sites}
+log: ${logging.config} root:${dlz.boot.log.root} fw：${dlz.boot.log.fw} app：${dlz.boot.log.app} error-log：${dlz.boot.log.error-log}${AnsiColor.DEFAULT}

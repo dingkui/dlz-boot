@@ -1,0 +1,15 @@
+#dlz配置
+dlz:
+  db:
+    helper:
+      auto-update: false
+      package-name: com.dlz.boot.app.test
+    log:
+      show-caller: true
+      show-run-sql: false
+      show-result: false
+    blob-charsetname: GBK
+    use-db-sql: false
+    dbtype: mysql
+  cache:
+    cache-class: com.dlz.framework.redis.service.impl.CacheRedisJsonKey
