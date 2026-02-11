@@ -11,14 +11,14 @@ import com.dlz.comm.util.FileUtil;
 import com.dlz.comm.util.JacksonUtil;
 import com.dlz.comm.util.StringUtils;
 import com.dlz.comm.util.VAL;
-import com.dlz.framework.db.helper.bean.ColumnInfo;
-import com.dlz.framework.db.helper.bean.TableInfo;
-import com.dlz.framework.db.helper.support.SqlHelper;
-import com.dlz.framework.db.holder.DBHolder;
-import com.dlz.framework.db.modal.DB;
-import com.dlz.framework.db.modal.para.WrapperQuery;
-import com.dlz.framework.db.util.DbConvertUtil;
-import com.dlz.framework.holder.SpringHolder;
+import com.dlz.db.helper.bean.ColumnInfo;
+import com.dlz.db.helper.bean.TableInfo;
+import com.dlz.db.helper.support.SqlHelper;
+import com.dlz.db.holder.DBHolder;
+import com.dlz.db.modal.DB;
+import com.dlz.db.modal.wrapper.PojoQuery;
+import com.dlz.db.util.DbConvertUtil;
+import com.dlz.spring.holder.SpringHolder;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
@@ -53,13 +53,13 @@ public class CodeController extends BaseGeController {
     @ApiOperationSupport(order = 5)
     @ApiOperation(value = "复制", notes = "传入id")
     public R<Long> copy(@ApiParam(value = "主键", required = true) @RequestParam Long id) {
-        Code code = WrapperQuery.wrapper(Code.class).eq(Code::getId, id).queryBean();
+        Code code = PojoQuery.wrapper(Code.class).eq(Code::getId, id).queryBean();
         code.setId(null);
         code.setCodeName(code.getCodeName() + "-copy");
         code.setColumns(null);
         code.setTablePrefix(null);
         code.setName(null);
-        return R.data(DB.insert(code).insertWithAutoKey());
+        return R.data(DB.Pojo.insert(code).insertWithAutoKey());
     }
 
     /**
@@ -77,7 +77,7 @@ public class CodeController extends BaseGeController {
         ops.add(VAL.of("edit", "编辑", "eicon el-icon-edit"));
         ops.add(VAL.of("delete", "删除", "eicon el-icon-delete"));
 
-        WrapperQuery.wrapper(Code.class).in(Code::getId, ids).queryBeanList().forEach(code -> {
+        PojoQuery.wrapper(Code.class).in(Code::getId, ids).queryBeanList().forEach(code -> {
             TableInfo tableInfo = sqlHelper.getTableInfo(code.getTableName());
             String tableName = tableInfo.getTableName();
             String serviceName = code.getServiceName();
@@ -160,12 +160,12 @@ public class CodeController extends BaseGeController {
             //3.gen menu
             save(() -> true,
                     () -> {
-                        Long menuId = DB.select(Menu.class, Menu::getId)
+                        Long menuId = DB.Pojo.select(Menu.class).columns(Menu::getId)
                                 .eq(Menu::getCode, beanName)
                                 .eq(Menu::getIsDeleted, 0)
                                 .queryLong();
                         if(menuId==null){
-                            Long menuIdTop = DB.select(Menu.class, Menu::getId)
+                            Long menuIdTop = DB.Pojo.select(Menu.class).columns(Menu::getId)
                                     .eq(Menu::getCode, serviceName)
                                     .eq(Menu::getIsDeleted, 0)
                                     .queryLong();
@@ -184,12 +184,12 @@ public class CodeController extends BaseGeController {
                             menu.setAction(0);
                             menu.setIsOpen(1);
                             menu.setIsDeleted(0);
-                            DB.insert(menu).excute();
+                            DB.Pojo.insert(menu).execute();
                             menuId = menu.getId();
                         }
                         for (int i = 0; i < ops.size(); i++) {
                             VAL.VAL3<String, String, String> op = ops.get(i);
-                            Long subMenuId = DB.select(Menu.class, Menu::getId)
+                            Long subMenuId = DB.Pojo.select(Menu.class).columns(Menu::getId)
                                     .eq(Menu::getCode, beanName + "_" + op.v1)
                                     .eq(Menu::getParentId, menuId)
                                     .eq(Menu::getIsDeleted, 0)
@@ -208,10 +208,10 @@ public class CodeController extends BaseGeController {
                                 opMenu.setAction(2);
                                 opMenu.setIsOpen(1);
                                 opMenu.setIsDeleted(0);
-                                DB.insert(opMenu).insertWithAutoKey();
+                                DB.Pojo.insert(opMenu).insertWithAutoKey();
                             }
                         }
-                        DB.delete(Menu.class).eq(Menu::getCode, beanName).eq(Menu::getIsDeleted, 1).excute();
+                        DB.Pojo.delete(Menu.class).eq(Menu::getCode, beanName).eq(Menu::getIsDeleted, 1).execute();
                         return true;
                     }
             );
@@ -220,12 +220,12 @@ public class CodeController extends BaseGeController {
                 String option = getTpl("option");
                 option = option.replaceAll("#column#", columnsStr);
 //                option = JsonFormatter.formatJSON(option);
-                int excute = DB.update(Code.class).eq(Code::getId, code.getId())
+                int execute = DB.Pojo.update(Code.class).eq(Code::getId, code.getId())
                         .set(Code::getOptions, option)
                         .set(Code::getName, beanName)
                         .set(Code::getTablePrefix, tablePrefix)
-                        .excute();
-                return excute > 0;
+                        .execute();
+                return execute > 0;
             });
         });
         return R.success("代码生成成功");

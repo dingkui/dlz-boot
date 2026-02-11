@@ -2,12 +2,11 @@ package com.dlz.boot.app.sys.ge.controller;
 
 import com.dlz.boot.app.sys.auth.aspect.AuthFun;
 import com.dlz.boot.comm.api.R;
-import com.dlz.comm.cache.CacheUtil;
 import com.dlz.comm.json.JSONMap;
-import com.dlz.framework.db.modal.para.SqlKeyExcute;
-import com.dlz.framework.db.modal.para.SqlKeyQuery;
-import com.dlz.framework.db.modal.result.Page;
-import com.dlz.framework.db.modal.result.ResultMap;
+import com.dlz.db.modal.result.Page;
+import com.dlz.db.modal.result.ResultMap;
+import com.dlz.db.modal.wrapper.SqlExecute;
+import com.dlz.db.modal.wrapper.SqlQuery;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
@@ -74,10 +73,10 @@ public class GeController extends BaseGeController {
     }
 
 
-    private SqlKeyQuery getParaMap(String key, JSONMap paras, Page page) {
+    private SqlQuery getParaMap(String key, JSONMap paras, Page page) {
         AuthFun.checkSqlPermision(key);
         String sqlKey = "key." + key;
-        SqlKeyQuery paraMap = new SqlKeyQuery(sqlKey);
+        SqlQuery paraMap = new SqlQuery(sqlKey);
         if (paras != null) {
             paraMap.addParas(paras);
         }
@@ -87,10 +86,10 @@ public class GeController extends BaseGeController {
         return paraMap;
     }
 
-    private SqlKeyExcute getParaMap(String key, JSONMap paras) {
+    private SqlExecute getParaMap(String key, JSONMap paras) {
         AuthFun.checkSqlPermision(key);
         String sqlKey = "key." + key;
-        SqlKeyExcute paraMap = new SqlKeyExcute(sqlKey);
+        SqlExecute paraMap = new SqlExecute(sqlKey);
         if (paras != null) {
             paraMap.addParas(paras);
         }
@@ -101,24 +100,24 @@ public class GeController extends BaseGeController {
     @ApiOperationSupport(order = 6)
     @ApiOperation(value = "执行sql查询-列表")
     public R<List<ResultMap>> keyList(@PathVariable String key, @RequestBody QueryDto query) {
-        return R.data(commService.getMapList(getParaMap(key, query.param, query.page)));
+        return R.data(getParaMap(key, query.param, query.page).queryList());
     }
     @PostMapping("/one/{key}")
     @ApiOperationSupport(order = 7)
     @ApiOperation(value = "执行sql查询-单条")
     public R<ResultMap> keyOne(@PathVariable String key, @RequestBody QueryDto query) {
-        return R.data(commService.getMap(getParaMap(key, query.param, query.page)));
+        return R.data(getParaMap(key, query.param, query.page).queryOne());
     }
     @PostMapping("/page/{key}")
     @ApiOperationSupport(order = 8)
     @ApiOperation(value = "执行sql查询-分页")
     public R<Page<ResultMap>> keyPage(@PathVariable String key, @RequestBody QueryDto query) {
-        return R.data(commService.getPage(getParaMap(key, query.param, query.page)));
+        return R.data(getParaMap(key, query.param, query.page).queryPage());
     }
     @PostMapping("/do/{key}")
     @ApiOperationSupport(order = 9)
     @ApiOperation(value = "执行sql数据库更新")
-    public R<Integer> excute(@PathVariable String key, @RequestBody JSONMap para) {
-        return R.data(commService.excute(getParaMap(key, para)));
+    public R<Integer> execute(@PathVariable String key, @RequestBody JSONMap para) {
+        return R.data(getParaMap(key, para).execute());
     }
 }

@@ -1,6 +1,6 @@
 package com.dlz.boot.comm.util;
 
-import com.dlz.framework.holder.SpringHolder;
+import com.dlz.spring.holder.SpringHolder;
 import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
 

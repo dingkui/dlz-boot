@@ -5,7 +5,7 @@ import com.dlz.boot.core.launch.props.DlzProperties;
 import com.dlz.boot.core.launch.server.ServerInfo;
 import com.dlz.boot.core.log.model.LogApi;
 import com.dlz.boot.core.log.utils.LogAbstractUtil;
-import com.dlz.framework.db.modal.DB;
+import com.dlz.db.modal.DB;
 import lombok.AllArgsConstructor;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.annotation.Order;
@@ -32,7 +32,7 @@ public class ApiLogListener {
 		Map<String, Object> source = (Map<String, Object>) event.getSource();
 		LogApi logApi = (LogApi) source.get(Const.LogEvent.EVENT_LOG);
 		LogAbstractUtil.addOtherInfoToLog(logApi, dlzProperties, serverInfo);
-		DB.insert(logApi).excute();
+		DB.Pojo.insert(logApi).execute();
 	}
 
 }

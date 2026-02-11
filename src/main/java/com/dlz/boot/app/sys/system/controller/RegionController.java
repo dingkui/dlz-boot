@@ -12,8 +12,8 @@ import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.boot.core.excel.util.ExcelUtil;
 import com.dlz.comm.util.DateUtil;
-import com.dlz.framework.db.modal.DB;
-import com.dlz.framework.db.modal.result.Page;
+import com.dlz.db.modal.DB;
+import com.dlz.db.modal.result.Page;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
@@ -47,7 +47,7 @@ public class RegionController extends BaseController {
 	@ApiOperationSupport(order = 1)
 	@ApiOperation(value = "详情", notes = "传入region")
 	public R<RegionVO> detail(Region region) {
-		return R.data(RegionWrapper.build().entityVO(DB.getById(Region.class,region.getCode(),"code")));
+		return R.data(RegionWrapper.build().entityVO(DB.Pojo.getById(Region.class,region.getCode(),"code")));
 	}
 
 	/**
@@ -71,7 +71,7 @@ public class RegionController extends BaseController {
 	@ApiOperationSupport(order = 3)
 	@ApiOperation(value = "懒加载列表", notes = "传入menu")
 	public R<List<RegionVO>> lazyList(String parentCode, @ApiIgnore @RequestParam Map<String, Object> menu) {
-		List<RegionVO> list = DB.sqlSelect("key.region.lazyList")
+		List<RegionVO> list = DB.Sql.select("key.region.lazyList")
 				.addParas(menu)
 				.addPara("parentCode", parentCode)
 				.queryList(RegionVO.class);
@@ -89,7 +89,7 @@ public class RegionController extends BaseController {
 	@ApiOperationSupport(order = 4)
 	@ApiOperation(value = "懒加载列表", notes = "传入menu")
 	public R<List<RegionVO>> lazyTree(String parentCode, @ApiIgnore @RequestParam Map<String, Object> menu) {
-		List<RegionVO> list = DB.sqlSelect("key.region.lazyTree")
+		List<RegionVO> list = DB.Sql.select("key.region.lazyTree")
 				.addParas(menu)
 				.addPara("parentCode", parentCode)
 				.queryList(RegionVO.class);
@@ -103,7 +103,7 @@ public class RegionController extends BaseController {
 	@ApiOperationSupport(order = 5)
 	@ApiOperation(value = "新增", notes = "传入region")
 	public R save(@Valid @RequestBody Region region) {
-		return R.status(DB.insertOrUpdate(region,"code")>0);
+		return R.status(DB.Pojo.insertOrUpdate(region,"code")>0);
 	}
 
 	/**
@@ -113,7 +113,7 @@ public class RegionController extends BaseController {
 	@ApiOperationSupport(order = 6)
 	@ApiOperation(value = "修改", notes = "传入region")
 	public R update(@Valid @RequestBody Region region) {
-		return R.status(DB.updateById(region,"code")>0);
+		return R.status(DB.Pojo.updateById(region,"code")>0);
 	}
 
 	/**
@@ -144,7 +144,7 @@ public class RegionController extends BaseController {
 	@ApiOperationSupport(order = 9)
 	@ApiOperation(value = "下拉数据源", notes = "传入tenant")
 	public R<List<Region>> select(@RequestParam(required = false, defaultValue = "00") String code) {
-		List<Region> list = DB.query(Region.class).eq(Region::getParentCode, code).queryBeanList();
+		List<Region> list = DB.Pojo.select(Region.class).eq(Region::getParentCode, code).queryBeanList();
 		return R.data(list);
 	}
 
@@ -167,7 +167,7 @@ public class RegionController extends BaseController {
 	@ApiOperationSupport(order = 11)
 	@ApiOperation(value = "导出行政区划", notes = "传入user")
 	public void exportRegion(@ApiIgnore @RequestParam Map<String, Object> region, HttpServletResponse response) {
-		List<RegionExcel> list = DB.query(Region.class).auto(region).queryList(RegionExcel.class);
+		List<RegionExcel> list = DB.Pojo.select(Region.class).auto(region).queryList(RegionExcel.class);
 		ExcelUtil.export(response, "行政区划数据" + DateUtil.DATETIME_MINI.formatNow(), "行政区划数据表", list, RegionExcel.class);
 	}
 

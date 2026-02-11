@@ -5,7 +5,7 @@ import com.dlz.boot.core.jwt.JwtUtil;
 import com.dlz.boot.core.jwt.config.JwtProperties;
 import com.dlz.boot.core.secure.TokenInfo;
 import com.dlz.comm.util.DateUtil;
-import com.dlz.framework.holder.SpringHolder;
+import com.dlz.spring.holder.SpringHolder;
 import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;

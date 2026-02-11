@@ -8,7 +8,7 @@ import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.comm.cache.CacheHolder;
 import com.dlz.comm.json.JSONMap;
-import com.dlz.framework.db.holder.BeanInfoHolder;
+import com.dlz.db.holder.BeanInfoHolder;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;

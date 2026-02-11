@@ -11,8 +11,8 @@ import com.dlz.boot.app.sys.system.vo.GrantVO;
 import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.comm.cache.CacheHolder;
-import com.dlz.framework.db.modal.DB;
-import com.dlz.framework.db.modal.result.Page;
+import com.dlz.db.modal.DB;
+import com.dlz.db.modal.result.Page;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -44,7 +44,7 @@ public class TopMenuController extends BaseController {
 	@ApiOperationSupport(order = 1)
 	@ApiOperation(value = "详情", notes = "传入topMenu")
 	public R<TopMenu> detail(TopMenu topMenu) {
-		return R.data(DB.getById(TopMenu.class,topMenu.getId()));
+		return R.data(DB.Pojo.getById(TopMenu.class,topMenu.getId()));
 	}
 
 	/**
@@ -64,7 +64,7 @@ public class TopMenuController extends BaseController {
 	@ApiOperationSupport(order = 4)
 	@ApiOperation(value = "新增", notes = "传入topMenu")
 	public R save(@Valid @RequestBody TopMenu topMenu) {
-		return R.status(DB.insertOrUpdate(topMenu)>0);
+		return R.status(DB.Pojo.insertOrUpdate(topMenu)>0);
 	}
 
 	/**
@@ -74,7 +74,7 @@ public class TopMenuController extends BaseController {
 	@ApiOperationSupport(order = 5)
 	@ApiOperation(value = "修改", notes = "传入topMenu")
 	public R update(@Valid @RequestBody TopMenu topMenu) {
-		return R.status(DB.updateById(topMenu)>0);
+		return R.status(DB.Pojo.updateById(topMenu)>0);
 	}
 
 	/**
@@ -86,7 +86,7 @@ public class TopMenuController extends BaseController {
 	public R submit(@Valid @RequestBody TopMenu topMenu) {
 		topMenu.setCreateTime(new Date());
 		topMenu.setIsDeleted(0);
-		return R.status(DB.insertOrUpdate(topMenu)>0);
+		return R.status(DB.Pojo.insertOrUpdate(topMenu)>0);
 	}
 
 
@@ -97,8 +97,8 @@ public class TopMenuController extends BaseController {
 	@ApiOperationSupport(order = 7)
 	@ApiOperation(value = "逻辑删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
-		DB.delete(TopMenuSetting.class).in(TopMenuSetting::getMenuId,ids).excute();
-		return R.status(DB.removeByIds(TopMenu.class,ids)>0);
+		DB.Pojo.delete(TopMenuSetting.class).in(TopMenuSetting::getMenuId,ids).execute();
+		return R.status(DB.Pojo.removeByIds(TopMenu.class,ids)>0);
 	}
 
 	/**

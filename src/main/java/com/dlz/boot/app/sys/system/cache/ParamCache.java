@@ -3,7 +3,7 @@ package com.dlz.boot.app.sys.system.cache;
 import com.dlz.boot.app.sys.system.entity.Param;
 import com.dlz.comm.json.JSONMap;
 import com.dlz.comm.util.ValUtil;
-import com.dlz.framework.db.modal.DB;
+import com.dlz.db.modal.DB;
 
 /**
  * 参数缓存工具类
@@ -19,7 +19,7 @@ public class ParamCache {
      * @return Param
      */
     public static Param getById(Long id) {
-        return SysCacheEnums.PARAM.get("byId:" + id, () -> DB.getById(Param.class,id));
+        return SysCacheEnums.PARAM.get("byId:" + id, () -> DB.Pojo.getById(Param.class,id));
     }
 
     /**
@@ -30,7 +30,7 @@ public class ParamCache {
      */
     public static String getStr(String paramKey, String defaultValue) {
         return SysCacheEnums.PARAM.get("val:" + paramKey, () -> {
-            Param param = DB.query(Param.class).eq(Param::getParamKey, paramKey).queryBean();
+            Param param = DB.Pojo.select(Param.class).eq(Param::getParamKey, paramKey).queryBean();
             if (ValUtil.isEmpty(param)|| ValUtil.isEmpty(param.getParamValue())) {
                 return defaultValue;
             }

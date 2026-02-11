@@ -5,7 +5,7 @@ import com.dlz.boot.comm.utils.WebUtil;
 import com.dlz.boot.core.log.event.UsualLogEvent;
 import com.dlz.boot.core.log.model.LogUsual;
 import com.dlz.boot.core.log.utils.LogAbstractUtil;
-import com.dlz.framework.holder.SpringHolder;
+import com.dlz.spring.holder.SpringHolder;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;

@@ -1,7 +1,7 @@
 package com.dlz.boot.core.log.model;
 
 
-import com.dlz.framework.db.annotation.TableName;
+import com.dlz.db.annotation.TableName;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

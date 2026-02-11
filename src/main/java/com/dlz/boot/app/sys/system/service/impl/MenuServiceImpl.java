@@ -19,10 +19,10 @@ import com.dlz.comm.util.StringUtils;
 import com.dlz.comm.util.ValUtil;
 import com.dlz.comm.util.tree.TreeComm;
 import com.dlz.comm.util.tree.TreeUtil;
-import com.dlz.framework.db.modal.DB;
-import com.dlz.framework.db.modal.para.SqlKeyQuery;
-import com.dlz.framework.db.modal.para.WrapperQuery;
-import com.dlz.framework.db.modal.result.Order;
+import com.dlz.db.modal.DB;
+import com.dlz.db.modal.wrapper.SqlQuery;
+import com.dlz.db.modal.wrapper.PojoQuery;
+import com.dlz.db.modal.result.Order;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -47,7 +47,7 @@ public class MenuServiceImpl implements IMenuService {
         if (StringUtils.isEmpty(ValUtil.toStr(param.get(PARENT_ID)))) {
             parentId = null;
         }
-        return DB.sqlSelect("key.menu.lazyList")
+        return DB.Sql.select("key.menu.lazyList")
                 .addParas(param)
                 .addPara("parentId", parentId)
                 .queryList(MenuVO.class);
@@ -58,21 +58,21 @@ public class MenuServiceImpl implements IMenuService {
         if (StringUtils.isEmpty(ValUtil.toStr(param.get(PARENT_ID)))) {
             parentId = null;
         }
-        return DB.sqlSelect("key.menu.lazyMenuList")
+        return DB.Sql.select("key.menu.lazyMenuList")
                 .addParas(param)
                 .addPara("parentId", parentId)
                 .queryList(MenuVO.class);
     }
 
     public List<Menu> roleMenu(String roleIds, Long topMenuId) {
-        final SqlKeyQuery sqlKeyQuery = DB.sqlSelect("key.menu.roleMenu");
+        final SqlQuery sqlQuery = DB.Sql.select("key.menu.roleMenu");
         if (StringUtil.isNotEmpty(roleIds)) {
-            sqlKeyQuery.addPara("roleId", roleIds);
+            sqlQuery.addPara("roleId", roleIds);
         }
         if (topMenuId != null) {
-            sqlKeyQuery.addPara("topMenuId", topMenuId);
+            sqlQuery.addPara("topMenuId", topMenuId);
         }
-        return sqlKeyQuery.addPara("topMenuId", topMenuId).queryList(Menu.class);
+        return sqlQuery.addPara("topMenuId", topMenuId).queryList(Menu.class);
     }
 
     @Override
@@ -80,7 +80,7 @@ public class MenuServiceImpl implements IMenuService {
         if (StringUtil.isBlank(roleId)) {
             return null;
         }
-        List<Menu> allMenus = DB.query(Menu.class)
+        List<Menu> allMenus = DB.Pojo.select(Menu.class)
                 .eq(Menu::getIsDeleted, 0)
                 .eq(Menu::getCategory, 1)
                 .queryBeanList();
@@ -130,31 +130,31 @@ public class MenuServiceImpl implements IMenuService {
 
     @Override
     public List<MenuVO> buttons(String roleId) {
-        final SqlKeyQuery sqlKeyQuery = DB.sqlSelect("key.menu.buttons");
+        final SqlQuery sqlQuery = DB.Sql.select("key.menu.buttons");
         if(!AuthUtil.isAdministrator()){
-            sqlKeyQuery.addPara("roles", roleId);
+            sqlQuery.addPara("roles", roleId);
         }
-        List<Menu> buttons = sqlKeyQuery.queryList(Menu.class);
+        List<Menu> buttons = sqlQuery.queryList(Menu.class);
         MenuWrapper menuWrapper = new MenuWrapper();
         return menuWrapper.listNodeVO(buttons);
     }
 
     @Override
     public List<String> rights() {
-        final SqlKeyQuery sqlKeyQuery = DB.sqlSelect("key.menu.rights");
+        final SqlQuery sqlQuery = DB.Sql.select("key.menu.rights");
         if (!AuthUtil.isAdministrator()) {
-            sqlKeyQuery.addPara("roles", AuthUtil.getUser().getRoleId());
+            sqlQuery.addPara("roles", AuthUtil.getUser().getRoleId());
         }
-        return sqlKeyQuery.queryStrList();
+        return sqlQuery.queryStrList();
     }
 
     @Override
     public List<TreeComm> tree(String category) {
-        final SqlKeyQuery sqlKeyQuery = DB.sqlSelect("key.menu.tree");
+        final SqlQuery sqlQuery = DB.Sql.select("key.menu.tree");
         if (StringUtil.isNotEmpty(category)) {
-            sqlKeyQuery.addPara("category", category);
+            sqlQuery.addPara("category", category);
         }
-        return TreeUtil.toTree(sqlKeyQuery.sort(Order.asc("sort")).queryList(TreeComm.class));
+        return TreeUtil.toTree(sqlQuery.sort(Order.asc("sort")).queryList(TreeComm.class));
     }
 
     /**
@@ -166,23 +166,23 @@ public class MenuServiceImpl implements IMenuService {
 
     @Override
     public List<TreeComm> grantDataScopeTree(TokenUser user) {
-        return TreeUtil.toTree(DB.sqlSelect("key.menu.grantDataScopeTree").queryList(TreeComm.class));
+        return TreeUtil.toTree(DB.Sql.select("key.menu.grantDataScopeTree").queryList(TreeComm.class));
     }
 
     @Override
     public List<TreeComm> grantApiScopeTree(TokenUser user) {
-        return TreeUtil.toTree(DB.sqlSelect("key.menu.grantApiScopeTree").queryList(TreeComm.class));
+        return TreeUtil.toTree(DB.Sql.select("key.menu.grantApiScopeTree").queryList(TreeComm.class));
     }
 
     @Override
     public List<String> roleTreeKeys(String roleIds) {
-        List<RoleMenu> roleMenus = DB.query(RoleMenu.class).in(RoleMenu::getRoleId, Func.toLongList(roleIds)).queryBeanList();
+        List<RoleMenu> roleMenus = DB.Pojo.select(RoleMenu.class).in(RoleMenu::getRoleId, Func.toLongList(roleIds)).queryBeanList();
         return roleMenus.stream().map(roleMenu -> ValUtil.toStr(roleMenu.getMenuId())).collect(Collectors.toList());
     }
 
     @Override
     public List<String> topTreeKeys(String topMenuIds) {
-        List<TopMenuSetting> settings = DB.query(TopMenuSetting.class)
+        List<TopMenuSetting> settings = DB.Pojo.select(TopMenuSetting.class)
                 .in(TopMenuSetting::getTopMenuId, topMenuIds)
                 .queryBeanList();
         return settings.stream().map(setting -> ValUtil.toStr(setting.getMenuId())).collect(Collectors.toList());
@@ -190,7 +190,7 @@ public class MenuServiceImpl implements IMenuService {
 
     @Override
     public List<String> dataScopeTreeKeys(String roleIds) {
-        List<RoleScope> roleScopes = DB.query(RoleScope.class)
+        List<RoleScope> roleScopes = DB.Pojo.select(RoleScope.class)
 				.eq(RoleScope::getScopeCategory, Const.DlzConstant.DATA_SCOPE_CATEGORY)
 				.in(RoleScope::getRoleId, Func.toLongList(roleIds))
 				.queryBeanList();
@@ -199,7 +199,7 @@ public class MenuServiceImpl implements IMenuService {
 
     @Override
     public List<String> apiScopeTreeKeys(String roleIds) {
-        List<RoleScope> roleScopes = DB.query(RoleScope.class)
+        List<RoleScope> roleScopes = DB.Pojo.select(RoleScope.class)
 				.eq(RoleScope::getScopeCategory, Const.DlzConstant.API_SCOPE_CATEGORY)
 				.in(RoleScope::getRoleId, Func.toLongList(roleIds))
 				.queryBeanList();
@@ -208,7 +208,7 @@ public class MenuServiceImpl implements IMenuService {
 
     @Override
     public List<Kv> authRoutes(String roleIds) {
-        List<MenuDTO> routes = DB.sqlSelect("key.menu.authRoutes").addPara("roles", roleIds).queryList(MenuDTO.class);
+        List<MenuDTO> routes = DB.Sql.select("key.menu.authRoutes").addPara("roles", roleIds).queryList(MenuDTO.class);
         List<Kv> list = new ArrayList<>();
         routes.forEach(route -> list.add(Kv.create().set(route.getPath(), Kv.create().set("authority", Func.toStrArray(route.getAlias())))));
         return list;
@@ -216,16 +216,16 @@ public class MenuServiceImpl implements IMenuService {
 
     @Override
     public boolean removeMenu(String ids) {
-        int cnt = DB.query(Menu.class).in(Menu::getParentId, ids).count();
+        int cnt = DB.Pojo.select(Menu.class).in(Menu::getParentId, ids).count();
         if (cnt > 0) {
             throw new ValidateException("请先删除子节点!");
         }
-        return DB.removeByIds(Menu.class, ids) > 0;
+        return DB.Pojo.removeByIds(Menu.class, ids) > 0;
     }
 
     @Override
     public boolean submit(Menu menu) {
-        final WrapperQuery<Menu> menuQueryWrapper = DB.query(Menu.class);
+        final PojoQuery<Menu> menuQueryWrapper = DB.Pojo.select(Menu.class);
         if (menu.getId() != null) {
             menuQueryWrapper.ne(Menu::getId, menu.getId());
         }
@@ -241,13 +241,13 @@ public class MenuServiceImpl implements IMenuService {
             menu.setParentId(Const.DlzConstant.TOP_PARENT_ID);
         }
         if (menu.getParentId() != null && menu.getId() == null) {
-            Menu parentMenu = DB.getById(Menu.class, menu.getParentId());
+            Menu parentMenu = DB.Pojo.getById(Menu.class, menu.getParentId());
             if (parentMenu != null && parentMenu.getCategory() != 1) {
                 throw new ValidateException("父节点只可选择菜单类型!");
             }
         }
         menu.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
-        return DB.insertOrUpdate(menu) > 0;
+        return DB.Pojo.insertOrUpdate(menu) > 0;
     }
 
 }

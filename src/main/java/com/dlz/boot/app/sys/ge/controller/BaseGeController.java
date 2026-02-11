@@ -8,11 +8,11 @@ import com.dlz.comm.cache.ICache;
 import com.dlz.comm.cache.MemoryCache;
 import com.dlz.comm.exception.ValidateException;
 import com.dlz.comm.json.JSONMap;
-import com.dlz.framework.db.holder.SqlHolder;
-import com.dlz.framework.db.modal.DB;
-import com.dlz.framework.db.modal.result.Page;
-import com.dlz.framework.db.modal.result.ResultMap;
-import com.dlz.framework.db.service.ICommService;
+import com.dlz.db.holder.SqlHolder;
+import com.dlz.db.modal.DB;
+import com.dlz.db.modal.result.Page;
+import com.dlz.db.modal.result.ResultMap;
+import com.dlz.db.service.ICommService;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.Locale;
@@ -53,25 +53,25 @@ public class BaseGeController extends BaseController {
 
     protected ResultMap getDetail(String appName, String name, String id) {
         checkPermision(name, "view");
-        return commService.getMap(DB
+        return DB.Table
                 .select(getTableName(appName, name))
-                .eq("id", id));
+                .eq("id", id).queryOne();
     }
 
     protected Page<ResultMap> getPage(String appName, String name, QueryDto query) {
         AuthFun.checkPermision(name);
         JSONMap param = query.param;
-        return DB.select(getTableName(appName, name))
+        return DB.Table.select(getTableName(appName, name))
                 .auto(param)
                 .page(query.page)
                 .setAllowFullQuery(true)
-                .queryPageData();
+                .queryPage();
     }
 
     protected Long doInsert(String appName, String name, JSONMap body) {
         String tableName = getTableName(appName, name);
         checkPermision(name, "add");
-        final Long re = DB.insert(tableName).value(body).insertWithAutoKey();
+        final Long re = DB.Table.insert(tableName).value(body).insertWithAutoKey();
         clearSystemCache(appName, name);
         return re;
     }
@@ -82,7 +82,7 @@ public class BaseGeController extends BaseController {
                 final SysCacheEnums sysCacheEnums = SysCacheEnums.valueOf(name.toUpperCase(Locale.ROOT));
                 sysCacheEnums.clear();
                 if(sysCacheEnums==SysCacheEnums.SQL){
-                    SqlHolder.loadDbSql(commService);
+                    SqlHolder.loadDbSql();
                 }
             }catch (Exception e){
             }
@@ -99,7 +99,7 @@ public class BaseGeController extends BaseController {
         final JSONMap map = new JSONMap();
         map.putAll(body);
         map.remove("id");
-        final int re = DB.update(tableName).set(map).eq("id", id).excute();
+        final int re = DB.Table.update(tableName).set(map).eq("id", id).execute();
         clearSystemCache(appName, name);
         return re;
     }
@@ -111,20 +111,21 @@ public class BaseGeController extends BaseController {
         int re;
         int action = 1;//0无效 1 新增 2 修改 3 删除
         if (id != null) {
-            cnt = commService.getCnt(DB
+            cnt = DB.Table
                     .select(tableName)
-                    .eq("id", id));
+                    .eq("id", id).count();
         }
         if (cnt > 0) {
             checkPermision(name, "edit");
-            re = commService.excute(DB
+            re = DB.Table
                     .update(tableName)
                     .set(body)
-                    .eq("id", id));
+                    .eq("id", id)
+                    .execute();
             action = 2;
         } else {
             checkPermision(name, "add");
-            re = DB.insert(tableName).value(body).excute();
+            re = DB.Table.insert(tableName).value(body).execute();
         }
         clearSystemCache(appName, name);
         return re > 0 ? action : 0;
@@ -132,9 +133,9 @@ public class BaseGeController extends BaseController {
 
     protected int doDelete(String appName, String name, String ids) {
         checkPermision(name, "delete");
-        final int re = DB.delete(getTableName(appName, name))
+        final int re = DB.Table.delete(getTableName(appName, name))
                 .in("id", ids)
-                .excute() > 0 ? 3 : 0;
+                .execute() > 0 ? 3 : 0;
         clearSystemCache(appName, name);
         return re;
     }

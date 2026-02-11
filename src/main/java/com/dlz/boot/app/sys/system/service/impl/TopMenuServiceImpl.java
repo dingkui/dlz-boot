@@ -2,7 +2,7 @@ package com.dlz.boot.app.sys.system.service.impl;
 
 import com.dlz.boot.app.sys.system.entity.TopMenuSetting;
 import com.dlz.boot.app.sys.system.service.ITopMenuService;
-import com.dlz.framework.db.modal.DB;
+import com.dlz.db.modal.DB;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,7 +25,7 @@ public class TopMenuServiceImpl implements ITopMenuService {
 	@Transactional(rollbackFor = Exception.class)
 	public boolean grant(@NotEmpty List<Long> topMenuIds, @NotEmpty List<Long> menuIds) {
 		// 删除顶部菜单配置的菜单集合
-		DB.delete(TopMenuSetting.class).in(TopMenuSetting::getTopMenuId, topMenuIds).excute();
+		DB.Pojo.delete(TopMenuSetting.class).in(TopMenuSetting::getTopMenuId, topMenuIds).execute();
 		// 组装配置
 		List<TopMenuSetting> menuSettings = new ArrayList<>();
 		topMenuIds.forEach(topMenuId -> menuIds.forEach(menuId -> {
@@ -35,7 +35,7 @@ public class TopMenuServiceImpl implements ITopMenuService {
 			menuSettings.add(menuSetting);
 		}));
 		// 新增配置
-		DB.saveBatch(menuSettings);
+		DB.Batch.insert(menuSettings);
 		return true;
 	}
 }

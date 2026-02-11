@@ -12,4 +12,4 @@ dlz:
     use-db-sql: false
     dbtype: mysql
   cache:
-    cache-class: com.dlz.framework.redis.service.impl.CacheRedisJsonKey
+    cache-class: com.dlz.spring.redis.service.impl.CacheRedisJsonKey

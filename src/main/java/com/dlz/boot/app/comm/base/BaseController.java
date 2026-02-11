@@ -11,12 +11,12 @@ import com.dlz.comm.consts.Str;
 import com.dlz.comm.exception.SystemException;
 import com.dlz.comm.util.StringUtils;
 import com.dlz.comm.util.system.FieldReflections;
-import com.dlz.framework.db.modal.DB;
-import com.dlz.framework.db.modal.para.SqlKeyQuery;
-import com.dlz.framework.db.modal.para.WrapperQuery;
-import com.dlz.framework.db.modal.result.Page;
-import com.dlz.framework.db.modal.result.ResultMap;
-import com.dlz.framework.db.service.ICommService;
+import com.dlz.db.modal.DB;
+import com.dlz.db.modal.wrapper.PojoQuery;
+import com.dlz.db.modal.result.Page;
+import com.dlz.db.modal.result.ResultMap;
+import com.dlz.db.modal.wrapper.SqlQuery;
+import com.dlz.db.service.ICommService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
@@ -43,20 +43,18 @@ import java.util.Map;
  * @author dk
  */
 public class BaseController {
-    @Autowired
-    protected ICommService commService;
-    protected <T> Page<T> queryPage(WrapperQuery<T> queryWrapper) {
+    protected <T> Page<T> queryPage(PojoQuery<T> queryWrapper) {
         return queryWrapper.queryBeanPage();
     }
-    protected <T> Page<T> queryPage(WrapperQuery<T> queryWrapper, Query query) {
+    protected <T> Page<T> queryPage(PojoQuery<T> queryWrapper, Query query) {
         return queryWrapper.page(query.toPage()).queryBeanPage();
     }
     protected <T> int insertOrUpdate(T obj) {
         final Object id = FieldReflections.getValue(obj, "id", true);
         if (StringUtils.isEmpty(id)) {
-            return DB.insert(obj).excute();
+            return DB.Pojo.insert(obj).execute();
         }
-        return DB.updateById(obj);
+        return DB.Pojo.updateById(obj);
     }
 
     protected <T> int updateById(T obj) {
@@ -64,15 +62,15 @@ public class BaseController {
         if (StringUtils.isEmpty(id)) {
             throw new SystemException("id不能为空");
         }
-        return DB.updateById(obj);
+        return DB.Pojo.updateById(obj);
     }
 
-    protected SqlKeyQuery mkQueryMap(String sqlKey, Query query) {
-        return DB.sqlSelect(sqlKey).page(query.toPage());
+    protected SqlQuery mkQueryMap(String sqlKey, Query query) {
+        return DB.Sql.select(sqlKey).page(query.toPage());
     }
 
-    protected <T> WrapperQuery<T> mkQuery(Class<T> tClass, Query query, Map<String, Object> para) {
-        final WrapperQuery<T> query1 = DB.query(tClass);
+    protected <T> PojoQuery<T> mkQuery(Class<T> tClass, Query query, Map<String, Object> para) {
+        final PojoQuery<T> query1 = DB.Pojo.select(tClass);
         if (para != null) {
             query1.auto(para);
         }
@@ -86,12 +84,12 @@ public class BaseController {
         return mkQuery(tClass, query, para).queryBeanPage();
     }
 
-    protected <T> WrapperQuery<T> mkQuery(T t, Query query) {
-        return DB.query(t).page(query.toPage());
+    protected <T> PojoQuery<T> mkQuery(T t, Query query) {
+        return DB.Pojo.select(t).page(query.toPage());
     }
 
     protected <T> Page<T> queryPage(T t, Query query) {
-        return DB.query(t).page(query.toPage()).queryBeanPage();
+        return DB.Pojo.select(t).page(query.toPage()).queryBeanPage();
     }
 
     protected Page<ResultMap> getPage(Page<ResultMap> page) {

@@ -6,7 +6,7 @@ import com.dlz.boot.core.launch.props.DlzProperties;
 import com.dlz.boot.core.launch.server.ServerInfo;
 import com.dlz.boot.core.log.model.LogError;
 import com.dlz.boot.core.log.utils.LogAbstractUtil;
-import com.dlz.framework.db.modal.DB;
+import com.dlz.db.modal.DB;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.event.EventListener;
@@ -34,7 +34,7 @@ public class ErrorLogListener {
 		Map<String, Object> source = (Map<String, Object>) event.getSource();
 		LogError logError = (LogError) source.get(Const.LogEvent.EVENT_LOG);
 		LogAbstractUtil.addOtherInfoToLog(logError, dlzProperties, serverInfo);
-		DB.insertOrUpdate(logError);
+		DB.Pojo.insertOrUpdate(logError);
 	}
 
 }

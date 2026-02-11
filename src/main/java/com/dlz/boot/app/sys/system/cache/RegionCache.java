@@ -1,7 +1,7 @@
 package com.dlz.boot.app.sys.system.cache;
 
 import com.dlz.boot.app.sys.system.entity.Region;
-import com.dlz.framework.db.modal.DB;
+import com.dlz.db.modal.DB;
 
 /**
  * 行政区划缓存工具类
@@ -22,6 +22,6 @@ public class RegionCache {
      * @return Param
      */
     public static Region getByCode(String code) {
-        return SysCacheEnums.REGION.get("byId:"+code, () -> DB.getById(Region.class,code,"code"));
+        return SysCacheEnums.REGION.get("byId:"+code, () -> DB.Pojo.getById(Region.class,code,"code"));
     }
 }

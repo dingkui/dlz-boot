@@ -9,8 +9,8 @@ import com.dlz.boot.app.sys.system.wrapper.PostWrapper;
 import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.comm.cache.CacheHolder;
-import com.dlz.framework.db.modal.DB;
-import com.dlz.framework.db.modal.result.Page;
+import com.dlz.db.modal.DB;
+import com.dlz.db.modal.result.Page;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -40,7 +40,7 @@ public class PostController extends BaseController {
 	@ApiOperationSupport(order = 1)
 	@ApiOperation(value = "详情", notes = "传入post")
 	public R<PostVO> detail(Post post) {
-		return R.data(PostWrapper.build().entityVO(DB.getById(Post.class,post.getId())));
+		return R.data(PostWrapper.build().entityVO(DB.Pojo.getById(Post.class,post.getId())));
 	}
 
 	/**
@@ -72,7 +72,7 @@ public class PostController extends BaseController {
 	@ApiOperation(value = "新增", notes = "传入post")
 	public R save(@Valid @RequestBody Post post) {
 		CacheHolder.clearAll();
-		return R.status(DB.insert(post).excute()>0);
+		return R.status(DB.Pojo.insert(post).execute()>0);
 	}
 
 	/**
@@ -83,7 +83,7 @@ public class PostController extends BaseController {
 	@ApiOperation(value = "修改", notes = "传入post")
 	public R update(@Valid @RequestBody Post post) {
 		CacheHolder.clearAll();
-		return R.status(DB.updateById(post)>0);
+		return R.status(DB.Pojo.updateById(post)>0);
 	}
 
 	/**
@@ -94,7 +94,7 @@ public class PostController extends BaseController {
 	@ApiOperation(value = "新增或修改", notes = "传入post")
 	public R submit(@Valid @RequestBody Post post) {
 		CacheHolder.clearAll();
-		return R.status(DB.insertOrUpdate(post)>0);
+		return R.status(DB.Pojo.insertOrUpdate(post)>0);
 	}
 
 
@@ -106,7 +106,7 @@ public class PostController extends BaseController {
 	@ApiOperation(value = "逻辑删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
 		CacheHolder.clearAll();
-		return R.status(DB.removeByIds(Param.class,ids)>0);
+		return R.status(DB.Pojo.removeByIds(Param.class,ids)>0);
 	}
 
 	/**
@@ -116,7 +116,7 @@ public class PostController extends BaseController {
 	@ApiOperationSupport(order = 8)
 	@ApiOperation(value = "下拉数据源", notes = "传入post")
 	public R<List<Post>> select() {
-		List<Post> list = DB.query(Post.class).setAllowFullQuery(true).queryBeanList();
+		List<Post> list = DB.Pojo.select(Post.class).setAllowFullQuery(true).queryBeanList();
 		return R.data(list);
 	}
 

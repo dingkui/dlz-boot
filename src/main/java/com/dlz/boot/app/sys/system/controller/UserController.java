@@ -21,9 +21,9 @@ import com.dlz.boot.core.secure.TokenUser;
 import com.dlz.comm.cache.CacheUtil;
 import com.dlz.comm.json.JSONMap;
 import com.dlz.comm.util.DateUtil;
-import com.dlz.framework.db.modal.DB;
-import com.dlz.framework.db.modal.para.WrapperQuery;
-import com.dlz.framework.db.modal.result.Page;
+import com.dlz.db.modal.DB;
+import com.dlz.db.modal.wrapper.PojoQuery;
+import com.dlz.db.modal.result.Page;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -61,7 +61,7 @@ public class UserController extends BaseController {
 	@GetMapping("/detail")
 	@PreAuth(RoleConstant.IS_SYS_ADMIN)
 	public R<UserVO> detail(User user) {
-		User detail = DB.query(User.class).eq("id", user.getId()).queryBean();
+		User detail = DB.Pojo.select(User.class).eq("id", user.getId()).queryBean();
 		return R.data(UserWrapper.build().entityVO(detail));
 	}
 
@@ -72,7 +72,7 @@ public class UserController extends BaseController {
 	@ApiOperation(value = "查看详情", notes = "传入id")
 	@GetMapping("/info")
 	public R<UserVO> info(TokenUser user) {
-		User detail = DB.query(User.class).eq("id", user.getUserId()).queryBean();
+		User detail = DB.Pojo.select(User.class).eq("id", user.getUserId()).queryBean();
 		return R.data(UserWrapper.build().entityVO(detail));
 	}
 
@@ -105,20 +105,20 @@ public class UserController extends BaseController {
 	@PreAuth(RoleConstant.IS_SYS_ADMIN)
 	public R<Page<UserVO>> page(@ApiIgnore User user, Query query, Long deptId) {
 		user.setDeptId(null);
-		final WrapperQuery<User> userWrapperQuery = mkQuery(user, query)
+		final PojoQuery<User> userPojoQuery = mkQuery(user, query)
 				.setAllowFullQuery(true);
-		userWrapperQuery.getPm().setAllowFullQuery(true);
+		userPojoQuery.getPm().setAllowFullQuery(true);
 		if(deptId!=null){
 //			List<Long> deptIdList = SysCache.getDeptChildIds(deptId);
 //			if(deptIdList!=null && deptIdList.size()>0){
 //				final String ids = deptIdList.stream().map(item -> item + "").collect(Collectors.joining(","));
 //				String sql = "id in (SELECT user_id FROM sys_user_dept sd,sys_dept d WHERE sd.dept_id=d.id and ancestors like #{dept})";
-//				userWrapperQuery.sql(sql, new JSONMap("dept",deptId+"%"));
+//				userPojoQuery.sql(sql, new JSONMap("dept",deptId+"%"));
 //			}
 			String sql = "id in (SELECT user_id FROM sys_user_dept sd,sys_dept d WHERE sd.dept_id=d.id and (d.id=#{deptId} or d.ancestors like concat(concat('%,',#{deptId}),'%')))";
-			userWrapperQuery.sql(sql, new JSONMap("deptId",deptId));
+			userPojoQuery.sql(sql, new JSONMap("deptId",deptId));
 		}
-		return R.data(UserWrapper.build().pageVO(userWrapperQuery.queryBeanPage()));
+		return R.data(UserWrapper.build().pageVO(userPojoQuery.queryBeanPage()));
 	}
 
 	/**
@@ -217,7 +217,7 @@ public class UserController extends BaseController {
 	@ApiOperationSupport(order = 11)
 	@ApiOperation(value = "用户列表", notes = "传入user")
 	public R<List<User>> userList(User user) {
-		List<User> list = DB.query(user).queryBeanList();
+		List<User> list = DB.Pojo.select(user).queryBeanList();
 		return R.data(list);
 	}
 
@@ -241,7 +241,7 @@ public class UserController extends BaseController {
 	@ApiOperationSupport(order = 13)
 	@ApiOperation(value = "导出用户", notes = "传入user")
 	public void exportUser(@ApiIgnore @RequestParam Map<String, Object> user, TokenUser TokenUser, HttpServletResponse response) {
-		final WrapperQuery<User> eq = DB.query(User.class).auto(user).eq(User::getIsDeleted, Const.DlzConstant.DB_NOT_DELETED);
+		final PojoQuery<User> eq = DB.Pojo.select(User.class).auto(user).eq(User::getIsDeleted, Const.DlzConstant.DB_NOT_DELETED);
 		List<UserExcel> list = eq.queryList(UserExcel.class);
 		ExcelUtil.export(response, "用户数据" + DateUtil.DATE_MINI.formatNow(), "用户数据表", list, UserExcel.class);
 	}
@@ -315,7 +315,7 @@ public class UserController extends BaseController {
 	@ApiOperation(value = "账号解锁", notes = "传入id")
 	@PreAuth(RoleConstant.IS_SYS_ADMIN)
 	public R unlock(String userIds) {
-		List<User> userList = DB.query(User.class).in(User::getId, Func.toLongList(userIds)).queryBeanList();
+		List<User> userList = DB.Pojo.select(User.class).in(User::getId, Func.toLongList(userIds)).queryBeanList();
 		userList.forEach(user -> CacheUtil.evict(CacheNames.USER_FAIL_KEY, user.getAccount()));
 		SysCacheEnums.USER.clear();
 		return R.success("操作成功");

@@ -4,7 +4,7 @@ import com.dlz.boot.app.sys.system.entity.Dict;
 import com.dlz.boot.app.sys.system.entity.DictBiz;
 import com.dlz.comm.consts.Str;
 import com.dlz.comm.util.ValUtil;
-import com.dlz.framework.db.modal.DB;
+import com.dlz.db.modal.DB;
 
 import java.util.List;
 import java.util.Map;
@@ -45,7 +45,7 @@ public class Dic<T extends Dict> {
      */
     public String getValue(String dictKey) {
         return cache.get(code + ":byKey:"+ dictKey, () -> {
-            String value = DB.select(table).select("dict_value")
+            String value = DB.Table.select(table).columns("dict_value")
                     .eq("code", code)
                     .eq("dict_key", dictKey)
                     .queryStr();
@@ -61,7 +61,7 @@ public class Dic<T extends Dict> {
      */
     public String getKey(String dictValue) {
         return cache.get(code + ":byVal:"+ dictValue, () -> {
-            String key = DB.select(table).select("dict_key")
+            String key = DB.Table.select(table).columns("dict_key")
                     .eq("code", code)
                     .eq("dict_value", dictValue)
                     .queryStr();
@@ -96,7 +96,7 @@ public class Dic<T extends Dict> {
      */
     public List<T> getList() {
         return cache.getList(code, () ->
-                DB.select(table).eq("code", code)
+                DB.Table.select(table).eq("code", code)
                         .eq(Dict::getIsSealed, 0)
                         .gt(Dict::getParentId, 0)
                         .orderByAsc("sort")
@@ -120,6 +120,6 @@ public class Dic<T extends Dict> {
      * @return Dict
      */
     public T getById(Long id) {
-        return cache.get("byId:"+id, () -> DB.query(tClass).eq("id", id).queryBean());
+        return cache.get("byId:"+id, () -> DB.Pojo.select(tClass).eq("id", id).queryBean());
     }
 }

@@ -8,8 +8,8 @@ import com.dlz.boot.app.sys.system.cache.SysCacheEnums;
 import com.dlz.boot.app.sys.system.entity.Param;
 import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
-import com.dlz.framework.db.modal.DB;
-import com.dlz.framework.db.modal.result.Page;
+import com.dlz.db.modal.DB;
+import com.dlz.db.modal.result.Page;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
@@ -37,7 +37,7 @@ public class ParamController extends BaseController {
 	@ApiOperationSupport(order = 1)
 	@ApiOperation(value = "详情", notes = "传入param")
 	public R<Param> detail(Param param) {
-		return R.data(DB.getById(Param.class,param.getId()));
+		return R.data(DB.Pojo.getById(Param.class,param.getId()));
 	}
 
 	/**
@@ -63,7 +63,7 @@ public class ParamController extends BaseController {
 	@ApiOperation(value = "新增或修改", notes = "传入param")
 	public R submit(@Valid @RequestBody Param param) {
 		SysCacheEnums.PARAM.clear();
-		return R.status(DB.insertOrUpdate(param)>0);
+		return R.status(DB.Pojo.insertOrUpdate(param)>0);
 	}
 
 
@@ -75,7 +75,7 @@ public class ParamController extends BaseController {
 	@ApiOperation(value = "逻辑删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
 		SysCacheEnums.PARAM.clear();
-		return R.status(DB.removeByIds(Param.class,ids)>0);
+		return R.status(DB.Pojo.removeByIds(Param.class,ids)>0);
 	}
 
 

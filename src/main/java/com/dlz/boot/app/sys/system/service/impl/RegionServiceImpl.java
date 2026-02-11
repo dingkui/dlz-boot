@@ -9,7 +9,7 @@ import com.dlz.boot.comm.utils.BeanUtil;
 import com.dlz.comm.consts.Str;
 import com.dlz.comm.exception.ValidateException;
 import com.dlz.comm.util.StringUtils;
-import com.dlz.framework.db.modal.DB;
+import com.dlz.db.modal.DB;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -25,9 +25,9 @@ public class RegionServiceImpl implements IRegionService {
 
 	@Override
 	public boolean submit(Region region) {
-		int cnt = DB.query(Region.class).eq(Region::getCode, region.getCode()).count();
+		int cnt = DB.Pojo.select(Region.class).eq(Region::getCode, region.getCode()).count();
 		if (cnt > 0) {
-			return DB.updateById(region)>0;
+			return DB.Pojo.updateById(region)>0;
 		}
 		// 设置祖区划编号
 		Region parent = RegionCache.getByCode(region.getParentCode());
@@ -55,21 +55,21 @@ public class RegionServiceImpl implements IRegionService {
 			region.setVillageCode(code);
 			region.setVillageName(name);
 		}
-		return DB.insert(region).excute()>0;
+		return DB.Pojo.insert(region).execute()>0;
 	}
 
 	@Override
 	public boolean removeRegion(String id) {
-		int cnt = DB.query(Region.class).eq(Region::getParentCode, id).count();
+		int cnt = DB.Pojo.select(Region.class).eq(Region::getParentCode, id).count();
 		if (cnt > 0) {
 			throw new ValidateException("请先删除子节点!");
 		}
-		return DB.removeByIds(Region.class,id,"code")>0;
+		return DB.Pojo.removeByIds(Region.class,id,"code")>0;
 	}
 
 	@Override
 	public List<RegionVO> lazyList(String parentCode, Map<String, Object> param) {
-		return DB.sqlSelect("key.region.lazyList").
+		return DB.Sql.select("key.region.lazyList").
 				addPara("parentCode",parentCode)
 				.addParas(param)
 				.queryList(RegionVO.class);
@@ -77,7 +77,7 @@ public class RegionServiceImpl implements IRegionService {
 
 	@Override
 	public List<RegionVO> lazyTree(String parentCode, Map<String, Object> param) {
-		return DB.sqlSelect("key.region.lazyTree").
+		return DB.Sql.select("key.region.lazyTree").
 				addPara("parentCode",parentCode)
 				.addParas(param)
 				.queryList(RegionVO.class);
@@ -87,11 +87,11 @@ public class RegionServiceImpl implements IRegionService {
 	public void importRegion(List<RegionExcel> data, Boolean isCovered) {
 		data.forEach(regionExcel -> {
 			Region region = BeanUtil.copy(regionExcel, Region.class);
-			DB.insertOrUpdate(region);
+			DB.Pojo.insertOrUpdate(region);
 			if (isCovered) {
-				DB.insertOrUpdate(region);
+				DB.Pojo.insertOrUpdate(region);
 			} else {
-				DB.insert(region).excute();
+				DB.Pojo.insert(region).execute();
 			}
 		});
 	}

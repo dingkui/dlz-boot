@@ -21,12 +21,11 @@ import com.dlz.boot.core.secure.TokenUser;
 import com.dlz.boot.core.secure.utils.AuthUtil;
 import com.dlz.comm.cache.CacheUtil;
 import com.dlz.comm.exception.ValidateException;
-import com.dlz.comm.json.JSONMap;
 import com.dlz.comm.util.StringUtils;
-import com.dlz.framework.db.modal.DB;
-import com.dlz.framework.db.modal.para.SqlKeyQuery;
-import com.dlz.framework.db.modal.result.Page;
-import com.dlz.framework.db.modal.result.ResultMap;
+import com.dlz.db.modal.DB;
+import com.dlz.db.modal.result.Page;
+import com.dlz.db.modal.result.ResultMap;
+import com.dlz.db.modal.wrapper.SqlQuery;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.github.xiaoymin.knife4j.annotations.ApiSort;
 import com.wf.captcha.SpecCaptcha;
@@ -63,12 +62,12 @@ public class AuthController {
 		if (StringUtils.isNotEmpty(user)){
 			Date date = new Date();
 			Long userId = user.getUserId();
-			final int excute = DB.update(LoginLog.class)
+			final int execute = DB.Pojo.update(LoginLog.class)
 					.set(LoginLog::getOnline, online)
 					.set(LoginLog::getLastLoginTime, date)
 					.eq(LoginLog::getUserId, userId)
-					.excute();
-			if(excute>0){
+					.execute();
+			if(execute>0){
 				return R.status(true);
 			}
 			LoginLog loginLog = new LoginLog();
@@ -76,7 +75,7 @@ public class AuthController {
 			loginLog.setUserName(user.getAccount());
 			loginLog.setLastLoginTime(date);
 			loginLog.setOnline(online);
-			DB.save(loginLog);
+			DB.Pojo.save(loginLog);
 			bool = true;
 		}
 		return  R.status(bool);
@@ -92,8 +91,8 @@ public class AuthController {
 	})
 	@ApiOperation(value = "登录用户信息-分页", notes = "传入proFw")
 	public R<Page<ResultMap>> loginLogList(String id, String userId, String userName, String online, Query query) {
-		DB.sqlExuter("key.sys.loginLog.off").excute();
-		SqlKeyQuery pm = DB.sqlSelect("key.sys.loginLog.list");
+		DB.Sql.executer("key.sys.loginLog.off").execute();
+		SqlQuery pm = DB.Sql.select("key.sys.loginLog.list");
 		pm.addPara("id", id);
 		pm.addPara("userId", userId);
 		pm.addPara("userName", userName);

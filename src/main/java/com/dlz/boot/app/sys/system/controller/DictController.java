@@ -11,8 +11,8 @@ import com.dlz.boot.app.sys.system.vo.DictVO;
 import com.dlz.boot.app.sys.system.wrapper.DictWrapper;
 import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
-import com.dlz.framework.db.modal.DB;
-import com.dlz.framework.db.modal.result.Page;
+import com.dlz.db.modal.DB;
+import com.dlz.db.modal.result.Page;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
@@ -45,7 +45,7 @@ public class DictController extends BaseController {
     @ApiOperationSupport(order = 1)
     @ApiOperation(value = "详情", notes = "传入dict")
     public R<DictVO> detail(Dict dict) {
-        Dict detail = DB.query(dict).queryBean();
+        Dict detail = DB.Pojo.select(dict).queryBean();
         return R.data(DictWrapper.build().entityVO(detail));
     }
 
@@ -60,7 +60,7 @@ public class DictController extends BaseController {
     @ApiOperationSupport(order = 2)
     @ApiOperation(value = "列表", notes = "传入dict")
     public R<List<DictVO>> list(@ApiIgnore @RequestParam Map<String, Object> dict) {
-        List<Dict> list = DB.query(Dict.class).auto(dict).orderByAsc(Dict::getSort).queryBeanList();
+        List<Dict> list = DB.Pojo.select(Dict.class).auto(dict).orderByAsc(Dict::getSort).queryBeanList();
         return R.data(DictWrapper.build().listNodeVO(list));
     }
 
@@ -75,7 +75,7 @@ public class DictController extends BaseController {
     @ApiOperationSupport(order = 3)
     @ApiOperation(value = "列表", notes = "传入dict")
     public R<Page<DictVO>> parentList(@ApiIgnore @RequestParam Map<String, Object> dict, Query query) {
-        return R.data(DB.query(Dict.class)
+        return R.data(DB.Pojo.select(Dict.class)
                 .eq(Dict::getParentId, Const.DlzConstant.TOP_PARENT_ID)
                 .auto(dict)
                 .page(query.toPage())
@@ -101,7 +101,7 @@ public class DictController extends BaseController {
         }
         dict.remove("parentId");
         final Dict byId = DictCache.getById(parentId);
-        List<Dict> list = DB.query(Dict.class)
+        List<Dict> list = DB.Pojo.select(Dict.class)
                 .eq(Dict::getCode, byId.getCode())
                 .ne(Dict::getId, parentId)
                 .orderByAsc(Dict::getSort)

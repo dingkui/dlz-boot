@@ -1,6 +1,6 @@
 package com.dlz.boot.app.sys.system.entity;
 
-import com.dlz.framework.db.annotation.TableName;
+import com.dlz.db.annotation.TableName;
 import io.swagger.annotations.ApiModel;
 import lombok.Data;
 

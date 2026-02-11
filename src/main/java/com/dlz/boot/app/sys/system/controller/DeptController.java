@@ -18,7 +18,7 @@ import com.dlz.boot.core.secure.TokenUser;
 import com.dlz.comm.cache.CacheHolder;
 import com.dlz.comm.util.StringUtils;
 import com.dlz.comm.util.tree.TreeComm;
-import com.dlz.framework.db.modal.DB;
+import com.dlz.db.modal.DB;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
@@ -50,7 +50,7 @@ public class DeptController extends BaseController {
 	@ApiOperationSupport(order = 1)
 	@ApiOperation(value = "详情", notes = "传入dept")
 	public R<DeptVO> detail(Dept dept) {
-		Dept detail = DB.getById(Dept.class,dept.getId());
+		Dept detail = DB.Pojo.getById(Dept.class,dept.getId());
 		return R.data(DeptWrapper.build().entityVO(detail));
 	}
 
@@ -146,7 +146,7 @@ public class DeptController extends BaseController {
 			User user = SysCache.getUser(userId);
 			deptId = user.getDeptId();
 		}
-		List<Dept> list = DB.query(Dept.class).in(Dept::getId, Func.toLongList(deptId)).queryBeanList();
+		List<Dept> list = DB.Pojo.select(Dept.class).in(Dept::getId, Func.toLongList(deptId)).queryBeanList();
 		return R.data(list);
 	}
 

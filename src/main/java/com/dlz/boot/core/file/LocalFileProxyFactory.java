@@ -4,7 +4,7 @@ import com.dlz.boot.comm.utils.ImageUtil;
 import com.dlz.boot.core.file.config.DlzFileProperties;
 import com.dlz.comm.consts.Str;
 import com.dlz.comm.util.DateUtil;
-import com.dlz.framework.holder.SpringHolder;
+import com.dlz.spring.holder.SpringHolder;
 
 import java.io.File;
 import java.io.FileNotFoundException;

@@ -4,7 +4,7 @@ import com.dlz.boot.app.sys.auth.granter.PasswordTokenGranter;
 import com.dlz.boot.app.sys.auth.granter.RefreshTokenGranter;
 import com.dlz.boot.core.secure.exception.SecureException;
 import com.dlz.comm.util.ValUtil;
-import com.dlz.framework.holder.SpringHolder;
+import com.dlz.spring.holder.SpringHolder;
 import lombok.AllArgsConstructor;
 
 import java.util.Map;

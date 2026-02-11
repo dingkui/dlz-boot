@@ -1,6 +1,6 @@
 package com.dlz.boot.app.comm.base;
 
-import com.dlz.framework.db.modal.result.Page;
+import com.dlz.db.modal.result.Page;
 
 import java.util.List;
 import java.util.stream.Collectors;

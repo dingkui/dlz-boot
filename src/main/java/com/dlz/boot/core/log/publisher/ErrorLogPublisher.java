@@ -7,7 +7,7 @@ import com.dlz.boot.core.log.model.LogError;
 import com.dlz.boot.core.log.utils.LogAbstractUtil;
 import com.dlz.comm.util.ExceptionUtils;
 import com.dlz.comm.util.StringUtils;
-import com.dlz.framework.holder.SpringHolder;
+import com.dlz.spring.holder.SpringHolder;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.HashMap;

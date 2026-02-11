@@ -1,7 +1,7 @@
 package com.dlz.boot.app.sys.system.cache;
 
 import com.dlz.boot.app.sys.system.entity.DictBiz;
-import com.dlz.framework.db.modal.DB;
+import com.dlz.db.modal.DB;
 
 import java.util.List;
 import java.util.Map;
@@ -24,7 +24,7 @@ public class DictBizCache {
      * @return DictBiz
      */
     public static DictBiz getById(Long id) {
-        return SysCacheEnums.DICT_BIZ.get("byId:"+id, () -> DB.query(DictBiz.class).eq(DictBiz::getId, id).queryBean());
+        return SysCacheEnums.DICT_BIZ.get("byId:"+id, () -> DB.Pojo.select(DictBiz.class).eq(DictBiz::getId, id).queryBean());
     }
 
     /**

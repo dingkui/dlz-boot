@@ -16,7 +16,7 @@ import com.dlz.boot.comm.utils.Func;
 import com.dlz.comm.cache.CacheHolder;
 import com.dlz.comm.util.StringUtils;
 import com.dlz.comm.util.tree.TreeComm;
-import com.dlz.framework.db.modal.DB;
+import com.dlz.db.modal.DB;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
@@ -49,7 +49,7 @@ public class RoleController extends BaseController {
 	@ApiOperationSupport(order = 1)
 	@ApiOperation(value = "详情", notes = "传入role")
 	public R<RoleVO> detail(Role role) {
-		Role detail = DB.query(role).queryBean();
+		Role detail = DB.Pojo.select(role).queryBean();
 		return R.data(RoleWrapper.build().entityVO(detail));
 	}
 
@@ -64,7 +64,7 @@ public class RoleController extends BaseController {
 	@ApiOperationSupport(order = 2)
 	@ApiOperation(value = "列表", notes = "传入role")
 	public R<List<RoleVO>> list(@ApiIgnore @RequestParam Map<String, Object> role) throws SQLException {
-		List<Role> list = DB.query(Role.class).auto(role).queryBeanList();
+		List<Role> list = DB.Pojo.select(Role.class).auto(role).queryBeanList();
 		return R.data(RoleWrapper.build().listNodeVO(list));
 	}
 
@@ -136,7 +136,7 @@ public class RoleController extends BaseController {
 			User user = SysCache.getUser(userId);
 			roleId = user.getRoleId();
 		}
-		List<Role> list = DB.query(Role.class).in(Role::getId, Func.toLongList(roleId)).queryBeanList();
+		List<Role> list = DB.Pojo.select(Role.class).in(Role::getId, Func.toLongList(roleId)).queryBeanList();
 		return R.data(list);
 	}
 

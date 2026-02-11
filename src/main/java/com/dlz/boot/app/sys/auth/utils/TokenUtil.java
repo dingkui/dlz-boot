@@ -9,7 +9,7 @@ import com.dlz.boot.core.secure.TokenUser;
 import com.dlz.boot.core.secure.utils.SecureUtil;
 import com.dlz.comm.util.ValUtil;
 import com.dlz.comm.util.system.FieldReflections;
-import com.dlz.framework.holder.SpringHolder;
+import com.dlz.spring.holder.SpringHolder;
 import io.jsonwebtoken.Claims;
 import lombok.extern.slf4j.Slf4j;
 

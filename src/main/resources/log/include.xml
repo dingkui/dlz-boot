@@ -141,8 +141,8 @@
 
     <!--dlz.framework日志-->
     <logger name="com.dlz.comm.util.encry.TraceUtil" level="error" additivity="true"/>
-    <logger name="com.dlz.framework" level="${DLZ_LOG_FW}" additivity="true"/>
-    <logger name="com.dlz.framework.db.util.DbLogUtil" level="${DLZ_LOG_SQL}" additivity="true"/>
+    <logger name="com.dlz.spring" level="${DLZ_LOG_FW}" additivity="true"/>
+    <logger name="com.dlz.db.util.DbLogUtil" level="${DLZ_LOG_SQL}" additivity="true"/>
 
     <!--dlz.boot 日志-->
     <logger name="com.dlz.boot.app" level="${DLZ_LOG_APP}" additivity="true"/>

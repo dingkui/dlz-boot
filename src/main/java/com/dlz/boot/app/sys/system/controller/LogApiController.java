@@ -8,8 +8,8 @@ import com.dlz.boot.comm.constant.Const;
 import com.dlz.boot.core.log.model.LogApi;
 import com.dlz.boot.core.log.model.LogError;
 import com.dlz.boot.core.log.model.LogUsual;
-import com.dlz.framework.db.modal.DB;
-import com.dlz.framework.db.modal.result.Page;
+import com.dlz.db.modal.DB;
+import com.dlz.db.modal.result.Page;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -36,7 +36,7 @@ public class LogApiController extends BaseController {
 	 */
 	@GetMapping("/api/detail")
 	public R<LogApi> apiDetail(LogApi log) {
-		return R.data(DB.getById(LogApi.class,log.getId()));
+		return R.data(DB.Pojo.getById(LogApi.class,log.getId()));
 	}
 
 	/**
@@ -53,7 +53,7 @@ public class LogApiController extends BaseController {
 	 */
 	@GetMapping("/error/detail")
 	public R<LogError> errorDtail(LogError log) {
-		return R.data(DB.getById(LogError.class,log.getId()));
+		return R.data(DB.Pojo.getById(LogError.class,log.getId()));
 	}
 
 	/**
@@ -69,7 +69,7 @@ public class LogApiController extends BaseController {
 	 */
 	@GetMapping("/usual/detail")
 	public R<LogUsual> usualDetail(LogUsual log) {
-		return R.data(DB.getById(LogUsual.class,log.getId()));
+		return R.data(DB.Pojo.getById(LogUsual.class,log.getId()));
 	}
 
 	/**

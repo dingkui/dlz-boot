@@ -1,11 +1,8 @@
 package com.dlz.boot.config.mvc;
 
 
-import com.dlz.boot.comm.jackson.DlzJacksonProperties;
-import com.dlz.boot.comm.jackson.MappingApiJackson2HttpMessageConverter;
 import com.dlz.comm.consts.Charsets;
 import com.dlz.comm.util.DateUtil;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
@@ -27,10 +24,6 @@ import java.util.List;
 @AllArgsConstructor
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class MessageConfiguration implements WebMvcConfigurer {
-
-	private final ObjectMapper objectMapper;
-	private final DlzJacksonProperties properties;
-
 	/**
 	 * 使用 JACKSON 作为JSON MessageConverter
 	 * 消息转换，内置断点续传，下载和字符串
@@ -42,7 +35,6 @@ public class MessageConfiguration implements WebMvcConfigurer {
 		converters.add(new ByteArrayHttpMessageConverter());
 		converters.add(new ResourceHttpMessageConverter());
 		converters.add(new ResourceRegionHttpMessageConverter());
-		converters.add(new MappingApiJackson2HttpMessageConverter(objectMapper, properties));
 	}
 
 	/**

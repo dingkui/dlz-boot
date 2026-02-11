@@ -15,8 +15,8 @@ import com.dlz.comm.util.StringUtils;
 import com.dlz.comm.util.ValUtil;
 import com.dlz.comm.util.tree.TreeComm;
 import com.dlz.comm.util.tree.TreeUtil;
-import com.dlz.framework.db.modal.DB;
-import com.dlz.framework.db.modal.para.WrapperQuery;
+import com.dlz.db.modal.DB;
+import com.dlz.db.modal.wrapper.PojoQuery;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -49,7 +49,7 @@ public class RoleServiceImpl implements IRoleService {
 		if (!userRole.contains(RoleConstant.ADMINISTRATOR)) {
 			excludeRole = RoleConstant.ADMINISTRATOR;
 		}
-		return TreeUtil.toTree(DB.sqlSelect("key.role.list").addPara("excludeRole", excludeRole).queryList(TreeComm.class));
+		return TreeUtil.toTree(DB.Sql.select("key.role.list").addPara("excludeRole", excludeRole).queryList(TreeComm.class));
 	}
 
 	@Override
@@ -60,12 +60,12 @@ public class RoleServiceImpl implements IRoleService {
 
 	private boolean grantRoleMenu(List<Long> roleIds, List<Long> menuIds) {
 		// 防止越权配置管理员角色
-		long adminCount = DB.query(Role.class).eq(Role::getRoleAlias, RoleConstant.ADMINISTRATOR).in(Role::getId, roleIds).count();
+		long adminCount = DB.Pojo.select(Role.class).eq(Role::getRoleAlias, RoleConstant.ADMINISTRATOR).in(Role::getId, roleIds).count();
 		if (!AuthUtil.isAdministrator() && adminCount > 0) {
 			throw new ValidateException("无权配置管理员角色!");
 		}
 		// 删除角色配置的菜单集合
-		DB.delete(RoleMenu.class).in(RoleMenu::getRoleId, roleIds).excute();
+		DB.Pojo.delete(RoleMenu.class).in(RoleMenu::getRoleId, roleIds).execute();
 		// 组装配置
 		List<RoleMenu> roleMenus = new ArrayList<>();
 		roleIds.forEach(roleId -> menuIds.forEach(menuId -> {
@@ -75,20 +75,20 @@ public class RoleServiceImpl implements IRoleService {
 			roleMenus.add(roleMenu);
 		}));
 		// 新增配置
-		DB.saveBatch(roleMenus);
+		DB.Batch.insert(roleMenus);
 		// 递归设置下属角色菜单集合
 		recursionRoleMenu(roleIds, menuIds);
 		return true;
 	}
 
 	private void recursionRoleMenu(List<Long> roleIds, List<Long> menuIds) {
-		roleIds.forEach(roleId -> DB.query(Role.class).eq(Role::getParentId, roleId).queryBeanList().forEach(role -> {
-			List<RoleMenu> roleMenuList = DB.query(RoleMenu.class).eq(RoleMenu::getRoleId, role.getId()).queryBeanList();
+		roleIds.forEach(roleId -> DB.Pojo.select(Role.class).eq(Role::getParentId, roleId).queryBeanList().forEach(role -> {
+			List<RoleMenu> roleMenuList = DB.Pojo.select(RoleMenu.class).eq(RoleMenu::getRoleId, role.getId()).queryBeanList();
 			// 子节点过滤出父节点删除的菜单集合
 			List<Long> collectRoleMenuIds = roleMenuList.stream().map(RoleMenu::getMenuId).filter(menuId -> !menuIds.contains(menuId)).collect(Collectors.toList());
 			if (collectRoleMenuIds.size() > 0) {
 				// 删除子节点权限外的菜单集合
-				DB.delete(RoleMenu.class).eq(RoleMenu::getRoleId, role.getId()).in(RoleMenu::getMenuId, collectRoleMenuIds).excute();
+				DB.Pojo.delete(RoleMenu.class).eq(RoleMenu::getRoleId, role.getId()).in(RoleMenu::getMenuId, collectRoleMenuIds).execute();
 				// 递归设置下属角色菜单集合
 				recursionRoleMenu(Collections.singletonList(role.getId()), menuIds);
 			}
@@ -97,7 +97,7 @@ public class RoleServiceImpl implements IRoleService {
 
 	private boolean grantDataScope(List<Long> roleIds, List<Long> dataScopeIds) {
 		// 删除角色配置的数据权限集合
-		DB.delete(RoleScope.class).eq(RoleScope::getScopeCategory, DATA_SCOPE_CATEGORY).in(RoleScope::getRoleId, roleIds).excute();
+		DB.Pojo.delete(RoleScope.class).eq(RoleScope::getScopeCategory, DATA_SCOPE_CATEGORY).in(RoleScope::getRoleId, roleIds).execute();
 		// 组装配置
 		List<RoleScope> roleDataScopes = new ArrayList<>();
 		roleIds.forEach(roleId -> dataScopeIds.forEach(scopeId -> {
@@ -108,13 +108,13 @@ public class RoleServiceImpl implements IRoleService {
 			roleDataScopes.add(roleScope);
 		}));
 		// 新增配置
-		DB.saveBatch(roleDataScopes);
+		DB.Batch.insert(roleDataScopes);
 		return true;
 	}
 
 	private boolean grantApiScope(List<Long> roleIds, List<Long> apiScopeIds) {
 		// 删除角色配置的接口权限集合
-		DB.delete(RoleScope.class).eq(RoleScope::getScopeCategory, API_SCOPE_CATEGORY).in(RoleScope::getRoleId, roleIds).excute();
+		DB.Pojo.delete(RoleScope.class).eq(RoleScope::getScopeCategory, API_SCOPE_CATEGORY).in(RoleScope::getRoleId, roleIds).execute();
 		// 组装配置
 		List<RoleScope> roleApiScopes = new ArrayList<>();
 		roleIds.forEach(roleId -> apiScopeIds.forEach(scopeId -> {
@@ -125,7 +125,7 @@ public class RoleServiceImpl implements IRoleService {
 			roleApiScopes.add(roleScope);
 		}));
 		// 新增配置
-		DB.saveBatch(roleApiScopes);
+		DB.Batch.insert(roleApiScopes);
 		return true;
 	}
 
@@ -142,18 +142,18 @@ public class RoleServiceImpl implements IRoleService {
 			role.setParentId(Const.DlzConstant.TOP_PARENT_ID);
 		}
 		if (role.getParentId() > 0) {
-//			Role parent = DB.getById(Role.class,role.getParentId());
+//			Role parent = DB.Pojo.getById(Role.class,role.getParentId());
 			if (ValUtil.toLongZero(role.getParentId()) == ValUtil.toLongZero(role.getId())) {
 				throw new ValidateException("父节点不可选择自身!");
 			}
 		}
 		role.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
-		return DB.insertOrUpdate(role)>0;
+		return DB.Pojo.insertOrUpdate(role)>0;
 	}
 
 	@Override
 	public List<RoleVO> search(String roleName, Long parentId) {
-		final WrapperQuery<Role> query = DB.query(Role.class);
+		final PojoQuery<Role> query = DB.Pojo.select(Role.class);
 		if (StringUtils.isNotEmpty(roleName)) {
 			query.lk(Role::getRoleName, roleName);
 		}
@@ -165,11 +165,11 @@ public class RoleServiceImpl implements IRoleService {
 
 	@Override
 	public boolean removeRole(String ids) {
-		int cnt = DB.query(Role.class).in(Role::getParentId, Func.toLongList(ids)).count();
+		int cnt = DB.Pojo.select(Role.class).in(Role::getParentId, Func.toLongList(ids)).count();
 		if (cnt > 0) {
 			throw new ValidateException("请先删除子节点!");
 		}
-		return DB.removeByIds(Role.class,ids)>0;
+		return DB.Pojo.removeByIds(Role.class,ids)>0;
 	}
 
 }

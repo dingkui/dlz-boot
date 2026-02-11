@@ -12,8 +12,8 @@ import com.dlz.boot.app.sys.system.wrapper.PostWrapper;
 import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.comm.util.StringUtils;
-import com.dlz.framework.db.modal.para.WrapperQuery;
-import com.dlz.framework.db.modal.result.Page;
+import com.dlz.db.modal.wrapper.PojoQuery;
+import com.dlz.db.modal.result.Page;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -67,11 +67,11 @@ public class SearchController extends BaseController {
     @ApiOperationSupport(order = 3)
     @ApiOperation(value = "岗位信息查询", notes = "传入postName")
     public R<Page<PostVO>> postSearch(String postName, Query query) {
-        final WrapperQuery<Post> postWrapperQuery = mkQuery(Post.class, query, null);
+        final PojoQuery<Post> postPojoQuery = mkQuery(Post.class, query, null);
         if (!StringUtils.isBlank(postName)) {
-            postWrapperQuery.lk(Post::getPostName, postName);
+            postPojoQuery.lk(Post::getPostName, postName);
         }
-        return R.data(PostWrapper.build().pageVO(postWrapperQuery.queryBeanPage()));
+        return R.data(PostWrapper.build().pageVO(postPojoQuery.queryBeanPage()));
     }
 
 }

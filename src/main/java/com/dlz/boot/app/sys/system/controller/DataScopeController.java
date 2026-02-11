@@ -8,8 +8,8 @@ import com.dlz.boot.app.sys.system.wrapper.DataScopeWrapper;
 import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.comm.cache.CacheHolder;
-import com.dlz.framework.db.modal.DB;
-import com.dlz.framework.db.modal.result.Page;
+import com.dlz.db.modal.DB;
+import com.dlz.db.modal.result.Page;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -38,7 +38,7 @@ public class DataScopeController extends BaseController {
 	@ApiOperationSupport(order = 1)
 	@ApiOperation(value = "详情", notes = "传入dataScope")
 	public R<DataScope> detail(DataScope dataScope) {
-		DataScope detail = DB.query(dataScope).queryBean();
+		DataScope detail = DB.Pojo.select(dataScope).queryBean();
 		return R.data(detail);
 	}
 
@@ -61,7 +61,7 @@ public class DataScopeController extends BaseController {
 	@ApiOperation(value = "新增", notes = "传入dataScope")
 	public R save(@Valid @RequestBody DataScope dataScope) {
 		CacheHolder.clearAll();
-		return R.status(DB.insertOrUpdate(dataScope)>0);
+		return R.status(DB.Pojo.insertOrUpdate(dataScope)>0);
 	}
 
 	/**
@@ -72,7 +72,7 @@ public class DataScopeController extends BaseController {
 	@ApiOperation(value = "修改", notes = "传入dataScope")
 	public R update(@Valid @RequestBody DataScope dataScope) {
 		CacheHolder.clearAll();
-		return R.status(DB.updateById(dataScope)>0);
+		return R.status(DB.Pojo.updateById(dataScope)>0);
 	}
 
 	/**
@@ -83,7 +83,7 @@ public class DataScopeController extends BaseController {
 	@ApiOperation(value = "新增或修改", notes = "传入dataScope")
 	public R submit(@Valid @RequestBody DataScope dataScope) {
 		CacheHolder.clearAll();
-		return R.status(DB.insertOrUpdate(dataScope)>0);
+		return R.status(DB.Pojo.insertOrUpdate(dataScope)>0);
 	}
 
 
@@ -95,7 +95,7 @@ public class DataScopeController extends BaseController {
 	@ApiOperation(value = "逻辑删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
 		CacheHolder.clearAll();
-		return R.status(DB.removeByIds(DataScope.class,ids)>0);
+		return R.status(DB.Pojo.removeByIds(DataScope.class,ids)>0);
 	}
 
 }

@@ -2,7 +2,7 @@ package com.dlz.boot.core.file;
 
 import com.dlz.boot.core.file.config.DlzFileProperties;
 import com.dlz.comm.util.DateUtil;
-import com.dlz.framework.holder.SpringHolder;
+import com.dlz.spring.holder.SpringHolder;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 import org.springframework.web.multipart.MultipartFile;

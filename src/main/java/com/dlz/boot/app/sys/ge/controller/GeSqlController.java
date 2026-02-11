@@ -5,7 +5,7 @@ import com.dlz.boot.app.sys.auth.aspect.RoleConstant;
 import com.dlz.boot.app.sys.system.cache.SysCacheEnums;
 import com.dlz.boot.comm.api.R;
 import com.dlz.comm.json.JSONMap;
-import com.dlz.framework.db.holder.SqlHolder;
+import com.dlz.db.holder.SqlHolder;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiParam;
