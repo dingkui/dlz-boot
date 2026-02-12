@@ -14,7 +14,6 @@ import com.dlz.comm.util.VAL;
 import com.dlz.db.helper.bean.ColumnInfo;
 import com.dlz.db.helper.bean.TableInfo;
 import com.dlz.db.helper.support.SqlHelper;
-import com.dlz.db.holder.DBHolder;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.wrapper.PojoQuery;
 import com.dlz.db.util.DbConvertUtil;

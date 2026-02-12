@@ -9,7 +9,7 @@ import com.dlz.boot.core.log.model.LogApi;
 import com.dlz.boot.core.log.model.LogError;
 import com.dlz.boot.core.log.model.LogUsual;
 import com.dlz.db.modal.DB;
-import com.dlz.db.modal.result.Page;
+import com.dlz.db.modal.dto.Page;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

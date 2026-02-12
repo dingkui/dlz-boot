@@ -12,7 +12,7 @@ import com.dlz.boot.app.sys.system.wrapper.DictWrapper;
 import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.db.modal.DB;
-import com.dlz.db.modal.result.Page;
+import com.dlz.db.modal.dto.Page;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;

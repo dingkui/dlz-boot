@@ -20,9 +20,9 @@ import com.dlz.comm.util.ValUtil;
 import com.dlz.comm.util.tree.TreeComm;
 import com.dlz.comm.util.tree.TreeUtil;
 import com.dlz.db.modal.DB;
-import com.dlz.db.modal.wrapper.SqlQuery;
+import com.dlz.db.modal.dto.Order;
 import com.dlz.db.modal.wrapper.PojoQuery;
-import com.dlz.db.modal.result.Order;
+import com.dlz.db.modal.wrapper.SqlQuery;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 

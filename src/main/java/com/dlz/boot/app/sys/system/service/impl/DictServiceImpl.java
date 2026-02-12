@@ -9,9 +9,7 @@ import com.dlz.boot.comm.constant.Const;
 import com.dlz.comm.exception.ValidateException;
 import com.dlz.comm.util.StringUtils;
 import com.dlz.comm.util.tree.TreeUtil;
-import com.dlz.db.holder.DBHolder;
 import com.dlz.db.modal.DB;
-import com.dlz.db.modal.wrapper.SqlQuery;
 import com.dlz.db.modal.wrapper.PojoQuery;
 import org.springframework.stereotype.Service;
 
@@ -26,52 +24,52 @@ import java.util.List;
 public class DictServiceImpl implements IDictService {
 
 
-	@Override
-	public List<DictVO> tree() {
-		final SqlQuery para = DB.Sql.select(" select id, parent_id, dict_value as title, id as value, id as \"key\" from sys_dict where is_deleted = 0");
-		return TreeUtil.toTree(DBHolder.getService().getBeanList(para,DictVO.class));
-	}
+    @Override
+    public List<DictVO> tree() {
+        final String sql = "select id, parent_id, dict_value as title, id as value, id as \"key\" from sys_dict where is_deleted = 0";
+        return TreeUtil.toTree(DB.Sql.select(sql).queryList(DictVO.class));
+    }
 
-	@Override
-	public List<DictVO> parentTree() {
-		final SqlQuery para = DB.Sql.select("select id, parent_id, dict_value as title, id as value, id as \"key\" from sys_dict where is_deleted = 0 and parent_id = 0");
-		return TreeUtil.toTree(DBHolder.getService().getBeanList(para,DictVO.class));
-	}
+    @Override
+    public List<DictVO> parentTree() {
+        final String sql = "select id, parent_id, dict_value as title, id as value, id as \"key\" from sys_dict where is_deleted = 0 and parent_id = 0";
+        return TreeUtil.toTree(DB.Sql.select(sql).queryList(DictVO.class));
+    }
 
 
-	@Override
-	public boolean submit(Dict dict) {
-		final PojoQuery<Dict> eq = DB.Pojo.select(Dict.class).eq(Dict::getCode, dict.getCode()).eq(Dict::getDictKey, dict.getDictKey());
-		if(StringUtils.isNotEmpty(dict.getId())){
-			eq.ne(Dict::getId, dict.getId());
-		}
-		int cnt = eq.count();
-		if (cnt > 0) {
-			throw new ValidateException("当前字典键值已存在!");
-		}
-		// 修改顶级字典后同步更新下属字典的编号
-		if (StringUtils.isNotEmpty(dict.getId()) && dict.getParentId().longValue() == Const.DlzConstant.TOP_PARENT_ID) {
-			Dict parent = DictCache.getById(dict.getId());
-			DB.Pojo.update(Dict.class)
-					.set(Dict::getCode, dict.getCode())
-					.eq(Dict::getCode, parent.getCode())
-					.ne(Dict::getParentId, Const.DlzConstant.TOP_PARENT_ID).execute();
-		}
-		if (StringUtils.isEmpty(dict.getParentId())) {
-			dict.setParentId(Const.DlzConstant.TOP_PARENT_ID);
-		}
-		dict.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
-		SysCacheEnums.DICT.clear();
-		return DB.Pojo.insertOrUpdate(dict)>0;
-	}
+    @Override
+    public boolean submit(Dict dict) {
+        final PojoQuery<Dict> eq = DB.Pojo.select(Dict.class).eq(Dict::getCode, dict.getCode()).eq(Dict::getDictKey, dict.getDictKey());
+        if (StringUtils.isNotEmpty(dict.getId())) {
+            eq.ne(Dict::getId, dict.getId());
+        }
+        int cnt = eq.count();
+        if (cnt > 0) {
+            throw new ValidateException("当前字典键值已存在!");
+        }
+        // 修改顶级字典后同步更新下属字典的编号
+        if (StringUtils.isNotEmpty(dict.getId()) && dict.getParentId().longValue() == Const.DlzConstant.TOP_PARENT_ID) {
+            Dict parent = DictCache.getById(dict.getId());
+            DB.Pojo.update(Dict.class)
+                    .set(Dict::getCode, dict.getCode())
+                    .eq(Dict::getCode, parent.getCode())
+                    .ne(Dict::getParentId, Const.DlzConstant.TOP_PARENT_ID).execute();
+        }
+        if (StringUtils.isEmpty(dict.getParentId())) {
+            dict.setParentId(Const.DlzConstant.TOP_PARENT_ID);
+        }
+        dict.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
+        SysCacheEnums.DICT.clear();
+        return DB.Pojo.insertOrUpdate(dict) > 0;
+    }
 
-	@Override
-	public boolean removeDict(String ids) {
-		int cnt = DB.Pojo.select(Dict.class).in(Dict::getParentId, ids).count();
-		if (cnt > 0) {
-			throw new ValidateException("请先删除子节点!");
-		}
-		return DB.Pojo.removeByIds(Dict.class,ids)>0;
-	}
+    @Override
+    public boolean removeDict(String ids) {
+        int cnt = DB.Pojo.select(Dict.class).in(Dict::getParentId, ids).count();
+        if (cnt > 0) {
+            throw new ValidateException("请先删除子节点!");
+        }
+        return DB.Pojo.removeByIds(Dict.class, ids) > 0;
+    }
 
 }

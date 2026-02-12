@@ -10,10 +10,8 @@ import com.dlz.comm.exception.ValidateException;
 import com.dlz.comm.json.JSONMap;
 import com.dlz.db.holder.SqlHolder;
 import com.dlz.db.modal.DB;
-import com.dlz.db.modal.result.Page;
-import com.dlz.db.modal.result.ResultMap;
-import com.dlz.db.service.ICommService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.dlz.db.modal.dto.Page;
+import com.dlz.db.modal.dto.ResultMap;
 
 import java.util.Locale;
 
@@ -23,8 +21,6 @@ import java.util.Locale;
 public class BaseGeController extends BaseController {
     private final static ICache cache = CacheHolder.get("code", new MemoryCache());
 
-    @Autowired
-    protected ICommService commService;
 
     protected void checkPermision(String name, String action) {
         AuthFun.checkPermision(name + "_" + action);
@@ -32,7 +28,7 @@ public class BaseGeController extends BaseController {
 
     protected String getTableName(String appName, String name) {
         return cache.getAndSetForever(appName, name, () -> {
-            String tableName = commService.getStr("select table_name from sys_code where service_name=? and name=?", appName, name);
+            String tableName = DB.Jdbc.select("select table_name from sys_code where service_name=? and name=?", appName, name).queryStr();
             if(tableName==null){
                 tableName =  appName+"_"+name;
             }
@@ -41,7 +37,7 @@ public class BaseGeController extends BaseController {
     }
 
     protected String getTableOptions(String appName, String name) {
-        return SysCacheEnums.CODE.get(getTableName(appName, name), () -> commService.getStr("select options from sys_code where service_name=? and name=?", appName, name));
+        return SysCacheEnums.CODE.get(getTableName(appName, name), () -> DB.Jdbc.select("select options from sys_code where service_name=? and name=?", appName, name).queryStr());
     }
 
 

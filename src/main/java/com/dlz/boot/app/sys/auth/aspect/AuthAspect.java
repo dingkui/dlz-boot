@@ -2,12 +2,9 @@ package com.dlz.boot.app.sys.auth.aspect;
 
 import com.dlz.boot.comm.api.ResultCode;
 import com.dlz.boot.comm.utils.ClassUtil;
-import com.dlz.boot.comm.utils.StringUtil;
 import com.dlz.boot.core.secure.exception.SecureException;
-import com.dlz.boot.core.secure.utils.AuthUtil;
 import com.dlz.comm.exception.SystemException;
 import com.dlz.comm.util.StringUtils;
-import com.dlz.comm.util.ValUtil;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;

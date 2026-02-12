@@ -17,7 +17,7 @@ import com.dlz.boot.comm.utils.BeanUtil;
 import com.dlz.comm.util.tree.TreeComm;
 import com.dlz.comm.util.tree.TreeUtil;
 import com.dlz.db.modal.DB;
-import com.dlz.db.modal.result.Page;
+import com.dlz.db.modal.dto.Page;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;

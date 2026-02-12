@@ -1,4 +1,4 @@
-package com.dlz.boot.comm.db;
+package com.dlz.boot.app.comm.base;
 
 import com.dlz.comm.exception.SystemException;
 import com.dlz.comm.util.system.Reflections;

@@ -3,13 +3,11 @@ package com.dlz.boot.app.sys.auth.utils;
 import com.dlz.boot.app.sys.auth.constant.TokenConstant;
 import com.dlz.boot.comm.utils.WebUtil;
 import com.dlz.boot.core.jwt.JwtUtil;
-import com.dlz.boot.core.jwt.config.JwtProperties;
 import com.dlz.boot.core.secure.TokenInfo;
 import com.dlz.boot.core.secure.TokenUser;
 import com.dlz.boot.core.secure.utils.SecureUtil;
 import com.dlz.comm.util.ValUtil;
 import com.dlz.comm.util.system.FieldReflections;
-import com.dlz.spring.holder.SpringHolder;
 import io.jsonwebtoken.Claims;
 import lombok.extern.slf4j.Slf4j;
 

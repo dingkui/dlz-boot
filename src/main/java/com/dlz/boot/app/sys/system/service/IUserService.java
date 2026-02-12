@@ -5,7 +5,7 @@ import com.dlz.boot.app.comm.base.Query;
 import com.dlz.boot.app.sys.system.entity.User;
 import com.dlz.boot.app.sys.system.excel.UserExcel;
 import com.dlz.boot.app.sys.system.vo.UserVO;
-import com.dlz.db.modal.result.Page;
+import com.dlz.db.modal.dto.Page;
 
 import java.util.List;
 
