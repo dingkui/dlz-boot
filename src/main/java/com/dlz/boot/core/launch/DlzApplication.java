@@ -62,7 +62,7 @@ public class DlzApplication {
 			// 默认dev开发
 			profile = Const.Profile.DEV_CODE;
 			activeProfileList.add(profile);
-			builder.profiles(profile);
+//			builder.profiles(profile);
 		} else if (activeProfileList.size() == 1) {
 			profile = activeProfileList.get(0);
 		} else {
@@ -72,7 +72,17 @@ public class DlzApplication {
 		// 获取 application.yml 中的配置
 		String argAppName = environment.getProperty("spring.application.name");
 		String runAppName = argAppName == null ? appName : argAppName;
-		builder.profiles("db","dlzboot","dlzfw","server","swagger",runAppName);
+		
+		// 根据配置决定是否启用swagger
+		List<String> configProfiles = new ArrayList<>(Arrays.asList("db","dlzboot","dlzfw","server"));
+		String swaggerEnable = environment.getProperty("dlz.boot.swagger.enable", "true");
+		if (Boolean.parseBoolean(swaggerEnable)) {
+			configProfiles.add("swagger");
+		}
+        configProfiles.add(profile);
+        configProfiles.add(runAppName);
+        final String[] array = configProfiles.toArray(new String[0]);
+        builder.profiles(array);
 		Properties props = System.getProperties();
 		props.setProperty("spring.application.name", runAppName);
 		props.setProperty("spring.profiles.active", profile);

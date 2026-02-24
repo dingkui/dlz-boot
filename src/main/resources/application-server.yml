@@ -18,10 +18,6 @@ server:
 
 #spring配置
 spring:
-  application:
-    name: dlz-boot
-  profiles:
-    active: dev
   servlet:
     multipart:
       enabled: true

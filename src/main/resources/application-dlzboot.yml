@@ -28,6 +28,7 @@ dlz:
     secure:
       #接口放行
       skip-url:
+        - /v3/api-docs/**
         - /s/**
         - /test/**
         - /favicon.ico
