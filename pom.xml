@@ -125,12 +125,6 @@
             <groupId>top.dlzio</groupId>
             <artifactId>dlz.db</artifactId>
             <version>${dlz.db.version}</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>io.swagger</groupId>
-                    <artifactId>swagger-annotations</artifactId>
-                </exclusion>
-            </exclusions>
         </dependency>
 
         <!--jwt-->
