@@ -6,10 +6,10 @@
     <parent>
         <groupId>top.dlzio</groupId>
         <artifactId>dlz.parent</artifactId>
-        <version>6.6.0-SNAPSHOT</version>
+        <version>6.6.1</version>
     </parent>
     <artifactId>dlz.boot</artifactId>
-    <version>6.6.0-SNAPSHOT</version><!--RootVer-->
+    <version>6.6.1-SNAPSHOT</version><!--RootVer-->
     <packaging>jar</packaging>
     <dependencies>
         <!--Spring-->
