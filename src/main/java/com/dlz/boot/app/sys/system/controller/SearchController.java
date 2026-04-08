@@ -14,7 +14,6 @@ import com.dlz.boot.comm.constant.Const;
 import com.dlz.comm.util.StringUtils;
 import com.dlz.db.modal.dto.Page;
 import com.dlz.db.modal.wrapper.PojoQuery;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
@@ -44,7 +43,6 @@ public class SearchController extends BaseController {
      * 角色信息查询
      */
     @GetMapping("/role")
-    @ApiOperationSupport(order = 1)
     @ApiOperation(value = "角色信息查询", notes = "传入roleName或者parentId")
     public R<List<RoleVO>> roleSearch(String roleName, Long parentId) {
         return R.data(roleService.search(roleName, parentId));
@@ -54,7 +52,6 @@ public class SearchController extends BaseController {
      * 部门信息查询
      */
     @GetMapping("/dept")
-    @ApiOperationSupport(order = 2)
     @ApiOperation(value = "部门信息查询", notes = "传入deptName或者parentId")
     public R<List<DeptVO>> deptSearch(String deptName, Long parentId) {
         return R.data(deptService.search(deptName, parentId));
@@ -64,7 +61,6 @@ public class SearchController extends BaseController {
      * 岗位信息查询
      */
     @GetMapping("/post")
-    @ApiOperationSupport(order = 3)
     @ApiOperation(value = "岗位信息查询", notes = "传入postName")
     public R<Page<PostVO>> postSearch(String postName, Query query) {
         final PojoQuery<Post> postPojoQuery = mkQuery(Post.class, query, null);

@@ -13,7 +13,6 @@ import com.dlz.boot.comm.constant.Const;
 import com.dlz.comm.cache.CacheHolder;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.dto.Page;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
@@ -41,7 +40,6 @@ public class TopMenuController extends BaseController {
 	 * 详情
 	 */
 	@GetMapping("/detail")
-	@ApiOperationSupport(order = 1)
 	@ApiOperation(value = "详情", notes = "传入topMenu")
 	public R<TopMenu> detail(TopMenu topMenu) {
 		return R.data(DB.Pojo.getById(TopMenu.class,topMenu.getId()));
@@ -51,7 +49,6 @@ public class TopMenuController extends BaseController {
 	 * 分页 顶部菜单表
 	 */
 	@GetMapping("/list")
-	@ApiOperationSupport(order = 2)
 	@ApiOperation(value = "分页", notes = "传入topMenu")
 	public R<Page<TopMenu>> list(TopMenu topMenu, Query query) {
 		return R.data(mkQuery(topMenu,query).queryBeanPage());
@@ -61,7 +58,6 @@ public class TopMenuController extends BaseController {
 	 * 新增 顶部菜单表
 	 */
 	@PostMapping("/save")
-	@ApiOperationSupport(order = 4)
 	@ApiOperation(value = "新增", notes = "传入topMenu")
 	public R save(@Valid @RequestBody TopMenu topMenu) {
 		return R.status(DB.Pojo.insertOrUpdate(topMenu)>0);
@@ -71,7 +67,6 @@ public class TopMenuController extends BaseController {
 	 * 修改 顶部菜单表
 	 */
 	@PostMapping("/update")
-	@ApiOperationSupport(order = 5)
 	@ApiOperation(value = "修改", notes = "传入topMenu")
 	public R update(@Valid @RequestBody TopMenu topMenu) {
 		return R.status(DB.Pojo.updateById(topMenu)>0);
@@ -81,7 +76,6 @@ public class TopMenuController extends BaseController {
 	 * 新增或修改 顶部菜单表
 	 */
 	@PostMapping("/submit")
-	@ApiOperationSupport(order = 6)
 	@ApiOperation(value = "新增或修改", notes = "传入topMenu")
 	public R submit(@Valid @RequestBody TopMenu topMenu) {
 		topMenu.setCreateTime(new Date());
@@ -94,7 +88,6 @@ public class TopMenuController extends BaseController {
 	 * 删除 顶部菜单表
 	 */
 	@PostMapping("/remove")
-	@ApiOperationSupport(order = 7)
 	@ApiOperation(value = "逻辑删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
 		DB.Pojo.delete(TopMenuSetting.class).in(TopMenuSetting::getMenuId,ids).execute();
@@ -105,7 +98,6 @@ public class TopMenuController extends BaseController {
 	 * 设置顶部菜单
 	 */
 	@PostMapping("/grant")
-	@ApiOperationSupport(order = 8)
 	@ApiOperation(value = "顶部菜单配置", notes = "传入topMenuId集合以及menuId集合")
 	public R grant(@RequestBody GrantVO grantVO) {
 		CacheHolder.clearAll();

@@ -17,7 +17,6 @@ import com.dlz.comm.cache.CacheHolder;
 import com.dlz.comm.util.StringUtils;
 import com.dlz.comm.util.tree.TreeComm;
 import com.dlz.db.modal.DB;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -46,7 +45,6 @@ public class RoleController extends BaseController {
 	 * 详情
 	 */
 	@GetMapping("/detail")
-	@ApiOperationSupport(order = 1)
 	@ApiOperation(value = "详情", notes = "传入role")
 	public R<RoleVO> detail(Role role) {
 		Role detail = DB.Pojo.select(role).queryBean();
@@ -61,7 +59,6 @@ public class RoleController extends BaseController {
 		@ApiImplicitParam(name = "roleName", value = "参数名称", paramType = "query", dataType = "string"),
 		@ApiImplicitParam(name = "roleAlias", value = "角色别名", paramType = "query", dataType = "string")
 	})
-	@ApiOperationSupport(order = 2)
 	@ApiOperation(value = "列表", notes = "传入role")
 	public R<List<RoleVO>> list(@ApiIgnore @RequestParam Map<String, Object> role) throws SQLException {
 		List<Role> list = DB.Pojo.select(Role.class).auto(role).queryBeanList();
@@ -72,7 +69,6 @@ public class RoleController extends BaseController {
 	 * 获取角色树形结构
 	 */
 	@GetMapping("/tree")
-	@ApiOperationSupport(order = 3)
 	@ApiOperation(value = "树形结构", notes = "树形结构")
 	public R<List<TreeComm>> tree() {
 		List<TreeComm> tree = roleService.tree();
@@ -83,7 +79,6 @@ public class RoleController extends BaseController {
 	 * 获取指定角色树形结构
 	 */
 	@GetMapping("/tree-by-id")
-	@ApiOperationSupport(order = 4)
 	@ApiOperation(value = "树形结构", notes = "树形结构")
 	public R<List<TreeComm>> treeById(Long roleId) {
 		List<TreeComm> tree = roleService.tree();
@@ -94,7 +89,6 @@ public class RoleController extends BaseController {
 	 * 新增或修改
 	 */
 	@PostMapping("/submit")
-	@ApiOperationSupport(order = 5)
 	@ApiOperation(value = "新增或修改", notes = "传入role")
 	public R submit(@Valid @RequestBody Role role) {
 		CacheHolder.clearAll();
@@ -105,7 +99,6 @@ public class RoleController extends BaseController {
 	 * 删除
 	 */
 	@PostMapping("/remove")
-	@ApiOperationSupport(order = 6)
 	@ApiOperation(value = "删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
 		CacheHolder.clearAll();
@@ -116,7 +109,6 @@ public class RoleController extends BaseController {
 	 * 设置角色权限
 	 */
 	@PostMapping("/grant")
-	@ApiOperationSupport(order = 7)
 	@ApiOperation(value = "权限设置", notes = "传入roleId集合以及menuId集合")
 	public R grant(@RequestBody GrantVO grantVO) {
 		CacheHolder.clearAll();
@@ -129,7 +121,6 @@ public class RoleController extends BaseController {
 	 */
 	@PreAuth(RoleConstant.PERMIT_ALL)
 	@GetMapping("/select")
-	@ApiOperationSupport(order = 8)
 	@ApiOperation(value = "下拉数据源", notes = "传入id集合")
 	public R<List<Role>> select(Long userId, String roleId) {
 		if (StringUtils.isNotEmpty(userId)) {

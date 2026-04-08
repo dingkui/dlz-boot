@@ -24,7 +24,6 @@ import com.dlz.comm.util.DateUtil;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.dto.Page;
 import com.dlz.db.modal.wrapper.PojoQuery;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
@@ -56,7 +55,6 @@ public class UserController extends BaseController {
 	/**
 	 * 查询单条
 	 */
-	@ApiOperationSupport(order = 1)
 	@ApiOperation(value = "查看详情", notes = "传入id")
 	@GetMapping("/detail")
 	@PreAuth(RoleConstant.IS_SYS_ADMIN)
@@ -68,7 +66,6 @@ public class UserController extends BaseController {
 	/**
 	 * 查询单条
 	 */
-	@ApiOperationSupport(order = 2)
 	@ApiOperation(value = "查看详情", notes = "传入id")
 	@GetMapping("/info")
 	public R<UserVO> info(TokenUser user) {
@@ -84,7 +81,6 @@ public class UserController extends BaseController {
 		@ApiImplicitParam(name = "account", value = "账号名", paramType = "query", dataType = "string"),
 		@ApiImplicitParam(name = "realName", value = "姓名", paramType = "query", dataType = "string")
 	})
-	@ApiOperationSupport(order = 3)
 	@ApiOperation(value = "列表", notes = "传入account和realName")
 	@PreAuth(RoleConstant.IS_SYS_ADMIN)
 	public R<Page<UserVO>> list(@ApiIgnore @RequestParam Map<String, Object> user, Query query) {
@@ -100,7 +96,6 @@ public class UserController extends BaseController {
 		@ApiImplicitParam(name = "account", value = "账号名", paramType = "query", dataType = "string"),
 		@ApiImplicitParam(name = "realName", value = "姓名", paramType = "query", dataType = "string")
 	})
-	@ApiOperationSupport(order = 3)
 	@ApiOperation(value = "列表", notes = "传入account和realName")
 	@PreAuth(RoleConstant.IS_SYS_ADMIN)
 	public R<Page<UserVO>> page(@ApiIgnore User user, Query query, Long deptId) {
@@ -125,7 +120,6 @@ public class UserController extends BaseController {
 	 * 新增或修改
 	 */
 	@PostMapping("/submit")
-	@ApiOperationSupport(order = 4)
 	@ApiOperation(value = "新增或修改", notes = "传入User")
 	@PreAuth(RoleConstant.IS_SYS_ADMIN)
 	public R submit(@Valid @RequestBody User user) {
@@ -137,7 +131,6 @@ public class UserController extends BaseController {
 	 * 修改
 	 */
 	@PostMapping("/update")
-	@ApiOperationSupport(order = 5)
 	@ApiOperation(value = "修改", notes = "传入User")
 	public R update(@Valid @RequestBody User user) {
 		SysCacheEnums.USER.clear();
@@ -148,7 +141,6 @@ public class UserController extends BaseController {
 	 * 删除
 	 */
 	@PostMapping("/remove")
-	@ApiOperationSupport(order = 6)
 	@ApiOperation(value = "删除", notes = "传入id集合")
 	@PreAuth(RoleConstant.IS_SYS_ADMIN)
 	public R remove(@RequestParam String ids) {
@@ -160,7 +152,6 @@ public class UserController extends BaseController {
 	 * 设置菜单权限
 	 */
 	@PostMapping("/grant")
-	@ApiOperationSupport(order = 7)
 	@ApiOperation(value = "权限设置", notes = "传入roleId集合以及menuId集合")
 	@PreAuth(RoleConstant.IS_SYS_ADMIN)
 	public R grant(@ApiParam(value = "userId集合", required = true) @RequestParam String userIds,
@@ -174,7 +165,6 @@ public class UserController extends BaseController {
 	 * 重置密码
 	 */
 	@PostMapping("/reset-password")
-	@ApiOperationSupport(order = 8)
 	@ApiOperation(value = "初始化密码", notes = "传入userId集合")
 	@PreAuth(RoleConstant.IS_SYS_ADMIN)
 	public R<String> resetPassword(@ApiParam(value = "userId集合", required = true) @RequestParam String userIds) {
@@ -187,7 +177,6 @@ public class UserController extends BaseController {
 	 * 修改密码
 	 */
 	@PostMapping("/update-password")
-	@ApiOperationSupport(order = 9)
 	@ApiOperation(value = "修改密码", notes = "传入密码")
 	public R updatePassword(TokenUser user, @ApiParam(value = "旧密码", required = true) @RequestParam String oldPassword,
                             @ApiParam(value = "新密码", required = true) @RequestParam String newPassword,
@@ -201,7 +190,6 @@ public class UserController extends BaseController {
 	 * 修改基本信息
 	 */
 	@PostMapping("/update-info")
-	@ApiOperationSupport(order = 10)
 	@ApiOperation(value = "修改基本信息", notes = "传入User")
 	public R updateInfo(@Valid @RequestBody JSONMap user) {
 		SysCacheEnums.USER.clear();
@@ -214,7 +202,6 @@ public class UserController extends BaseController {
 	 * 用户列表
 	 */
 	@GetMapping("/user-list")
-	@ApiOperationSupport(order = 11)
 	@ApiOperation(value = "用户列表", notes = "传入user")
 	public R<List<User>> userList(User user) {
 		List<User> list = DB.Pojo.select(user).queryBeanList();
@@ -225,7 +212,6 @@ public class UserController extends BaseController {
 	 * 导入用户
 	 */
 	@PostMapping("import-user")
-	@ApiOperationSupport(order = 12)
 	@ApiOperation(value = "导入用户", notes = "传入excel")
 	public R importUser(MultipartFile file, Integer isCovered) {
 		UserImporter userImporter = new UserImporter(userService, isCovered == 1);
@@ -238,7 +224,6 @@ public class UserController extends BaseController {
 	 * 导出用户
 	 */
 	@GetMapping("export-user")
-	@ApiOperationSupport(order = 13)
 	@ApiOperation(value = "导出用户", notes = "传入user")
 	public void exportUser(@ApiIgnore @RequestParam Map<String, Object> user, TokenUser TokenUser, HttpServletResponse response) {
 		final PojoQuery<User> eq = DB.Pojo.select(User.class).auto(user).eq(User::getIsDeleted, Const.DlzConstant.DB_NOT_DELETED);
@@ -250,7 +235,6 @@ public class UserController extends BaseController {
 	 * 导出模板
 	 */
 	@GetMapping("export-template")
-	@ApiOperationSupport(order = 14)
 	@ApiOperation(value = "导出模板")
 	public void exportUser(HttpServletResponse response) {
 		List<UserExcel> list = new ArrayList<>();
@@ -262,7 +246,6 @@ public class UserController extends BaseController {
 	 * 第三方注册用户
 	 */
 	@PostMapping("/register-guest")
-	@ApiOperationSupport(order = 15)
 	@ApiOperation(value = "第三方注册用户", notes = "传入user")
 	public R registerGuest(User user, Long oauthId) {
 		return R.status(userService.registerGuest(user, oauthId));
@@ -272,7 +255,6 @@ public class UserController extends BaseController {
 	 * 配置用户平台信息
 	 */
 	@PostMapping("/update-platform")
-	@ApiOperationSupport(order = 16)
 	@ApiOperation(value = "配置用户平台信息", notes = "传入user")
 	public R updatePlatform(Long userId, Integer userType, String userExt) {
 		return R.status(userService.updatePlatform(userId, userType, userExt));
@@ -281,7 +263,6 @@ public class UserController extends BaseController {
 	/**
 	 * 查看平台详情
 	 */
-	@ApiOperationSupport(order = 17)
 	@ApiOperation(value = "查看平台详情", notes = "传入id")
 	@GetMapping("/platform-detail")
 	@PreAuth(RoleConstant.IS_SYS_ADMIN)
@@ -300,7 +281,6 @@ public class UserController extends BaseController {
 		@ApiImplicitParam(name = "current", value = "当前页数", paramType = "query", dataType = "int"),
 		@ApiImplicitParam(name = "size", value = "每页数量", paramType = "query", dataType = "int")
 	})
-	@ApiOperationSupport(order = 18)
 	@ApiOperation(value = "用户列表查询", notes = "用户列表查询")
 	@GetMapping("/search/user")
 	public R<Page<UserVO>> userSearch(@ApiIgnore UserVO user, @ApiIgnore Query query) {
@@ -311,7 +291,6 @@ public class UserController extends BaseController {
 	 * 用户解锁
 	 */
 	@PostMapping("/unlock")
-	@ApiOperationSupport(order = 19)
 	@ApiOperation(value = "账号解锁", notes = "传入id")
 	@PreAuth(RoleConstant.IS_SYS_ADMIN)
 	public R unlock(String userIds) {

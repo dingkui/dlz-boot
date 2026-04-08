@@ -10,7 +10,6 @@ import com.dlz.boot.comm.constant.Const;
 import com.dlz.comm.cache.CacheHolder;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.dto.Page;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
@@ -35,7 +34,6 @@ public class DataScopeController extends BaseController {
 	 * 详情
 	 */
 	@GetMapping("/detail")
-	@ApiOperationSupport(order = 1)
 	@ApiOperation(value = "详情", notes = "传入dataScope")
 	public R<DataScope> detail(DataScope dataScope) {
 		DataScope detail = DB.Pojo.select(dataScope).queryBean();
@@ -46,7 +44,6 @@ public class DataScopeController extends BaseController {
 	 * 分页
 	 */
 	@GetMapping("/list")
-	@ApiOperationSupport(order = 2)
 	@ApiOperation(value = "分页", notes = "传入dataScope")
 	public R<Page<DataScopeVO>> list(DataScope dataScope, Query query) {
 		Page<DataScope> pages = mkQuery(dataScope,query).queryBeanPage();
@@ -57,7 +54,6 @@ public class DataScopeController extends BaseController {
 	 * 新增
 	 */
 	@PostMapping("/save")
-	@ApiOperationSupport(order = 3)
 	@ApiOperation(value = "新增", notes = "传入dataScope")
 	public R save(@Valid @RequestBody DataScope dataScope) {
 		CacheHolder.clearAll();
@@ -68,7 +64,6 @@ public class DataScopeController extends BaseController {
 	 * 修改
 	 */
 	@PostMapping("/update")
-	@ApiOperationSupport(order = 4)
 	@ApiOperation(value = "修改", notes = "传入dataScope")
 	public R update(@Valid @RequestBody DataScope dataScope) {
 		CacheHolder.clearAll();
@@ -79,7 +74,6 @@ public class DataScopeController extends BaseController {
 	 * 新增或修改
 	 */
 	@PostMapping("/submit")
-	@ApiOperationSupport(order = 5)
 	@ApiOperation(value = "新增或修改", notes = "传入dataScope")
 	public R submit(@Valid @RequestBody DataScope dataScope) {
 		CacheHolder.clearAll();
@@ -91,7 +85,6 @@ public class DataScopeController extends BaseController {
 	 * 删除
 	 */
 	@PostMapping("/remove")
-	@ApiOperationSupport(order = 6)
 	@ApiOperation(value = "逻辑删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
 		CacheHolder.clearAll();

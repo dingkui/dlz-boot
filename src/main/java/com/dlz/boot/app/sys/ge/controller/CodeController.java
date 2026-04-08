@@ -18,7 +18,6 @@ import com.dlz.db.modal.DB;
 import com.dlz.db.modal.wrapper.PojoQuery;
 import com.dlz.db.util.DbConvertUtil;
 import com.dlz.spring.holder.SpringHolder;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import lombok.extern.slf4j.Slf4j;
@@ -49,7 +48,6 @@ public class CodeController extends BaseGeController {
      * 复制
      */
     @PostMapping("/copy")
-    @ApiOperationSupport(order = 5)
     @ApiOperation(value = "复制", notes = "传入id")
     public R<Long> copy(@ApiParam(value = "主键", required = true) @RequestParam Long id) {
         Code code = PojoQuery.wrapper(Code.class).eq(Code::getId, id).queryBean();
@@ -65,7 +63,6 @@ public class CodeController extends BaseGeController {
      * 代码生成
      */
     @PostMapping("/gen")
-    @ApiOperationSupport(order = 6)
     @ApiOperation(value = "代码生成", notes = "传入ids")
     public R genCode(@ApiParam(value = "主键集合", required = true) @RequestParam String ids, @RequestParam(defaultValue = "sword") String system) {
         SqlHelper sqlHelper = SpringHolder.getBean(SqlHelper.class);

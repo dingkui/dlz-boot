@@ -18,7 +18,6 @@ import com.dlz.comm.util.tree.TreeComm;
 import com.dlz.comm.util.tree.TreeUtil;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.dto.Page;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -47,7 +46,6 @@ public class DictBizController extends BaseController {
 	 * 详情
 	 */
 	@GetMapping("/detail")
-	@ApiOperationSupport(order = 1)
 	@ApiOperation(value = "详情", notes = "传入dict")
 	public R<DictBizVO> detail(DictBiz dict) {
 		DictBiz detail = DB.Pojo.select(DictBiz.class).eq(DictBiz::getId, dict.getId()).queryBean();
@@ -62,7 +60,6 @@ public class DictBizController extends BaseController {
 			@ApiImplicitParam(name = "code", value = "字典编号", paramType = "query", dataType = "string"),
 			@ApiImplicitParam(name = "dictValue", value = "字典名称", paramType = "query", dataType = "string")
 	})
-	@ApiOperationSupport(order = 2)
 	@ApiOperation(value = "列表", notes = "传入dict")
 	public R<List<DictBizVO>> list(@ApiIgnore @RequestParam Map<String, Object> dict) {
 		List<DictBiz> list = DB.Pojo.select(DictBiz.class).auto(dict).orderByAsc(DictBiz::getSort).queryBeanList();
@@ -77,7 +74,6 @@ public class DictBizController extends BaseController {
 			@ApiImplicitParam(name = "code", value = "字典编号", paramType = "query", dataType = "string"),
 			@ApiImplicitParam(name = "dictValue", value = "字典名称", paramType = "query", dataType = "string")
 	})
-	@ApiOperationSupport(order = 3)
 	@ApiOperation(value = "列表", notes = "传入dict")
 	public R<Page<DictBizVO>> parentList(@ApiIgnore @RequestParam Map<String, Object> dict, Query query) {
 		return R.data(DB.Pojo.select(DictBiz.class)
@@ -98,7 +94,6 @@ public class DictBizController extends BaseController {
 			@ApiImplicitParam(name = "dictValue", value = "字典名称", paramType = "query", dataType = "string"),
 			@ApiImplicitParam(name = "parentId", value = "字典名称", paramType = "query", dataType = "string")
 	})
-	@ApiOperationSupport(order = 4)
 	@ApiOperation(value = "列表", notes = "传入dict")
 	public R<List<DictBizVO>> childList(@ApiIgnore @RequestParam Map<String, Object> dict, @RequestParam(required = false, defaultValue = "-1") Long parentId) {
 		if (parentId < 0) {
@@ -118,7 +113,6 @@ public class DictBizController extends BaseController {
 	 * 获取字典树形结构
 	 */
 	@GetMapping("/tree")
-	@ApiOperationSupport(order = 5)
 	@ApiOperation(value = "树形结构", notes = "树形结构")
 	public R<List<TreeComm>> tree() {
 		List<TreeComm> tree = dictService.tree();
@@ -129,7 +123,6 @@ public class DictBizController extends BaseController {
 	 * 获取字典树形结构
 	 */
 	@GetMapping("/parent-tree")
-	@ApiOperationSupport(order = 5)
 	@ApiOperation(value = "树形结构", notes = "树形结构")
 	public R<List<TreeComm>> parentTree() {
 		List<TreeComm> tree = dictService.parentTree();
@@ -140,7 +133,6 @@ public class DictBizController extends BaseController {
 	 * 新增或修改
 	 */
 	@PostMapping("/submit")
-	@ApiOperationSupport(order = 6)
 	@ApiOperation(value = "新增或修改", notes = "传入dict")
 	public R submit(@Valid @RequestBody DictBiz dict) {
 		SysCacheEnums.DICT_BIZ.clear();
@@ -152,7 +144,6 @@ public class DictBizController extends BaseController {
 	 * 删除
 	 */
 	@PostMapping("/remove")
-	@ApiOperationSupport(order = 7)
 	@ApiOperation(value = "删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
 		SysCacheEnums.DICT_BIZ.clear();
@@ -164,7 +155,6 @@ public class DictBizController extends BaseController {
 	 * 获取字典
 	 */
 	@GetMapping("/dictionary")
-	@ApiOperationSupport(order = 8)
 	@ApiOperation(value = "获取字典", notes = "获取字典")
 	public R<List<DictBiz>> dictionary(String code) {
 		return R.data(DictBizCache.getList(code));
@@ -174,7 +164,6 @@ public class DictBizController extends BaseController {
 	 * 获取字典树
 	 */
 	@GetMapping("/dictionary-tree")
-	@ApiOperationSupport(order = 9)
 	@ApiOperation(value = "获取字典树", notes = "获取字典树")
 	public R<List<DictBizVO>> dictionaryTree(String code) {
 		return R.data(DictBizWrapper.build().listNodeVO(DictBizCache.getList(code)));
@@ -185,7 +174,6 @@ public class DictBizController extends BaseController {
 	 * 获取字典树
 	 */
 	@GetMapping("/dictionary-tree2")
-	@ApiOperationSupport(order = 9)
 	@ApiOperation(value = "获取字典树", notes = "获取字典树")
 	public R<List<Dict2VO>> dictionaryTree2(String code) {
 		final List<Dict> list = DictCache.of(code).getList();

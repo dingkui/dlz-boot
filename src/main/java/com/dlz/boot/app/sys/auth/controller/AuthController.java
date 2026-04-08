@@ -26,7 +26,6 @@ import com.dlz.db.modal.DB;
 import com.dlz.db.modal.dto.Page;
 import com.dlz.db.modal.dto.ResultMap;
 import com.dlz.db.modal.wrapper.SqlQuery;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import com.github.xiaoymin.knife4j.annotations.ApiSort;
 import com.wf.captcha.SpecCaptcha;
 import io.swagger.annotations.*;
@@ -81,7 +80,6 @@ public class AuthController {
 		return  R.status(bool);
 	}
 	@GetMapping("/loginLogList")
-	@ApiOperationSupport(order = 1)
 	@ResponseBody
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "id", value = "项目ID"),

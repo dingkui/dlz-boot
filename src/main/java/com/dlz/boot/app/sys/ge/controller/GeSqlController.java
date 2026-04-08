@@ -6,7 +6,6 @@ import com.dlz.boot.app.sys.system.cache.SysCacheEnums;
 import com.dlz.boot.comm.api.R;
 import com.dlz.comm.json.JSONMap;
 import com.dlz.db.holder.SqlHolder;
-import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiParam;
 import lombok.AllArgsConstructor;
@@ -26,7 +25,6 @@ public class GeSqlController extends BaseGeController {
     private final String appName = "sys";
 
     @PostMapping(appName+"/submit_"+name)
-    @ApiOperationSupport(order = 1)
     @PreAuth(RoleConstant.IS_ADMINISTRATOR)
     public R submit(@ApiParam(value = "模块内容", required = true) @RequestBody JSONMap body) {
         int submit = doSubmit(appName, name, body);
@@ -39,7 +37,6 @@ public class GeSqlController extends BaseGeController {
     }
 
     @PostMapping(appName+"/remove_"+name)
-    @ApiOperationSupport(order = 2)
     @PreAuth(RoleConstant.IS_ADMINISTRATOR)
     public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
         int remove = doDelete(appName, name, ids);
