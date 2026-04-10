@@ -61,7 +61,7 @@ public class DlzApplication {
 		if (activeProfileList.isEmpty()) {
 			// 默认dev开发
 			profile = Const.Profile.DEV_CODE;
-			activeProfileList.add(profile);
+//			activeProfileList.add(profile);
 //			builder.profiles(profile);
 		} else if (activeProfileList.size() == 1) {
 			profile = activeProfileList.get(0);
@@ -79,8 +79,8 @@ public class DlzApplication {
 		if (Boolean.parseBoolean(swaggerEnable)) {
 			configProfiles.add("swagger");
 		}
-        configProfiles.add(profile);
         configProfiles.add(runAppName);
+        configProfiles.add(profile);
         final String[] array = configProfiles.toArray(new String[0]);
         builder.profiles(array);
 		Properties props = System.getProperties();
