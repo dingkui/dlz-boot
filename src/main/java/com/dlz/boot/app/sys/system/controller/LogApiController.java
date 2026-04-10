@@ -7,7 +7,6 @@ import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.boot.core.log.model.LogApi;
 import com.dlz.boot.core.log.model.LogError;
-import com.dlz.boot.core.log.model.LogUsual;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.dto.Page;
 import lombok.AllArgsConstructor;
@@ -29,8 +28,6 @@ import java.util.Map;
 @AllArgsConstructor
 @RequestMapping(Const.AppName.LOG_NAME)
 public class LogApiController extends BaseController {
-
-
 	/**
 	 * 查询单条
 	 */
@@ -63,21 +60,4 @@ public class LogApiController extends BaseController {
 	public R<Page<LogError>> errorList(@ApiIgnore @RequestParam Map<String, Object> log, Query query) {
 		return R.data(mkQuery(LogError.class,query,log).orderByDesc("create_time").queryBeanPage());
 	}
-
-	/**
-	 * 查询单条
-	 */
-	@GetMapping("/usual/detail")
-	public R<LogUsual> usualDetail(LogUsual log) {
-		return R.data(DB.Pojo.getById(LogUsual.class,log.getId()));
-	}
-
-	/**
-	 * 查询多条(分页)
-	 */
-	@GetMapping("/usual/list")
-	public R<Page<LogUsual>> usualList(@ApiIgnore @RequestParam Map<String, Object> log, Query query) {
-		return R.data(mkQuery(LogUsual.class,query,log).orderByDesc("create_time").queryBeanPage());
-	}
-
 }

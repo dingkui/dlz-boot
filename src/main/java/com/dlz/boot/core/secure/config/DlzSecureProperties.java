@@ -1,4 +1,4 @@
-package com.dlz.boot.core.secure.props;
+package com.dlz.boot.core.secure.config;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;

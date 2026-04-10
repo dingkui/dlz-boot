@@ -1,7 +1,9 @@
 package com.dlz.boot.core.log.aspect;
 
 import com.dlz.boot.core.log.annotation.ApiLog;
-import com.dlz.boot.core.log.publisher.ApiLogPublisher;
+import com.dlz.boot.core.log.config.DlzLogProperties;
+import com.dlz.boot.core.log.event.ApiLogPublisher;
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -14,10 +16,15 @@ import org.aspectj.lang.annotation.Aspect;
  */
 @Slf4j
 @Aspect
+@AllArgsConstructor
 public class ApiLogAspect {
+    private final DlzLogProperties properties;
 
 	@Around("@annotation(apiLog)")
 	public Object around(ProceedingJoinPoint point, ApiLog apiLog) throws Throwable {
+        if(!properties.getApiLog()){
+            return point.proceed();
+        }
 		//获取类名
 		String className = point.getTarget().getClass().getName();
 		//获取方法

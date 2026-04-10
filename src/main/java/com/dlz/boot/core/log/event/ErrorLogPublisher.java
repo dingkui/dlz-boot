@@ -1,8 +1,7 @@
-package com.dlz.boot.core.log.publisher;
+package com.dlz.boot.core.log.event;
 
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.boot.comm.utils.WebUtil;
-import com.dlz.boot.core.log.event.ErrorLogEvent;
 import com.dlz.boot.core.log.model.LogError;
 import com.dlz.boot.core.log.utils.LogAbstractUtil;
 import com.dlz.comm.util.ExceptionUtils;

@@ -3,12 +3,12 @@ package com.dlz.boot.core.log.utils;
 import com.dlz.boot.comm.utils.StringUtil;
 import com.dlz.boot.comm.utils.UrlUtil;
 import com.dlz.boot.comm.utils.WebUtil;
-import com.dlz.boot.core.launch.props.DlzProperties;
 import com.dlz.boot.core.launch.server.ServerInfo;
 import com.dlz.boot.core.log.model.LogAbstract;
 import com.dlz.boot.core.secure.utils.AuthUtil;
 import com.dlz.comm.consts.Str;
 import com.dlz.comm.util.DateUtil;
+import com.dlz.spring.config.BootConfig;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -40,14 +40,14 @@ public class LogAbstractUtil {
 	 * 向log中添加补齐其他的信息（eg：dlz、server等）
 	 *
 	 * @param logAbstract     日志基础类
-	 * @param dlzProperties 配置信息
+	 * @param bootConfig 配置信息
 	 * @param serverInfo      服务信息
 	 */
-	public static void addOtherInfoToLog(LogAbstract logAbstract, DlzProperties dlzProperties, ServerInfo serverInfo) {
-		logAbstract.setServiceId(dlzProperties.getName());
+	public static void addOtherInfoToLog(LogAbstract logAbstract, BootConfig bootConfig, ServerInfo serverInfo) {
+		logAbstract.setServiceId(bootConfig.getName());
 		logAbstract.setServerHost(serverInfo.getHostName());
 		logAbstract.setServerIp(serverInfo.getIpWithPort());
-		logAbstract.setEnv(dlzProperties.getEnv());
+		logAbstract.setEnv(bootConfig.getEnv());
 		logAbstract.setCreateTime(DateUtil.now());
 		if (logAbstract.getParams() == null) {
 			logAbstract.setParams( Str.EMPTY);

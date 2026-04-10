@@ -1,6 +1,6 @@
-package com.dlz.boot.core.jwt;
+package com.dlz.boot.core.secure.utils;
 
-import com.dlz.boot.core.jwt.config.JwtProperties;
+import com.dlz.boot.core.secure.config.JwtProperties;
 import com.dlz.comm.cache.CacheUtil;
 import com.dlz.comm.consts.Charsets;
 import io.jsonwebtoken.Claims;

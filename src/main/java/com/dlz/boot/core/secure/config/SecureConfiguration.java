@@ -2,9 +2,8 @@ package com.dlz.boot.core.secure.config;
 
 
 import com.dlz.boot.app.sys.auth.aspect.AuthAspect;
+import com.dlz.boot.comm.constant.Const;
 import com.dlz.boot.core.secure.interceptor.TokenInterceptor;
-import com.dlz.boot.core.secure.props.DlzSecureProperties;
-import com.dlz.boot.core.secure.registry.SecureRegistry;
 import lombok.AllArgsConstructor;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -13,6 +12,9 @@ import org.springframework.core.annotation.Order;
 import org.springframework.lang.NonNull;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 安全配置类
@@ -24,17 +26,50 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @AllArgsConstructor
 @EnableConfigurationProperties({DlzSecureProperties.class})
 public class SecureConfiguration implements WebMvcConfigurer {
-
-    private final SecureRegistry secureRegistry;
-
     private final DlzSecureProperties secureProperties;
 
     @Override
     public void addInterceptors(@NonNull InterceptorRegistry registry) {
+        /**
+         * 默认放行规则
+         */
+        final List<String> excludePathPatterns = new ArrayList<>();
+
+        excludePathPatterns.add("/actuator/health/**");
+
+        excludePathPatterns.add("/v2/api-docs/**");
+        excludePathPatterns.add("/v3/**");
+        excludePathPatterns.add("/swagger-resources/**");
+        excludePathPatterns.add("/doc.html");
+        excludePathPatterns.add("/js/**");
+        excludePathPatterns.add("/webjars/**");
+        excludePathPatterns.add("/druid/**");
+        excludePathPatterns.add("/favicon.ico");
+
+        excludePathPatterns.add("/error/**");
+        excludePathPatterns.add("/assets/**");
+        excludePathPatterns.add("/s/**");
+        excludePathPatterns.add("/ga/**");
+        excludePathPatterns.add("/file/**");
+
+        excludePathPatterns.add("/auth/**");
+        excludePathPatterns.add("/token/**");
+        excludePathPatterns.add("/log/**");
+        excludePathPatterns.add("/menu/routes");
+        excludePathPatterns.add("/menu/auth-routes");
+        excludePathPatterns.add("/menu/top-menu");
+        excludePathPatterns.add("/process/resource-view");
+        excludePathPatterns.add("/process/diagram-view");
+        excludePathPatterns.add("/manager/check-upload");
+
+        excludePathPatterns.add("/"+ Const.AppName.NAME_PREFIX + "auth/**");
+        excludePathPatterns.add("/"+Const.AppName.SYSTEM_NAME+"/menu/routes");
+        excludePathPatterns.add("/"+Const.AppName.SYSTEM_NAME+"/menu/auth-routes");
+        excludePathPatterns.add("/"+Const.AppName.SYSTEM_NAME+"/menu/top-menu");
+
         // 设置路径放行
         registry.addInterceptor(new TokenInterceptor())
-                .excludePathPatterns(secureRegistry.getExcludePatterns())
-                .excludePathPatterns(secureRegistry.getDefaultExcludePatterns())
+                .excludePathPatterns(excludePathPatterns)
                 .excludePathPatterns(secureProperties.getSkipUrl());
 
     }

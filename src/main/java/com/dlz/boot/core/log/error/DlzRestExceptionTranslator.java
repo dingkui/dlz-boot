@@ -5,7 +5,7 @@ import com.dlz.boot.comm.api.ResultCode;
 import com.dlz.boot.comm.utils.UrlUtil;
 import com.dlz.boot.comm.utils.WebUtil;
 import com.dlz.boot.core.log.config.DlzLogProperties;
-import com.dlz.boot.core.log.publisher.ErrorLogPublisher;
+import com.dlz.boot.core.log.event.ErrorLogPublisher;
 import com.dlz.boot.core.secure.exception.SecureException;
 import com.dlz.comm.exception.ValidateException;
 import com.dlz.comm.util.ExceptionUtils;

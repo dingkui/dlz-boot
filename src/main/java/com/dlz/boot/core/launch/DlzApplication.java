@@ -1,7 +1,6 @@
 package com.dlz.boot.core.launch;
 
 import com.dlz.boot.comm.constant.Const;
-import com.dlz.boot.core.launch.utils.PropsUtil;
 import com.dlz.comm.consts.Charsets;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -100,7 +99,8 @@ public class DlzApplication {
 		}catch (Exception e){
 			props.setProperty("logging.config", "classpath:log/logback-default.xml");
 		}
-		PropsUtil.setProperty(props, "spring.datasource.dynamic.enabled", "false");
+		setProperty(props, "spring.datasource.dynamic.enabled", "false");
+
 //		// 加载自定义组件
 //		List<LauncherService> launcherList = new ArrayList<>();
 //		ServiceLoader.load(LauncherService.class).forEach(launcherList::add);
@@ -108,7 +108,11 @@ public class DlzApplication {
 //			.forEach(launcherService -> launcherService.launcher(builder, runAppName, profile, isLocalDev()));
 		return builder;
 	}
-
+    public static void setProperty(Properties props, String key, String value) {
+        if (StringUtils.isEmpty(props.getProperty(key))) {
+            props.setProperty(key, value);
+        }
+    }
 	/**
 	 * 判断是否为本地开发环境
 	 *

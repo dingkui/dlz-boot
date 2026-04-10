@@ -1,4 +1,4 @@
-package com.dlz.boot.core.jwt.constant;
+package com.dlz.boot.core.secure.constant;
 
 /**
  * Jwt常量

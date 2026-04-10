@@ -30,7 +30,7 @@ public class DlzWebMvcConfiguration implements WebMvcConfigurer {
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         String path = dlzFileProperties.getResourceRoot();
-        registry.addResourceHandler(new String[]{"file/**","upload/**"}).addResourceLocations(new String[]{"file:" + path + "/upload/"});
+        registry.addResourceHandler("file/**","upload/**").addResourceLocations("file:" + path + "/upload/");
         dlzFileProperties.getResources().forEach(item->{
             String[] s = item.split(" ");
             List<String> collect = Arrays.stream(s).collect(Collectors.toList());

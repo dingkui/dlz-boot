@@ -34,4 +34,9 @@ public class DlzLogProperties {
 	 * 是否开启异常日志推送
 	 */
 	private Boolean errorLog = true;
+
+	/**
+	 * 是否开启API日志推送
+	 */
+	private Boolean apiLog = true;
 }

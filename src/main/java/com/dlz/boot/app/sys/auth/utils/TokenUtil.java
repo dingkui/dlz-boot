@@ -2,7 +2,7 @@ package com.dlz.boot.app.sys.auth.utils;
 
 import com.dlz.boot.app.sys.auth.constant.TokenConstant;
 import com.dlz.boot.comm.utils.WebUtil;
-import com.dlz.boot.core.jwt.JwtUtil;
+import com.dlz.boot.core.secure.utils.JwtUtil;
 import com.dlz.boot.core.secure.TokenInfo;
 import com.dlz.boot.core.secure.TokenUser;
 import com.dlz.boot.core.secure.utils.SecureUtil;

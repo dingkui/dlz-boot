@@ -1,4 +1,4 @@
-package com.dlz.boot.core.launch.utils;
+package com.dlz.boot.comm.util;
 
 import org.springframework.util.StringUtils;
 
@@ -13,7 +13,7 @@ import java.util.Enumeration;
  *
  * @author dk
  */
-public class INetUtil {
+public class NetUtil {
 	public static final String LOCAL_HOST = "127.0.0.1";
 
 	/**
@@ -44,7 +44,7 @@ public class INetUtil {
 	public static String getHostIp() {
 		String hostAddress;
 		try {
-			InetAddress address = INetUtil.getLocalHostLANAddress();
+			InetAddress address = NetUtil.getLocalHostLANAddress();
 			// force a best effort reverse DNS lookup
 			hostAddress = address.getHostAddress();
 			if (StringUtils.isEmpty(hostAddress)) {

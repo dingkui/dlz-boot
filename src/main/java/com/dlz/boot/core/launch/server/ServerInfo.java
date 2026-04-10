@@ -1,6 +1,6 @@
 package com.dlz.boot.core.launch.server;
 
-import com.dlz.boot.core.launch.utils.INetUtil;
+import com.dlz.boot.comm.util.NetUtil;
 import lombok.Getter;
 import org.springframework.beans.factory.SmartInitializingSingleton;
 import org.springframework.beans.factory.annotation.Value;
@@ -21,8 +21,8 @@ public class ServerInfo implements SmartInitializingSingleton {
 	private String ipWithPort;
 	@Override
 	public void afterSingletonsInstantiated() {
-		this.hostName = INetUtil.getHostName();
-		this.ip = INetUtil.getHostIp();
+		this.hostName = NetUtil.getHostName();
+		this.ip = NetUtil.getHostIp();
 		this.ipWithPort = String.format("%s:%d", ip, port);
 	}
 }

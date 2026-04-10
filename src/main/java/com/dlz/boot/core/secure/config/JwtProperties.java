@@ -1,6 +1,6 @@
-package com.dlz.boot.core.jwt.config;
+package com.dlz.boot.core.secure.config;
 
-import com.dlz.boot.core.jwt.constant.JwtConstant;
+import com.dlz.boot.core.secure.constant.JwtConstant;
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

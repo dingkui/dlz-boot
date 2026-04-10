@@ -1,6 +1,6 @@
-package com.dlz.boot.core.jwt.config;
+package com.dlz.boot.core.secure.config;
 
-import com.dlz.boot.core.jwt.JwtUtil;
+import com.dlz.boot.core.secure.utils.JwtUtil;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.SmartInitializingSingleton;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;

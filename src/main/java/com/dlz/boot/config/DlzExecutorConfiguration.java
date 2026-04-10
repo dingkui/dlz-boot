@@ -3,9 +3,9 @@ package com.dlz.boot.config;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.boot.comm.error.ErrorType;
 import com.dlz.boot.comm.error.ErrorUtil;
-import com.dlz.boot.core.launch.props.DlzProperties;
 import com.dlz.boot.core.log.event.ErrorLogEvent;
 import com.dlz.boot.core.log.model.LogError;
+import com.dlz.spring.config.BootConfig;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -39,7 +39,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 @AllArgsConstructor
 public class DlzExecutorConfiguration extends AsyncConfigurerSupport {
 
-	private final DlzProperties dlzProperties;
+	private final BootConfig bootConfig;
 	private final ApplicationEventPublisher publisher;
 
 	@Bean
@@ -56,18 +56,18 @@ public class DlzExecutorConfiguration extends AsyncConfigurerSupport {
 		return taskExecutor -> {
 			taskExecutor.setThreadNamePrefix("async-scheduler");
 			taskExecutor.setRejectedExecutionHandler(new ThreadPoolExecutor.CallerRunsPolicy());
-			taskExecutor.setErrorHandler(new DlzErrorHandler( dlzProperties, publisher));
+			taskExecutor.setErrorHandler(new DlzErrorHandler( bootConfig, publisher));
 		};
 	}
 
 	@Override
 	public AsyncUncaughtExceptionHandler getAsyncUncaughtExceptionHandler() {
-		return new DlzAsyncUncaughtExceptionHandler(dlzProperties, publisher);
+		return new DlzAsyncUncaughtExceptionHandler(bootConfig, publisher);
 	}
 
 	@RequiredArgsConstructor
 	private static class DlzAsyncUncaughtExceptionHandler implements AsyncUncaughtExceptionHandler {
-		private final DlzProperties dlzProperties;
+		private final BootConfig bootConfig;
 		private final ApplicationEventPublisher eventPublisher;
 
 		@Override
@@ -76,8 +76,8 @@ public class DlzExecutorConfiguration extends AsyncConfigurerSupport {
 			LogError logError = new LogError();
 			// 服务信息、环境、异常类型
 			logError.setParams(ErrorType.ASYNC.getType());
-			logError.setEnv(dlzProperties.getEnv());
-			logError.setServiceId(dlzProperties.getName());
+			logError.setEnv(bootConfig.getEnv());
+			logError.setServiceId(bootConfig.getName());
 			logError.setRequestUri(MDC.get(Const.DlzConstant.MDC_REQUEST_ID_KEY));
 			// 堆栈信息
 			ErrorUtil.initErrorInfo(error, logError);
@@ -89,7 +89,7 @@ public class DlzExecutorConfiguration extends AsyncConfigurerSupport {
 
 	@RequiredArgsConstructor
 	private static class DlzErrorHandler implements ErrorHandler {
-		private final DlzProperties dlzProperties;
+		private final BootConfig bootConfig;
 		private final ApplicationEventPublisher eventPublisher;
 
 		@Override
@@ -98,8 +98,8 @@ public class DlzExecutorConfiguration extends AsyncConfigurerSupport {
 			LogError logError = new LogError();
 			// 服务信息、环境、异常类型
 			logError.setParams(ErrorType.SCHEDULER.getType());
-			logError.setServiceId(dlzProperties.getName());
-			logError.setEnv(dlzProperties.getEnv());
+			logError.setServiceId(bootConfig.getName());
+			logError.setEnv(bootConfig.getEnv());
 			logError.setRequestUri(MDC.get(Const.DlzConstant.MDC_REQUEST_ID_KEY));
 			// 堆栈信息
 			ErrorUtil.initErrorInfo(error, logError);

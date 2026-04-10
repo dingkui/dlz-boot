@@ -1,8 +1,7 @@
 package com.dlz.boot.core.secure.utils;
 
 import com.dlz.boot.app.sys.auth.constant.TokenConstant;
-import com.dlz.boot.core.jwt.JwtUtil;
-import com.dlz.boot.core.jwt.config.JwtProperties;
+import com.dlz.boot.core.secure.config.JwtProperties;
 import com.dlz.boot.core.secure.TokenInfo;
 import com.dlz.spring.holder.SpringHolder;
 import io.jsonwebtoken.JwtBuilder;
