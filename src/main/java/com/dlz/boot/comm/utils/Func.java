@@ -640,16 +640,6 @@ public class Func {
     public static boolean simpleMatch(String[] patterns, String str) {
         return PatternMatchUtils.simpleMatch(patterns, str);
     }
-
-    /**
-     * 生成uuid
-     *
-     * @return UUID
-     */
-    public static String randomUUID() {
-        return StringUtil.randomUUID();
-    }
-
     /**
      * 转义HTML用于安全过滤
      *

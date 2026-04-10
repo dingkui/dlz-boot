@@ -1,7 +1,7 @@
 package com.dlz.boot.core.log.error;
 
 import com.dlz.comm.util.JacksonUtil;
-import com.dlz.comm.util.encry.TraceUtil;
+import com.dlz.comm.util.id.TraceUtil;
 import org.springframework.boot.autoconfigure.web.ErrorProperties;
 import org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController;
 import org.springframework.boot.web.error.ErrorAttributeOptions;

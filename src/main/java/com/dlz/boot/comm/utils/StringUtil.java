@@ -218,16 +218,6 @@ public class StringUtil extends org.springframework.util.StringUtils {
 	}
 
 	/**
-	 * 生成uuid
-	 *
-	 * @return UUID
-	 */
-	public static String randomUUID() {
-		ThreadLocalRandom random = ThreadLocalRandom.current();
-		return new UUID(random.nextLong(), random.nextLong()).toString().replace( Str.DASH,  Str.EMPTY);
-	}
-
-	/**
 	 * 转义HTML用于安全过滤
 	 *
 	 * @param html html

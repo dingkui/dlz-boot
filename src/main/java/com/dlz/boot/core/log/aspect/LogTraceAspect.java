@@ -1,6 +1,6 @@
 package com.dlz.boot.core.log.aspect;
 
-import com.dlz.comm.util.encry.TraceUtil;
+import com.dlz.comm.util.id.TraceUtil;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;

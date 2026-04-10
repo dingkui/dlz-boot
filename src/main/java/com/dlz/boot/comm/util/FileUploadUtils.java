@@ -6,7 +6,7 @@ import com.dlz.comm.exception.ValidateException;
 import com.dlz.comm.util.DateUtil;
 import com.dlz.comm.util.ExceptionUtils;
 import com.dlz.comm.util.StringUtils;
-import com.dlz.comm.util.encry.UuidUtil;
+import com.dlz.comm.util.id.UuidUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.multipart.MultipartFile;
 

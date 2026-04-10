@@ -22,6 +22,7 @@ import com.dlz.boot.core.secure.utils.JwtUtil;
 import com.dlz.comm.cache.CacheUtil;
 import com.dlz.comm.exception.ValidateException;
 import com.dlz.comm.util.StringUtils;
+import com.dlz.comm.util.id.UuidUtil;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.dto.Page;
 import com.dlz.db.modal.dto.ResultMap;
@@ -35,7 +36,6 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.Date;
-import java.util.UUID;
 
 /**
  * 令牌端点
@@ -163,7 +163,7 @@ public class AuthController {
 		SpecCaptcha specCaptcha = new SpecCaptcha(130, 48, properties.getAuthCaptchaLength());
 		specCaptcha.setCharType(properties.getAuthCaptchaType());
 		String verCode = specCaptcha.text().toLowerCase();
-		String key = UUID.randomUUID().toString();
+		String key = UuidUtil.randomUUID();
 		// 存入redis并设置过期时间为30分钟
 		CacheUtil.put(CacheNames.CAPTCHA_KEY, key, verCode, 30000);
 		// 将key和base64返回给前端

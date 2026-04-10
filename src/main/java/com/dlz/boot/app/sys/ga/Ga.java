@@ -9,7 +9,7 @@ import com.dlz.comm.exception.ValidateException;
 import com.dlz.comm.json.JSONMap;
 import com.dlz.comm.util.*;
 import com.dlz.comm.util.encry.ByteUtil;
-import com.dlz.comm.util.encry.TraceUtil;
+import com.dlz.comm.util.id.TraceUtil;
 import com.dlz.comm.util.web.HttpEnum;
 import com.dlz.comm.util.web.HttpRequestParam;
 import com.dlz.comm.util.web.HttpUtil;
