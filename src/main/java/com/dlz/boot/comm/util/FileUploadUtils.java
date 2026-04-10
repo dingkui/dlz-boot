@@ -1,12 +1,12 @@
 package com.dlz.boot.comm.util;
 
 import com.dlz.boot.app.sys.system.cache.ParamCache;
-import com.dlz.boot.comm.util.id.UuidUtil;
 import com.dlz.comm.exception.BussinessException;
 import com.dlz.comm.exception.ValidateException;
 import com.dlz.comm.util.DateUtil;
 import com.dlz.comm.util.ExceptionUtils;
 import com.dlz.comm.util.StringUtils;
+import com.dlz.comm.util.encry.UuidUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -101,7 +101,7 @@ public class FileUploadUtils {
 
 	public static final String extractFilename(MultipartFile file) {
 		String extension = getExtension(file);
-		return DateUtil.DATE_MINI.formatNow() + "/" + UuidUtil.generateShortUuid() + "." + extension;
+		return DateUtil.DATE_MINI.formatNow() + "/" + UuidUtil.shortUuid() + "." + extension;
 	}
 
 	/**

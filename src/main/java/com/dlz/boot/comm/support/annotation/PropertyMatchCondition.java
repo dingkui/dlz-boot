@@ -1,4 +1,4 @@
-package com.dlz.boot.comm.util.annotation;
+package com.dlz.boot.comm.support.annotation;
 
 import com.dlz.comm.json.JSONMap;
 import org.springframework.context.annotation.Condition;

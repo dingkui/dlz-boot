@@ -1,9 +1,4 @@
-//
-// Source code recreated from a .class file by IntelliJ IDEA
-// (powered by FernFlower decompiler)
-//
-
-package com.dlz.boot.comm.util.annotation;
+package com.dlz.boot.comm.support.annotation;
 
 import org.springframework.context.annotation.Conditional;
 
