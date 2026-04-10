@@ -16,6 +16,7 @@ import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.boot.comm.support.Kv;
 import com.dlz.boot.core.secure.TokenUser;
+import com.dlz.boot.core.secure.utils.AuthUtil;
 import com.dlz.comm.util.StringUtils;
 import com.dlz.comm.util.tree.TreeComm;
 import com.dlz.db.modal.DB;
@@ -148,8 +149,9 @@ public class MenuController extends BaseController {
 	 */
 	@GetMapping("/routes")
 	@ApiOperation(value = "前端菜单数据", notes = "前端菜单数据")
-	public R<List<MenuVO>> routes(TokenUser user, Long topMenuId) {
-		List<MenuVO> list = menuService.routes((user == null) ? null : user.getRoleId(), topMenuId);
+	public R<List<MenuVO>> routes(Long topMenuId) {
+        TokenUser user=AuthUtil.getUser();
+        List<MenuVO> list = menuService.routes((user == null) ? null : user.getRoleId(), topMenuId);
 		return R.data(list);
 	}
 
@@ -158,7 +160,8 @@ public class MenuController extends BaseController {
 	 */
 	@GetMapping("/buttons")
 	@ApiOperation(value = "前端按钮数据", notes = "前端按钮数据")
-	public R<List<MenuVO>> buttons(TokenUser user) {
+	public R<List<MenuVO>> buttons() {
+        TokenUser user=AuthUtil.getUser();
 		List<MenuVO> list = menuService.buttons(user.getRoleId());
 		return R.data(list);
 	}
@@ -185,7 +188,8 @@ public class MenuController extends BaseController {
 	 */
 	@GetMapping("/grant-tree")
 	@ApiOperation(value = "权限分配树形结构", notes = "权限分配树形结构")
-	public R<GrantTreeVO> grantTree(TokenUser user) {
+	public R<GrantTreeVO> grantTree() {
+        TokenUser user=AuthUtil.getUser();
 		GrantTreeVO vo = new GrantTreeVO();
 		vo.setMenu(menuService.tree(null));
 		vo.setDataScope(menuService.grantDataScopeTree(user));
@@ -233,7 +237,8 @@ public class MenuController extends BaseController {
 	 */
 	@GetMapping("/top-menu")
 	@ApiOperation(value = "顶部菜单数据", notes = "顶部菜单数据")
-	public R<List<TopMenu>> topMenu(TokenUser user) {
+	public R<List<TopMenu>> topMenu() {
+        TokenUser user=AuthUtil.getUser();
 		if (StringUtils.isEmpty(user)) {
 			return null;
 		}
@@ -246,7 +251,8 @@ public class MenuController extends BaseController {
 	 */
 	@GetMapping("auth-routes")
 	@ApiOperation(value = "菜单的角色权限")
-	public R<List<Kv>> authRoutes(TokenUser user) {
+	public R<List<Kv>> authRoutes() {
+        TokenUser user=AuthUtil.getUser();
 		if (StringUtils.isEmpty(user)) {
 			return null;
 		}

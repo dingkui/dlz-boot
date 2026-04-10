@@ -1,4 +1,4 @@
-package com.dlz.boot.app.comm.filter.request;
+package com.dlz.boot.config.filter;
 
 import lombok.AllArgsConstructor;
 import org.springframework.util.AntPathMatcher;

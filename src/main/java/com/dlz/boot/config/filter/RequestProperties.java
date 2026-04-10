@@ -1,4 +1,4 @@
-package com.dlz.boot.app.comm.filter.request;
+package com.dlz.boot.config.filter;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -7,18 +7,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Xss配置类
+ * Request配置类
  *
  * @author dk
  */
 @Data
-@ConfigurationProperties("dlz.boot.xss")
-public class XssProperties {
+@ConfigurationProperties("dlz.boot.request")
+public class RequestProperties {
 
 	/**
-	 * 开启xss
+	 * 开启自定义request
 	 */
-	private Boolean enabled = true;
+	private Boolean enabled = false;
 
 	/**
 	 * 放行url

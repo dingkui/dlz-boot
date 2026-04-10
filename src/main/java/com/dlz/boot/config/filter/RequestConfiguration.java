@@ -1,8 +1,5 @@
 package com.dlz.boot.config.filter;
 
-import com.dlz.boot.app.comm.filter.request.DlzRequestFilter;
-import com.dlz.boot.app.comm.filter.request.RequestProperties;
-import com.dlz.boot.app.comm.filter.request.XssProperties;
 import lombok.AllArgsConstructor;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;

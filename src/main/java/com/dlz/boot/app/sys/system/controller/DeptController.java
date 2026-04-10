@@ -61,7 +61,7 @@ public class DeptController extends BaseController {
 		@ApiImplicitParam(name = "fullName", value = "部门全称", paramType = "query", dataType = "string")
 	})
 	@ApiOperation(value = "列表", notes = "传入dept")
-	public R<List<DeptVO>> list(@ApiIgnore @RequestParam Map<String, Object> dept, TokenUser TokenUser) {
+	public R<List<DeptVO>> list(@ApiIgnore @RequestParam Map<String, Object> dept) {
 		List<Dept> list = mkQuery(Dept.class,null,dept).queryBeanList();
 		return R.data(DeptWrapper.build().listNodeVO(list));
 	}
@@ -75,7 +75,7 @@ public class DeptController extends BaseController {
 		@ApiImplicitParam(name = "fullName", value = "部门全称", paramType = "query", dataType = "string")
 	})
 	@ApiOperation(value = "懒加载列表", notes = "传入dept")
-	public R<List<DeptVO>> lazyList(@ApiIgnore @RequestParam Map<String, Object> dept, Long parentId, TokenUser TokenUser) {
+	public R<List<DeptVO>> lazyList(@ApiIgnore @RequestParam Map<String, Object> dept, Long parentId) {
 		List<DeptVO> list = deptService.lazyList(parentId, dept);
 		return R.data(DeptWrapper.build().listNodeLazyVO(list));
 	}
@@ -85,7 +85,7 @@ public class DeptController extends BaseController {
 	 */
 	@GetMapping("/tree")
 	@ApiOperation(value = "树形结构", notes = "树形结构")
-	public R<List<TreeComm>> tree(TokenUser TokenUser) {
+	public R<List<TreeComm>> tree() {
 		List<TreeComm> tree = deptService.tree();
 		return R.data(tree);
 	}

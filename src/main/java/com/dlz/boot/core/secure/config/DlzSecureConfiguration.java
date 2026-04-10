@@ -8,6 +8,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.lang.NonNull;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
@@ -21,11 +22,11 @@ import java.util.List;
  *
  * @author dk
  */
-@Order
 @Configuration(proxyBeanMethods = false)
 @AllArgsConstructor
 @EnableConfigurationProperties({DlzSecureProperties.class})
-public class SecureConfiguration implements WebMvcConfigurer {
+@Order(Ordered.HIGHEST_PRECEDENCE)
+public class DlzSecureConfiguration implements WebMvcConfigurer {
     private final DlzSecureProperties secureProperties;
 
     @Override

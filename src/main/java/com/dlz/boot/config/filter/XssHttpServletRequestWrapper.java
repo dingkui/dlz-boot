@@ -1,4 +1,4 @@
-package com.dlz.boot.app.comm.filter.request;
+package com.dlz.boot.config.filter;
 
 import com.dlz.boot.comm.utils.StringUtil;
 import com.dlz.boot.comm.utils.WebUtil;

@@ -1,6 +1,8 @@
-package com.dlz.boot.config.mvc;
+package com.dlz.boot.config;
 
 
+import com.dlz.boot.comm.convert.EnumToStringConverter;
+import com.dlz.boot.comm.convert.StringToEnumConverter;
 import com.dlz.comm.consts.Charsets;
 import com.dlz.comm.util.DateUtil;
 import lombok.AllArgsConstructor;
@@ -11,6 +13,7 @@ import org.springframework.format.FormatterRegistry;
 import org.springframework.format.datetime.DateFormatter;
 import org.springframework.http.converter.*;
 import org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.util.List;
@@ -23,7 +26,7 @@ import java.util.List;
 @Configuration(proxyBeanMethods = false)
 @AllArgsConstructor
 @Order(Ordered.HIGHEST_PRECEDENCE)
-public class MessageConfiguration implements WebMvcConfigurer {
+public class DlzMvcConfiguration implements WebMvcConfigurer {
 	/**
 	 * 使用 JACKSON 作为JSON MessageConverter
 	 * 消息转换，内置断点续传，下载和字符串
@@ -44,6 +47,27 @@ public class MessageConfiguration implements WebMvcConfigurer {
 	public void addFormatters(FormatterRegistry registry) {
 		registry.addFormatter(new DateFormatter(DateUtil.PATTERN_DATE));
 		registry.addFormatter(new DateFormatter(DateUtil.PATTERN_DATETIME));
+
+        registry.addConverter(new EnumToStringConverter());
+        registry.addConverter(new StringToEnumConverter());
 	}
+
+//    @Override
+//    public void addArgumentResolvers(List<HandlerMethodArgumentResolver> argumentResolvers) {
+//        argumentResolvers.add(new TokenArgumentResolver());
+//    }
+
+    /**
+     * 跨域配置
+     */
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/cors/**")
+                .allowedOrigins("*")
+                .allowedHeaders("*")
+                .allowedMethods("*")
+                .maxAge(3600)
+                .allowCredentials(true);
+    }
 
 }

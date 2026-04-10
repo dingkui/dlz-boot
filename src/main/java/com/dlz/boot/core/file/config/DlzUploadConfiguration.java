@@ -1,13 +1,11 @@
 package com.dlz.boot.core.file.config;
 
-import com.dlz.boot.app.comm.support.resolver.TokenArgumentResolver;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
-import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
@@ -25,7 +23,7 @@ import java.util.stream.Collectors;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 @AllArgsConstructor
 @EnableConfigurationProperties({DlzFileProperties.class})
-public class DlzWebMvcConfiguration implements WebMvcConfigurer {
+public class DlzUploadConfiguration implements WebMvcConfigurer {
     private final DlzFileProperties dlzFileProperties;
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
@@ -39,10 +37,4 @@ public class DlzWebMvcConfiguration implements WebMvcConfigurer {
             registry.addResourceHandler(s[0]).addResourceLocations(objects);
         });
     }
-
-    @Override
-    public void addArgumentResolvers(List<HandlerMethodArgumentResolver> argumentResolvers) {
-        argumentResolvers.add(new TokenArgumentResolver());
-    }
-
 }

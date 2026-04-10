@@ -18,6 +18,7 @@ import com.dlz.boot.comm.constant.Const;
 import com.dlz.boot.comm.utils.Func;
 import com.dlz.boot.core.excel.util.ExcelUtil;
 import com.dlz.boot.core.secure.TokenUser;
+import com.dlz.boot.core.secure.utils.AuthUtil;
 import com.dlz.comm.cache.CacheUtil;
 import com.dlz.comm.json.JSONMap;
 import com.dlz.comm.util.DateUtil;
@@ -68,7 +69,8 @@ public class UserController extends BaseController {
 	 */
 	@ApiOperation(value = "查看详情", notes = "传入id")
 	@GetMapping("/info")
-	public R<UserVO> info(TokenUser user) {
+	public R<UserVO> info() {
+        TokenUser user= AuthUtil.getUser();
 		User detail = DB.Pojo.select(User.class).eq("id", user.getUserId()).queryBean();
 		return R.data(UserWrapper.build().entityVO(detail));
 	}
@@ -178,9 +180,10 @@ public class UserController extends BaseController {
 	 */
 	@PostMapping("/update-password")
 	@ApiOperation(value = "修改密码", notes = "传入密码")
-	public R updatePassword(TokenUser user, @ApiParam(value = "旧密码", required = true) @RequestParam String oldPassword,
+	public R updatePassword(@ApiParam(value = "旧密码", required = true) @RequestParam String oldPassword,
                             @ApiParam(value = "新密码", required = true) @RequestParam String newPassword,
                             @ApiParam(value = "新密码", required = true) @RequestParam String newPassword1) {
+        TokenUser user=AuthUtil.getUser();
 		boolean temp = userService.updatePassword(user.getUserId(), oldPassword, newPassword, newPassword1);
 		SysCacheEnums.USER.clear();
 		return R.status(temp);
@@ -225,7 +228,7 @@ public class UserController extends BaseController {
 	 */
 	@GetMapping("export-user")
 	@ApiOperation(value = "导出用户", notes = "传入user")
-	public void exportUser(@ApiIgnore @RequestParam Map<String, Object> user, TokenUser TokenUser, HttpServletResponse response) {
+	public void exportUser(@ApiIgnore @RequestParam Map<String, Object> user, HttpServletResponse response) {
 		final PojoQuery<User> eq = DB.Pojo.select(User.class).auto(user).eq(User::getIsDeleted, Const.DlzConstant.DB_NOT_DELETED);
 		List<UserExcel> list = eq.queryList(UserExcel.class);
 		ExcelUtil.export(response, "用户数据" + DateUtil.DATE_MINI.formatNow(), "用户数据表", list, UserExcel.class);
