@@ -464,7 +464,7 @@ mvn spring-boot:run
 
 # 方式三：打包运行
 mvn clean package
-java -jar target/dlz.boot-6.6.1-SNAPSHOT.jar
+java -jar target/dlz.boot-6.6.2-SNAPSHOT.jar
 ```
 
 ### 5. 访问应用
@@ -782,7 +782,7 @@ dlz.boot/
 
 ## 🔄 版本历史
 
-### v6.6.1-SNAPSHOT (当前版本)
+### v6.6.2-SNAPSHOT (当前版本)
 - ✨ 完善权限管理体系
 - ✨ 优化 DLZ-DB 框架性能
 - ✨ 新增代码生成器
