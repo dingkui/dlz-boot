@@ -11,7 +11,6 @@ spring:
   datasource:
 #    driver-class-name: dm.jdbc.driver.DmDriver
 #    url: jdbc:dm://${db.host}?rwSeparate=1&amp;rwPercent=25
-
     #driver-class-name: org.postgresql.Driver
     #driver-class-name: oracle.jdbc.OracleDriver
     driver-class-name: com.mysql.cj.jdbc.Driver

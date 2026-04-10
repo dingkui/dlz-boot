@@ -25,8 +25,9 @@ spring:
       max-request-size: 1024MB
   mvc:
     throw-exception-if-no-handler-found: false
-  resources:
-    add-mappings: false
   devtools:
     restart:
       log-condition-evaluation-delta: false
+  web:
+    resources:
+      add-mappings: false
