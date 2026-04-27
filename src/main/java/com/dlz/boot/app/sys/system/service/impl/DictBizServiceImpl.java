@@ -61,7 +61,7 @@ public class DictBizServiceImpl implements IDictBizService {
 		if(StringUtils.isNotEmpty(dict.getId())){
 			return DB.Pojo.updateById(dict)>0;
 		}else{
-			return DB.Pojo.insert(dict).execute()>0;
+			return DB.Pojo.insert(dict)>0;
 		}
 	}
 

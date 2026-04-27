@@ -104,7 +104,7 @@ public class DeptServiceImpl implements IDeptService {
 		if (cnt > 0) {
 			throw new ValidateException("请先删除子节点!");
 		}
-		return DB.Pojo.removeByIds(Dept.class,ids)>0;
+		return DB.Pojo.deleteByIds(Dept.class,ids)>0;
 	}
 
 	@Override

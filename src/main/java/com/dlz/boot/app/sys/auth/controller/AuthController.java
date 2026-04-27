@@ -74,7 +74,7 @@ public class AuthController {
 			loginLog.setUserName(user.getAccount());
 			loginLog.setLastLoginTime(date);
 			loginLog.setOnline(online);
-			DB.Pojo.save(loginLog);
+			DB.Pojo.insert(loginLog);
 			bool = true;
 		}
 		return  R.status(bool);

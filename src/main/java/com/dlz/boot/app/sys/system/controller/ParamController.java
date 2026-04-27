@@ -70,7 +70,7 @@ public class ParamController extends BaseController {
 	@ApiOperation(value = "逻辑删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
 		SysCacheEnums.PARAM.clear();
-		return R.status(DB.Pojo.removeByIds(Param.class,ids)>0);
+		return R.status(DB.Pojo.deleteByIds(Param.class,ids)>0);
 	}
 
 

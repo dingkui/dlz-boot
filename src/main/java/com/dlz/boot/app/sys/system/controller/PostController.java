@@ -67,7 +67,7 @@ public class PostController extends BaseController {
 	@ApiOperation(value = "新增", notes = "传入post")
 	public R save(@Valid @RequestBody Post post) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.insert(post).execute()>0);
+		return R.status(DB.Pojo.insert(post)>0);
 	}
 
 	/**
@@ -98,7 +98,7 @@ public class PostController extends BaseController {
 	@ApiOperation(value = "逻辑删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.removeByIds(Param.class,ids)>0);
+		return R.status(DB.Pojo.deleteByIds(Param.class,ids)>0);
 	}
 
 	/**

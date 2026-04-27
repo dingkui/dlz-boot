@@ -48,18 +48,10 @@ public class BaseController {
         return queryWrapper.page(query.toPage()).queryBeanPage();
     }
     protected <T> int insertOrUpdate(T obj) {
-        final Object id = FieldReflections.getValue(obj, "id", true);
-        if (StringUtils.isEmpty(id)) {
-            return DB.Pojo.insert(obj).execute();
-        }
-        return DB.Pojo.updateById(obj);
+        return DB.Pojo.insertOrUpdate(obj);
     }
 
     protected <T> int updateById(T obj) {
-        final Object id = FieldReflections.getValue(obj, "id", true);
-        if (StringUtils.isEmpty(id)) {
-            throw new SystemException("id不能为空");
-        }
         return DB.Pojo.updateById(obj);
     }
 

@@ -69,7 +69,7 @@ public class DictServiceImpl implements IDictService {
         if (cnt > 0) {
             throw new ValidateException("请先删除子节点!");
         }
-        return DB.Pojo.removeByIds(Dict.class, ids) > 0;
+        return DB.Pojo.deleteByIds(Dict.class, ids) > 0;
     }
 
 }

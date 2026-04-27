@@ -56,7 +56,8 @@ public class CodeController extends BaseGeController {
         code.setColumns(null);
         code.setTablePrefix(null);
         code.setName(null);
-        return R.data(DB.Pojo.insert(code).insertWithAutoKey());
+        DB.Pojo.insert(code);
+        return R.data(code.getId());
     }
 
     /**
@@ -180,7 +181,7 @@ public class CodeController extends BaseGeController {
                             menu.setAction(0);
                             menu.setIsOpen(1);
                             menu.setIsDeleted(0);
-                            DB.Pojo.insert(menu).execute();
+                            DB.Pojo.insert(menu);
                             menuId = menu.getId();
                         }
                         for (int i = 0; i < ops.size(); i++) {
@@ -204,7 +205,7 @@ public class CodeController extends BaseGeController {
                                 opMenu.setAction(2);
                                 opMenu.setIsOpen(1);
                                 opMenu.setIsDeleted(0);
-                                DB.Pojo.insert(opMenu).insertWithAutoKey();
+                                DB.Pojo.insert(opMenu);
                             }
                         }
                         DB.Pojo.delete(Menu.class).eq(Menu::getCode, beanName).eq(Menu::getIsDeleted, 1).execute();

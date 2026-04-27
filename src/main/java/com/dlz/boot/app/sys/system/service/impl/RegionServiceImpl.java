@@ -55,7 +55,7 @@ public class RegionServiceImpl implements IRegionService {
 			region.setVillageCode(code);
 			region.setVillageName(name);
 		}
-		return DB.Pojo.insert(region).execute()>0;
+		return DB.Pojo.insert(region)>0;
 	}
 
 	@Override
@@ -64,7 +64,7 @@ public class RegionServiceImpl implements IRegionService {
 		if (cnt > 0) {
 			throw new ValidateException("请先删除子节点!");
 		}
-		return DB.Pojo.removeByIds(Region.class,id,"code")>0;
+		return DB.Pojo.deleteByIds(Region.class,id,"code")>0;
 	}
 
 	@Override
@@ -91,7 +91,7 @@ public class RegionServiceImpl implements IRegionService {
 			if (isCovered) {
 				DB.Pojo.insertOrUpdate(region);
 			} else {
-				DB.Pojo.insert(region).execute();
+				DB.Pojo.insert(region);
 			}
 		});
 	}

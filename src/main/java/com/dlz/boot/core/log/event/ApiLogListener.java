@@ -32,7 +32,7 @@ public class ApiLogListener {
 		Map<String, Object> source = (Map<String, Object>) event.getSource();
 		LogApi logApi = (LogApi) source.get(Const.LogEvent.EVENT_LOG);
 		LogAbstractUtil.addOtherInfoToLog(logApi, bootConfig, serverInfo);
-		DB.Pojo.insert(logApi).execute();
+		DB.Pojo.insert(logApi);
 	}
 
 }

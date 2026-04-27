@@ -53,7 +53,7 @@ public class UserServiceImpl implements IUserService {
 		if (userCount > 0 && StringUtils.isEmpty(user.getId())) {
 			throw new ValidateException(StringUtils.formatMsg("当前用户 [{}] 已存在!", user.getAccount()));
 		}
-		return DB.Pojo.insert(user).execute()>0 && submitUserDept(user);
+		return DB.Pojo.insert(user)>0 && submitUserDept(user);
 	}
 
 	@Override
@@ -84,7 +84,7 @@ public class UserServiceImpl implements IUserService {
 			UserDept userDept = new UserDept();
 			userDept.setUserId(user.getId());
 			userDept.setDeptId(deptId);
-			DB.Pojo.insert(userDept).execute();
+			DB.Pojo.insert(userDept);
 		});
 		return true;
 	}

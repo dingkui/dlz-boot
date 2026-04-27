@@ -220,7 +220,7 @@ public class MenuServiceImpl implements IMenuService {
         if (cnt > 0) {
             throw new ValidateException("请先删除子节点!");
         }
-        return DB.Pojo.removeByIds(Menu.class, ids) > 0;
+        return DB.Pojo.deleteByIds(Menu.class, ids) > 0;
     }
 
     @Override

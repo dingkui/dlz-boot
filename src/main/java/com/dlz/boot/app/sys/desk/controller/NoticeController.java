@@ -100,7 +100,7 @@ public class NoticeController extends BaseController {
 	@PostMapping("/remove")
 	@ApiOperation(value = "逻辑删除", notes = "传入notice")
 	public R remove(@ApiParam(value = "主键集合") @RequestParam String ids) {
-		return R.status(DB.Pojo.removeByIds(Notice.class,ids)>0);
+		return R.status(DB.Pojo.deleteByIds(Notice.class,ids)>0);
 	}
 
 }
