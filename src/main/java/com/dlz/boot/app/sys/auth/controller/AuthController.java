@@ -89,7 +89,7 @@ public class AuthController {
 	})
 	@ApiOperation(value = "登录用户信息-分页", notes = "传入proFw")
 	public R<Page<ResultMap>> loginLogList(String id, String userId, String userName, String online, Query query) {
-		DB.Sql.executer("key.sys.loginLog.off").execute();
+		DB.Sql.execute("key.sys.loginLog.off");
 		SqlQuery pm = DB.Sql.select("key.sys.loginLog.list");
 		pm.addPara("id", id);
 		pm.addPara("userId", userId);
