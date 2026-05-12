@@ -1,6 +1,6 @@
 # DLZ.Boot 企业级应用开发框架
 
-<div align="center">
+<div>
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![JDK](https://img.shields.io/badge/JDK-8+-green.svg)](https://www.oracle.com/java/)
@@ -841,7 +841,7 @@ dlz.boot/
 
 ---
 
-<div align="center">
+<div>
 
 **简单的事情简单做，复杂的事情也能简单做。**
 

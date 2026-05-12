@@ -10,13 +10,13 @@ import com.dlz.boot.app.sys.system.wrapper.RoleWrapper;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.boot.comm.utils.Func;
 import com.dlz.boot.core.secure.utils.AuthUtil;
-import com.dlz.comm.exception.ValidateException;
-import com.dlz.comm.util.StringUtils;
-import com.dlz.comm.util.ValUtil;
-import com.dlz.comm.util.tree.TreeComm;
-import com.dlz.comm.util.tree.TreeUtil;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.wrapper.PojoQuery;
+import com.dlz.kit.exception.ValidateException;
+import com.dlz.kit.util.StringUtils;
+import com.dlz.kit.util.ValUtil;
+import com.dlz.kit.util.tree.TreeComm;
+import com.dlz.kit.util.tree.TreeUtil;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -142,7 +142,7 @@ public class RoleServiceImpl implements IRoleService {
 			role.setParentId(Const.DlzConstant.TOP_PARENT_ID);
 		}
 		if (role.getParentId() > 0) {
-//			Role parent = DB.Pojo.getById(Role.class,role.getParentId());
+//			Role parent = DB.Pojo.selectById(Role.class,role.getParentId());
 			if (ValUtil.toLongZero(role.getParentId()) == ValUtil.toLongZero(role.getId())) {
 				throw new ValidateException("父节点不可选择自身!");
 			}
@@ -155,7 +155,7 @@ public class RoleServiceImpl implements IRoleService {
 	public List<RoleVO> search(String roleName, Long parentId) {
 		final PojoQuery<Role> query = DB.Pojo.select(Role.class);
 		if (StringUtils.isNotEmpty(roleName)) {
-			query.lk(Role::getRoleName, roleName);
+			query.like(Role::getRoleName, roleName);
 		}
 		if (StringUtils.isNotEmpty(parentId) && parentId > 0L) {
 			query.eq(Role::getParentId, parentId);

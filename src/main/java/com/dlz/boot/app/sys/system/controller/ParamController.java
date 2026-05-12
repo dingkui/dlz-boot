@@ -35,7 +35,7 @@ public class ParamController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入param")
 	public R<Param> detail(Param param) {
-		return R.data(DB.Pojo.getById(Param.class,param.getId()));
+		return R.data(DB.Pojo.selectById(Param.class,param.getId()));
 	}
 
 	/**

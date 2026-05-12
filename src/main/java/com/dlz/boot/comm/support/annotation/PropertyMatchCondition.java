@@ -1,6 +1,6 @@
 package com.dlz.boot.comm.support.annotation;
 
-import com.dlz.comm.json.JSONMap;
+import com.dlz.kit.json.JSONMap;
 import org.springframework.context.annotation.Condition;
 import org.springframework.context.annotation.ConditionContext;
 import org.springframework.core.type.AnnotatedTypeMetadata;

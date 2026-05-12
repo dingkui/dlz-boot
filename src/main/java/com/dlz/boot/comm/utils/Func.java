@@ -1,10 +1,11 @@
 package com.dlz.boot.comm.utils;
 
-import com.dlz.comm.consts.Charsets;
-import com.dlz.comm.consts.Str;
-import com.dlz.comm.util.DateUtil;
-import com.dlz.comm.util.IoUtil;
-import com.dlz.comm.util.ValUtil;
+import com.dlz.kit.consts.Charsets;
+import com.dlz.kit.consts.Str;
+import com.dlz.kit.exception.SystemException;
+import com.dlz.kit.util.DateUtil;
+import com.dlz.kit.util.IoUtil;
+import com.dlz.kit.util.ValUtil;
 import org.springframework.util.PatternMatchUtils;
 import org.springframework.util.StringUtils;
 
@@ -169,7 +170,7 @@ public class Func {
      * @return 数组是否不为空
      */
     public static boolean isNotEmpty(Object[] array) {
-        return com.dlz.comm.util.StringUtils.isNotEmpty(array);
+        return com.dlz.kit.util.StringUtils.isNotEmpty(array);
     }
 
     /**
@@ -1115,7 +1116,7 @@ public class Func {
         } else if (object instanceof TemporalAccessor) {
             return DateUtil.formatter(pattern).format((TemporalAccessor) object);
         }
-        throw new IllegalArgumentException("未支持的对象:" + object + ",格式:" + object);
+        throw new SystemException("未支持的对象:" + object + ",格式:" + object);
     }
 
 

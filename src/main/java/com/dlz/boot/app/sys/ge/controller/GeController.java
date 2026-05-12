@@ -2,11 +2,11 @@ package com.dlz.boot.app.sys.ge.controller;
 
 import com.dlz.boot.app.sys.auth.aspect.AuthFun;
 import com.dlz.boot.comm.api.R;
-import com.dlz.comm.json.JSONMap;
 import com.dlz.db.modal.dto.Page;
 import com.dlz.db.modal.dto.ResultMap;
 import com.dlz.db.modal.wrapper.SqlExecute;
 import com.dlz.db.modal.wrapper.SqlQuery;
+import com.dlz.kit.json.JSONMap;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import org.springframework.web.bind.annotation.*;

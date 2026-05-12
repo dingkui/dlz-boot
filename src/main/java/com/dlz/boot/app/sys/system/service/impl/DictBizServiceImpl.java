@@ -5,12 +5,12 @@ import com.dlz.boot.app.sys.system.cache.SysCacheEnums;
 import com.dlz.boot.app.sys.system.entity.DictBiz;
 import com.dlz.boot.app.sys.system.service.IDictBizService;
 import com.dlz.boot.comm.constant.Const;
-import com.dlz.comm.exception.ValidateException;
-import com.dlz.comm.util.StringUtils;
-import com.dlz.comm.util.tree.TreeComm;
-import com.dlz.comm.util.tree.TreeUtil;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.wrapper.PojoQuery;
+import com.dlz.kit.exception.ValidateException;
+import com.dlz.kit.util.StringUtils;
+import com.dlz.kit.util.tree.TreeComm;
+import com.dlz.kit.util.tree.TreeUtil;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

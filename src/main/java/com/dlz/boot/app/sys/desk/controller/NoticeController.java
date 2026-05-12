@@ -36,7 +36,7 @@ public class NoticeController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入notice")
 	public R<NoticeVO> detail(Notice notice) {
-		return R.data(NoticeWrapper.build().entityVO(DB.Pojo.getById(Notice.class,notice.getId())));
+		return R.data(NoticeWrapper.build().entityVO(DB.Pojo.selectById(Notice.class,notice.getId())));
 	}
 
 	/**

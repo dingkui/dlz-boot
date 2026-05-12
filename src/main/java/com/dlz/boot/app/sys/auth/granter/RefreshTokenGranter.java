@@ -4,8 +4,8 @@ import com.dlz.boot.app.sys.auth.provider.ITokenGranter;
 import com.dlz.boot.app.sys.auth.utils.TokenUtil;
 import com.dlz.boot.comm.api.ResultCode;
 import com.dlz.boot.core.secure.exception.SecureException;
-import com.dlz.comm.exception.ValidateException;
-import com.dlz.comm.util.StringUtils;
+import com.dlz.kit.exception.ValidateException;
+import com.dlz.kit.util.StringUtils;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 

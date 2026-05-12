@@ -7,8 +7,8 @@ import com.dlz.boot.app.sys.system.entity.Menu;
 import com.dlz.boot.app.sys.system.vo.MenuVO;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.boot.comm.utils.BeanUtil;
-import com.dlz.comm.util.ValUtil;
-import com.dlz.comm.util.tree.TreeUtil;
+import com.dlz.kit.util.ValUtil;
+import com.dlz.kit.util.tree.TreeUtil;
 
 import java.util.List;
 import java.util.Objects;

@@ -1,7 +1,7 @@
 package com.dlz.boot.app.sys.ge.controller;
 
-import com.dlz.comm.json.JSONMap;
 import com.dlz.db.modal.dto.Page;
+import com.dlz.kit.json.JSONMap;
 import lombok.Data;
 
 import java.io.Serializable;

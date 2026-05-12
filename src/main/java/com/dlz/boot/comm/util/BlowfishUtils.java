@@ -1,8 +1,8 @@
 package com.dlz.boot.comm.util;
 
 
-import com.dlz.comm.exception.SystemException;
-import com.dlz.comm.json.JSONMap;
+import com.dlz.kit.exception.SystemException;
+import com.dlz.kit.json.JSONMap;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;

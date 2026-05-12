@@ -1,9 +1,9 @@
 package com.dlz.boot.app.comm.base;
 
-import com.dlz.comm.util.StringUtils;
-import com.dlz.comm.util.ValUtil;
 import com.dlz.db.modal.dto.Order;
 import com.dlz.db.modal.dto.Page;
+import com.dlz.kit.util.StringUtils;
+import com.dlz.kit.util.ValUtil;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;

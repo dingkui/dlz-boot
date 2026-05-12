@@ -1,5 +1,7 @@
 package com.dlz.boot.app.comm.validate;
 
+import com.dlz.kit.exception.ValidateException;
+
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
@@ -19,7 +21,7 @@ public class IdCardCheckUtil {
 	public static void main(String[] args) {
 		if (!check("62042219165525666019")) {
 			System.out.println("身份证号格式有误");
-			throw new IllegalArgumentException("身份证号格式有误,请重新录入");
+			throw new ValidateException("身份证号格式有误,请重新录入");
 		} else {
 			System.out.println("身份证号合法");
 		}

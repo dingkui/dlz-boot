@@ -1,6 +1,6 @@
 package com.dlz.boot.comm.support;
 
-import com.dlz.comm.json.IUniversalVals;
+import com.dlz.kit.json.IUniversalVals;
 import org.springframework.util.LinkedCaseInsensitiveMap;
 
 import java.sql.Time;

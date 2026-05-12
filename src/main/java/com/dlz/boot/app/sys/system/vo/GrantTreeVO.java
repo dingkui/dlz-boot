@@ -1,6 +1,6 @@
 package com.dlz.boot.app.sys.system.vo;
 
-import com.dlz.comm.util.tree.TreeComm;
+import com.dlz.kit.util.tree.TreeComm;
 import lombok.Data;
 
 import java.io.Serializable;

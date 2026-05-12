@@ -3,8 +3,8 @@ package com.dlz.boot.config;
 
 import com.dlz.boot.comm.convert.EnumToStringConverter;
 import com.dlz.boot.comm.convert.StringToEnumConverter;
-import com.dlz.comm.consts.Charsets;
-import com.dlz.comm.util.DateUtil;
+import com.dlz.kit.consts.Charsets;
+import com.dlz.kit.util.DateUtil;
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;

@@ -1,9 +1,9 @@
 package com.dlz.boot.comm.error;
 
 import com.dlz.boot.core.log.model.LogError;
-import com.dlz.comm.util.DateUtil;
-import com.dlz.comm.util.ExceptionUtils;
-import com.dlz.comm.util.StringUtils;
+import com.dlz.kit.util.DateUtil;
+import com.dlz.kit.util.ExceptionUtils;
+import com.dlz.kit.util.StringUtils;
 
 /**
  * 异常工具类

@@ -1,7 +1,7 @@
 package com.dlz.boot.comm.util;
 
-import com.dlz.comm.util.ExceptionUtils;
-import com.dlz.comm.util.encry.Base64;
+import com.dlz.kit.util.ExceptionUtils;
+import com.dlz.kit.util.encry.Base64;
 import lombok.extern.slf4j.Slf4j;
 
 import java.security.KeyFactory;

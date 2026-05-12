@@ -4,7 +4,7 @@ import com.dlz.boot.app.sys.system.entity.Menu;
 import com.dlz.boot.app.sys.system.vo.MenuVO;
 import com.dlz.boot.comm.support.Kv;
 import com.dlz.boot.core.secure.TokenUser;
-import com.dlz.comm.util.tree.TreeComm;
+import com.dlz.kit.util.tree.TreeComm;
 
 import java.util.List;
 import java.util.Map;

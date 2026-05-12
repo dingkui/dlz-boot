@@ -1,9 +1,9 @@
 package com.dlz.boot.app.sys.system.cache;
 
 import com.dlz.boot.app.sys.system.entity.Param;
-import com.dlz.comm.json.JSONMap;
-import com.dlz.comm.util.ValUtil;
 import com.dlz.db.modal.DB;
+import com.dlz.kit.json.JSONMap;
+import com.dlz.kit.util.ValUtil;
 
 /**
  * 参数缓存工具类
@@ -19,7 +19,7 @@ public class ParamCache {
      * @return Param
      */
     public static Param getById(Long id) {
-        return SysCacheEnums.PARAM.get("byId:" + id, () -> DB.Pojo.getById(Param.class,id));
+        return SysCacheEnums.PARAM.get("byId:" + id, () -> DB.Pojo.selectById(Param.class,id));
     }
 
     /**

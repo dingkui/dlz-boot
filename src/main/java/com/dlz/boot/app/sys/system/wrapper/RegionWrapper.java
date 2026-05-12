@@ -5,7 +5,7 @@ import com.dlz.boot.app.sys.system.cache.RegionCache;
 import com.dlz.boot.app.sys.system.entity.Region;
 import com.dlz.boot.app.sys.system.vo.RegionVO;
 import com.dlz.boot.comm.utils.BeanUtil;
-import com.dlz.comm.util.tree.TreeUtil;
+import com.dlz.kit.util.tree.TreeUtil;
 
 import java.util.List;
 import java.util.Objects;

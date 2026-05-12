@@ -1,7 +1,7 @@
 package com.dlz.boot.comm.utils;
 
-import com.dlz.comm.consts.Charsets;
-import com.dlz.comm.consts.Str;
+import com.dlz.kit.consts.Charsets;
+import com.dlz.kit.consts.Str;
 import org.springframework.lang.Nullable;
 
 import java.io.File;

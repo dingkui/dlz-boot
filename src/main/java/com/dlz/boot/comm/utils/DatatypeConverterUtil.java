@@ -1,5 +1,7 @@
 package com.dlz.boot.comm.utils;
 
+import com.dlz.kit.exception.SystemException;
+
 /**
  * 数据类型转换工具类
  *
@@ -17,7 +19,7 @@ public class DatatypeConverterUtil {
 		final int len = hexStr.length();
 
 		if (len % 2 != 0) {
-			throw new IllegalArgumentException("hexBinary needs to be even-length: " + hexStr);
+			throw new SystemException("hexBinary needs to be even-length: " + hexStr);
 		}
 
 		byte[] out = new byte[len / 2];
@@ -26,7 +28,7 @@ public class DatatypeConverterUtil {
 			int h = hexToBin(hexStr.charAt(i));
 			int l = hexToBin(hexStr.charAt(i + 1));
 			if (h == -1 || l == -1) {
-				throw new IllegalArgumentException("contains illegal character for hexBinary: " + hexStr);
+				throw new SystemException("contains illegal character for hexBinary: " + hexStr);
 			}
 
 			out[i / 2] = (byte) (h * 16 + l);

@@ -1,13 +1,12 @@
 package com.dlz.boot.app.comm.base;
 
-import com.dlz.comm.exception.SystemException;
-import com.dlz.comm.util.system.Reflections;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.wrapper.PojoQuery;
+import com.dlz.kit.exception.SystemException;
+import com.dlz.kit.util.system.Reflections;
 
 import java.io.Serializable;
 import java.util.function.Consumer;
-import java.util.function.Supplier;
 
 
 /**

@@ -2,7 +2,7 @@ package com.dlz.boot.app.sys.system.service;
 
 import com.dlz.boot.app.sys.system.entity.Dept;
 import com.dlz.boot.app.sys.system.vo.DeptVO;
-import com.dlz.comm.util.tree.TreeComm;
+import com.dlz.kit.util.tree.TreeComm;
 
 import java.util.List;
 import java.util.Map;

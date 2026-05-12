@@ -1,7 +1,7 @@
 package com.dlz.boot.core.launch;
 
 import com.dlz.boot.comm.constant.Const;
-import com.dlz.comm.consts.Charsets;
+import com.dlz.kit.consts.Charsets;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.*;

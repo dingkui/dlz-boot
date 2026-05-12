@@ -10,9 +10,9 @@ import com.dlz.boot.app.sys.system.service.ITopMenuService;
 import com.dlz.boot.app.sys.system.vo.GrantVO;
 import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
-import com.dlz.comm.cache.CacheHolder;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.dto.Page;
+import com.dlz.kit.cache.CacheHolder;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
@@ -42,7 +42,7 @@ public class TopMenuController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入topMenu")
 	public R<TopMenu> detail(TopMenu topMenu) {
-		return R.data(DB.Pojo.getById(TopMenu.class,topMenu.getId()));
+		return R.data(DB.Pojo.selectById(TopMenu.class,topMenu.getId()));
 	}
 
 	/**

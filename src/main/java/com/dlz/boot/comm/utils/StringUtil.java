@@ -1,9 +1,9 @@
 package com.dlz.boot.comm.utils;
 
 import com.dlz.boot.comm.support.StrSpliter;
-import com.dlz.comm.consts.Char;
-import com.dlz.comm.consts.Str;
-import com.dlz.comm.util.StringUtils;
+import com.dlz.kit.consts.Char;
+import com.dlz.kit.consts.Str;
+import com.dlz.kit.util.StringUtils;
 import org.springframework.lang.Nullable;
 import org.springframework.util.Assert;
 import org.springframework.util.PatternMatchUtils;
@@ -12,7 +12,6 @@ import org.springframework.web.util.HtmlUtils;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.util.*;
-import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 

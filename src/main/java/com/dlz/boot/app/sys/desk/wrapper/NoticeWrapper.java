@@ -5,8 +5,8 @@ import com.dlz.boot.app.sys.desk.entity.Notice;
 import com.dlz.boot.app.sys.desk.vo.NoticeVO;
 import com.dlz.boot.app.sys.system.cache.DictCache;
 import com.dlz.boot.comm.utils.BeanUtil;
-import com.dlz.comm.util.StringUtils;
-import com.dlz.comm.util.ValUtil;
+import com.dlz.kit.util.StringUtils;
+import com.dlz.kit.util.ValUtil;
 
 import java.util.Map;
 import java.util.Objects;

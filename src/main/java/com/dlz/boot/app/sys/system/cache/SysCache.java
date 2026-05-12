@@ -9,9 +9,9 @@ import com.dlz.boot.comm.support.Kv;
 import com.dlz.boot.comm.utils.Func;
 import com.dlz.boot.comm.utils.StringUtil;
 import com.dlz.boot.core.secure.utils.AuthUtil;
-import com.dlz.comm.util.ValUtil;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.wrapper.SqlQuery;
+import com.dlz.kit.util.ValUtil;
 import com.dlz.spring.holder.SpringHolder;
 import org.springframework.jdbc.core.JdbcTemplate;
 
@@ -131,7 +131,7 @@ public class SysCache {
 			List<String> names = Func.toStrList(deptNames);
 			return DB.Pojo.select(Dept.class).columns(Dept::getId)
 				.eq(Dept::getIsDeleted, 0)
-				.or(or -> names.forEach(name -> or.lk(Post::getPostName, name)))
+				.or(or -> names.forEach(name -> or.like(Post::getPostName, name)))
 				.queryStrList().stream().collect(Collectors.joining(","));
 		});
 	}
@@ -171,7 +171,7 @@ public class SysCache {
 			List<String> names = Func.toStrList(postNames);
 			return DB.Pojo.select(Post.class).columns(Post::getId)
 				.eq(Post::getIsDeleted, 0)
-				.or(or -> names.forEach(name -> or.lk(Post::getPostName, name)))
+				.or(or -> names.forEach(name -> or.like(Post::getPostName, name)))
 				.queryStrList().stream().collect(Collectors.joining(","));
 		});
 	}

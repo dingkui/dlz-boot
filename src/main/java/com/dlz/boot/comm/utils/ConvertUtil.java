@@ -20,7 +20,7 @@ public class ConvertUtil {
 	 * @param targetType the target type
 	 * @param <T> 泛型标记
 	 * @return the converted value
-	 * @throws IllegalArgumentException if targetType is {@code null},
+	 * @throws ValidateException if targetType is {@code null},
 	 * or sourceType is {@code null} but source is not {@code null}
 	 */
 	@Nullable
@@ -44,7 +44,7 @@ public class ConvertUtil {
 	 * @param targetType the target type
 	 * @param <T> 泛型标记
 	 * @return the converted value
-	 * @throws IllegalArgumentException if targetType is {@code null},
+	 * @throws ValidateException if targetType is {@code null},
 	 * or sourceType is {@code null} but source is not {@code null}
 	 */
 	@Nullable
@@ -66,7 +66,7 @@ public class ConvertUtil {
 	 * @param targetType the target type
 	 * @param <T> 泛型标记
 	 * @return the converted value
-	 * @throws IllegalArgumentException if targetType is {@code null},
+	 * @throws ValidateException if targetType is {@code null},
 	 * or sourceType is {@code null} but source is not {@code null}
 	 */
 	@Nullable

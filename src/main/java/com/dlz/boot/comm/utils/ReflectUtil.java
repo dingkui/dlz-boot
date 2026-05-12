@@ -1,6 +1,6 @@
 package com.dlz.boot.comm.utils;
 
-import com.dlz.comm.util.system.FieldReflections;
+import com.dlz.kit.util.system.FieldReflections;
 import org.springframework.beans.BeansException;
 import org.springframework.cglib.core.CodeGenerationException;
 import org.springframework.core.convert.Property;

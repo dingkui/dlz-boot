@@ -1,6 +1,6 @@
 package com.dlz.boot.app.sys.system.vo;
 
-import com.dlz.comm.util.tree.ITree;
+import com.dlz.kit.util.tree.ITree;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;

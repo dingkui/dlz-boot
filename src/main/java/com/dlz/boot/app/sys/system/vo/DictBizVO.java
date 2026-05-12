@@ -1,7 +1,7 @@
 package com.dlz.boot.app.sys.system.vo;
 
 import com.dlz.boot.app.sys.system.entity.DictBiz;
-import com.dlz.comm.util.tree.ITree;
+import com.dlz.kit.util.tree.ITree;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.annotations.ApiModel;
 import lombok.Data;

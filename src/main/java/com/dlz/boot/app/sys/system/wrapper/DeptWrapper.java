@@ -7,7 +7,7 @@ import com.dlz.boot.app.sys.system.entity.Dept;
 import com.dlz.boot.app.sys.system.vo.DeptVO;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.boot.comm.utils.BeanUtil;
-import com.dlz.comm.util.tree.TreeUtil;
+import com.dlz.kit.util.tree.TreeUtil;
 
 import java.util.List;
 import java.util.Objects;

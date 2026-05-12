@@ -4,8 +4,8 @@ import com.dlz.boot.comm.constant.Const;
 import com.dlz.boot.comm.utils.WebUtil;
 import com.dlz.boot.core.log.model.LogError;
 import com.dlz.boot.core.log.utils.LogAbstractUtil;
-import com.dlz.comm.util.ExceptionUtils;
-import com.dlz.comm.util.StringUtils;
+import com.dlz.kit.util.ExceptionUtils;
+import com.dlz.kit.util.StringUtils;
 import com.dlz.spring.holder.SpringHolder;
 
 import javax.servlet.http.HttpServletRequest;

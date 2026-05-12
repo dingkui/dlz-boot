@@ -1,6 +1,6 @@
 package com.dlz.boot.comm.util;
 
-import com.dlz.comm.util.StringUtils;
+import com.dlz.kit.util.StringUtils;
 
 import java.util.ArrayList;
 import java.util.HashMap;

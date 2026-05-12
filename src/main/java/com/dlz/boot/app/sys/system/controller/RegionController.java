@@ -11,9 +11,9 @@ import com.dlz.boot.app.sys.system.wrapper.RegionWrapper;
 import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.boot.core.excel.util.ExcelUtil;
-import com.dlz.comm.util.DateUtil;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.dto.Page;
+import com.dlz.kit.util.DateUtil;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -45,7 +45,7 @@ public class RegionController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入region")
 	public R<RegionVO> detail(Region region) {
-		return R.data(RegionWrapper.build().entityVO(DB.Pojo.getById(Region.class,region.getCode(),"code")));
+		return R.data(RegionWrapper.build().entityVO(DB.Pojo.selectById(Region.class,region.getCode())));
 	}
 
 	/**
@@ -97,7 +97,7 @@ public class RegionController extends BaseController {
 	@PostMapping("/save")
 	@ApiOperation(value = "新增", notes = "传入region")
 	public R save(@Valid @RequestBody Region region) {
-		return R.status(DB.Pojo.insertOrUpdate(region,"code")>0);
+		return R.status(DB.Pojo.insertOrUpdate(region)>0);
 	}
 
 	/**
@@ -106,7 +106,7 @@ public class RegionController extends BaseController {
 	@PostMapping("/update")
 	@ApiOperation(value = "修改", notes = "传入region")
 	public R update(@Valid @RequestBody Region region) {
-		return R.status(DB.Pojo.updateById(region,"code")>0);
+		return R.status(DB.Pojo.updateById(region)>0);
 	}
 
 	/**

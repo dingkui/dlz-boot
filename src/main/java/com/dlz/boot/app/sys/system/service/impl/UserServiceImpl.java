@@ -16,14 +16,14 @@ import com.dlz.boot.comm.utils.DigestUtil;
 import com.dlz.boot.comm.utils.Func;
 import com.dlz.boot.comm.utils.StringUtil;
 import com.dlz.boot.core.secure.utils.AuthUtil;
-import com.dlz.comm.consts.Str;
-import com.dlz.comm.exception.ValidateException;
-import com.dlz.comm.util.DateUtil;
-import com.dlz.comm.util.StringUtils;
-import com.dlz.comm.util.ValUtil;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.dto.Page;
 import com.dlz.db.modal.wrapper.PojoQuery;
+import com.dlz.kit.consts.Str;
+import com.dlz.kit.exception.ValidateException;
+import com.dlz.kit.util.DateUtil;
+import com.dlz.kit.util.StringUtils;
+import com.dlz.kit.util.ValUtil;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -94,7 +94,7 @@ public class UserServiceImpl implements IUserService {
 	public Page<UserVO> selectUserSearch(UserVO user, Query query) {
 		final PojoQuery<User> queryWrapper = DB.Pojo.select(User.class).page(query.toPage());
 		if (StringUtil.isNotBlank(user.getName())) {
-			queryWrapper.lk(User::getName, user.getName());
+			queryWrapper.like(User::getName, user.getName());
 		}
 		if (StringUtil.isNotBlank(user.getDeptName())) {
 			String deptIds = SysCache.getDeptIds(user.getDeptName());
@@ -219,7 +219,7 @@ public class UserServiceImpl implements IUserService {
 	@Override
 	@Transactional(rollbackFor = Exception.class)
 	public boolean registerGuest(User user, Long oauthId) {
-		UserOauth userOauth = DB.Pojo.getById(UserOauth.class,oauthId);
+		UserOauth userOauth = DB.Pojo.selectById(UserOauth.class,oauthId);
 		if (userOauth == null || userOauth.getId() == null) {
 			throw new ValidateException("第三方登陆信息错误!");
 		}

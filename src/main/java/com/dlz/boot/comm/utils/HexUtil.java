@@ -1,6 +1,7 @@
 package com.dlz.boot.comm.utils;
 
-import com.dlz.comm.consts.Charsets;
+import com.dlz.kit.consts.Charsets;
+import com.dlz.kit.exception.SystemException;
 import org.springframework.lang.Nullable;
 
 import java.nio.charset.Charset;
@@ -125,7 +126,7 @@ public class HexUtil {
 	public static byte[] decode(byte[] data) {
 		int len = data.length;
 		if ((len & 0x01) != 0) {
-			throw new IllegalArgumentException("hexBinary needs to be even-length: " + len);
+			throw new SystemException("hexBinary needs to be even-length: " + len);
 		}
 		byte[] out = new byte[len >> 1];
 		for (int i = 0, j = 0; j < len; i++) {
@@ -141,7 +142,7 @@ public class HexUtil {
 	private static int toDigit(byte b, int index) {
 		int digit = Character.digit(b, 16);
 		if (digit == -1) {
-			throw new IllegalArgumentException("Illegal hexadecimal byte " + b + " at index " + index);
+			throw new SystemException("Illegal hexadecimal byte " + b + " at index " + index);
 		}
 		return digit;
 	}

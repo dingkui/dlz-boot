@@ -1,12 +1,12 @@
 package com.dlz.boot.comm.util;
 
 import com.dlz.boot.app.sys.system.cache.ParamCache;
-import com.dlz.comm.exception.BussinessException;
-import com.dlz.comm.exception.ValidateException;
-import com.dlz.comm.util.DateUtil;
-import com.dlz.comm.util.ExceptionUtils;
-import com.dlz.comm.util.StringUtils;
-import com.dlz.comm.util.id.UuidUtil;
+import com.dlz.kit.exception.BussinessException;
+import com.dlz.kit.exception.ValidateException;
+import com.dlz.kit.util.DateUtil;
+import com.dlz.kit.util.ExceptionUtils;
+import com.dlz.kit.util.StringUtils;
+import com.dlz.kit.util.id.UuidUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.multipart.MultipartFile;
 

@@ -1,8 +1,8 @@
 package com.dlz.boot.app.sys.ga.http;
 
 import com.dlz.boot.app.sys.ga.dto.HttpDto;
-import com.dlz.comm.util.ExceptionUtils;
-import com.dlz.comm.util.web.reader.IResponseReader;
+import com.dlz.kit.util.ExceptionUtils;
+import com.dlz.kit.util.web.reader.IResponseReader;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.BufferedInputStream;

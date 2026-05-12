@@ -6,8 +6,8 @@ import com.dlz.boot.core.secure.TokenInfo;
 import com.dlz.boot.core.secure.TokenUser;
 import com.dlz.boot.core.secure.utils.JwtUtil;
 import com.dlz.boot.core.secure.utils.SecureUtil;
-import com.dlz.comm.util.ValUtil;
-import com.dlz.comm.util.system.FieldReflections;
+import com.dlz.kit.util.ValUtil;
+import com.dlz.kit.util.system.FieldReflections;
 import io.jsonwebtoken.Claims;
 import lombok.extern.slf4j.Slf4j;
 

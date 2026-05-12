@@ -3,7 +3,7 @@ package com.dlz.boot.core.log.error;
 import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.api.ResultCode;
 import com.dlz.boot.core.log.event.ErrorLogPublisher;
-import com.dlz.comm.json.JSONMap;
+import com.dlz.kit.json.JSONMap;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.web.error.ErrorAttributeOptions;
 import org.springframework.boot.web.servlet.error.DefaultErrorAttributes;

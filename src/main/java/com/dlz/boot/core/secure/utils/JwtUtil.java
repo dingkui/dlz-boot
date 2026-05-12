@@ -1,8 +1,8 @@
 package com.dlz.boot.core.secure.utils;
 
 import com.dlz.boot.core.secure.config.JwtProperties;
-import com.dlz.comm.cache.CacheUtil;
-import com.dlz.comm.consts.Charsets;
+import com.dlz.kit.cache.CacheUtil;
+import com.dlz.kit.consts.Charsets;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import org.springframework.util.StringUtils;

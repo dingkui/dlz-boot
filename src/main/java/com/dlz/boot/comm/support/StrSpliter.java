@@ -1,8 +1,8 @@
 package com.dlz.boot.comm.support;
 
 import com.dlz.boot.comm.utils.StringUtil;
-import com.dlz.comm.consts.Str;
-import com.dlz.comm.util.StringUtils;
+import com.dlz.kit.consts.Str;
+import com.dlz.kit.util.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;

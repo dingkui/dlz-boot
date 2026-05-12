@@ -1,10 +1,10 @@
 package com.dlz.boot.app.sys.ga;
 
-import com.dlz.comm.consts.Charsets;
-import com.dlz.comm.util.DateUtil;
-import com.dlz.comm.util.encry.Base64;
-import com.dlz.comm.util.encry.ByteUtil;
-import com.dlz.comm.util.encry.Md5Util;
+import com.dlz.kit.consts.Charsets;
+import com.dlz.kit.util.DateUtil;
+import com.dlz.kit.util.encry.Base64;
+import com.dlz.kit.util.encry.ByteUtil;
+import com.dlz.kit.util.encry.Md5Util;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.Date;

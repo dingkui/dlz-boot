@@ -1,9 +1,9 @@
 package com.dlz.boot.comm.utils;
 
 
-import com.dlz.comm.consts.Charsets;
-import com.dlz.comm.exception.SystemException;
-import com.dlz.comm.util.encry.Base64;
+import com.dlz.kit.consts.Charsets;
+import com.dlz.kit.exception.SystemException;
+import com.dlz.kit.util.encry.Base64;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;

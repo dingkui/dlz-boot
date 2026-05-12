@@ -1,7 +1,7 @@
 package com.dlz.boot.comm.util;
 
-import com.dlz.comm.consts.Charsets;
-import com.dlz.comm.util.ValUtil;
+import com.dlz.kit.consts.Charsets;
+import com.dlz.kit.util.ValUtil;
 import com.swetake.util.Qrcode;
 
 import javax.imageio.ImageIO;

@@ -1,6 +1,6 @@
 package com.dlz.boot.app.sys.ga.dto;
 
-import com.dlz.comm.json.JSONMap;
+import com.dlz.kit.json.JSONMap;
 import lombok.Getter;
 import lombok.Setter;
 

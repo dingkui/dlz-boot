@@ -14,15 +14,15 @@ import com.dlz.boot.comm.utils.Func;
 import com.dlz.boot.comm.utils.StringUtil;
 import com.dlz.boot.core.secure.TokenUser;
 import com.dlz.boot.core.secure.utils.AuthUtil;
-import com.dlz.comm.exception.ValidateException;
-import com.dlz.comm.util.StringUtils;
-import com.dlz.comm.util.ValUtil;
-import com.dlz.comm.util.tree.TreeComm;
-import com.dlz.comm.util.tree.TreeUtil;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.dto.Order;
 import com.dlz.db.modal.wrapper.PojoQuery;
 import com.dlz.db.modal.wrapper.SqlQuery;
+import com.dlz.kit.exception.ValidateException;
+import com.dlz.kit.util.StringUtils;
+import com.dlz.kit.util.ValUtil;
+import com.dlz.kit.util.tree.TreeComm;
+import com.dlz.kit.util.tree.TreeUtil;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -241,7 +241,7 @@ public class MenuServiceImpl implements IMenuService {
             menu.setParentId(Const.DlzConstant.TOP_PARENT_ID);
         }
         if (menu.getParentId() != null && menu.getId() == null) {
-            Menu parentMenu = DB.Pojo.getById(Menu.class, menu.getParentId());
+            Menu parentMenu = DB.Pojo.selectById(Menu.class, menu.getParentId());
             if (parentMenu != null && parentMenu.getCategory() != 1) {
                 throw new ValidateException("父节点只可选择菜单类型!");
             }

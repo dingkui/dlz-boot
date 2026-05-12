@@ -1,8 +1,8 @@
 package com.dlz.boot.comm.utils;
 
-import com.dlz.comm.consts.Charsets;
-import com.dlz.comm.consts.Str;
-import com.dlz.comm.util.JacksonUtil;
+import com.dlz.kit.consts.Charsets;
+import com.dlz.kit.consts.Str;
+import com.dlz.kit.util.JacksonUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.lang.Nullable;

@@ -1,7 +1,7 @@
 package com.dlz.boot.app.sys.system.cache;
 
-import com.dlz.comm.cache.CacheUtil;
-import com.dlz.comm.cache.ICache;
+import com.dlz.kit.cache.CacheUtil;
+import com.dlz.kit.cache.ICache;
 import com.dlz.spring.holder.SpringHolder;
 
 import java.util.List;

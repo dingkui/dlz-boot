@@ -11,9 +11,9 @@ import com.dlz.boot.app.sys.system.vo.RoleVO;
 import com.dlz.boot.app.sys.system.wrapper.PostWrapper;
 import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
-import com.dlz.comm.util.StringUtils;
 import com.dlz.db.modal.dto.Page;
 import com.dlz.db.modal.wrapper.PojoQuery;
+import com.dlz.kit.util.StringUtils;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
@@ -65,7 +65,7 @@ public class SearchController extends BaseController {
     public R<Page<PostVO>> postSearch(String postName, Query query) {
         final PojoQuery<Post> postPojoQuery = mkQuery(Post.class, query, null);
         if (!StringUtils.isBlank(postName)) {
-            postPojoQuery.lk(Post::getPostName, postName);
+            postPojoQuery.like(Post::getPostName, postName);
         }
         return R.data(PostWrapper.build().pageVO(postPojoQuery.queryBeanPage()));
     }

@@ -1,7 +1,7 @@
 package com.dlz.boot.comm.jackson;
 
 import com.dlz.boot.comm.utils.StringUtil;
-import com.dlz.comm.consts.Str;
+import com.dlz.kit.consts.Str;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.databind.ser.BeanPropertyWriter;

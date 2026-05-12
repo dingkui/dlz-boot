@@ -1,5 +1,6 @@
 package com.dlz.boot.comm.beans;
 
+import com.dlz.kit.exception.SystemException;
 import org.springframework.asm.ClassVisitor;
 import org.springframework.cglib.beans.BeanMap;
 import org.springframework.cglib.core.AbstractClassGenerator;
@@ -99,7 +100,7 @@ public abstract class DlzBeanMap extends BeanMap {
 		 */
 		public DlzBeanMap create() {
 			if (beanClass == null) {
-				throw new IllegalArgumentException("Class of bean unknown");
+				throw new SystemException("Class of bean unknown");
 			}
 			setNamePrefix(beanClass.getName());
 			DlzBeanMapKey key = new DlzBeanMapKey(beanClass, require);

@@ -1,6 +1,6 @@
 package com.dlz.boot.config;
 
-import com.dlz.comm.util.system.ThreadUtil;
+import com.dlz.kit.util.system.ThreadUtil;
 import org.slf4j.MDC;
 import org.springframework.lang.Nullable;
 

@@ -1,6 +1,6 @@
 package com.dlz.boot.comm.utils;
 
-import com.dlz.comm.consts.Charsets;
+import com.dlz.kit.consts.Charsets;
 
 import java.net.URI;
 import java.net.URISyntaxException;

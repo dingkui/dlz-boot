@@ -2,8 +2,8 @@ package com.dlz.boot.comm.util;
 
 import cn.hutool.extra.ftp.Ftp;
 import com.dlz.boot.app.sys.system.cache.ParamCache;
-import com.dlz.comm.json.JSONMap;
-import com.dlz.comm.util.ExceptionUtils;
+import com.dlz.kit.json.JSONMap;
+import com.dlz.kit.util.ExceptionUtils;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;

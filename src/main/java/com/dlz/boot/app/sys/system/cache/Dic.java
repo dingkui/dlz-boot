@@ -2,9 +2,9 @@ package com.dlz.boot.app.sys.system.cache;
 
 import com.dlz.boot.app.sys.system.entity.Dict;
 import com.dlz.boot.app.sys.system.entity.DictBiz;
-import com.dlz.comm.consts.Str;
-import com.dlz.comm.util.ValUtil;
 import com.dlz.db.modal.DB;
+import com.dlz.kit.consts.Str;
+import com.dlz.kit.util.ValUtil;
 
 import java.util.List;
 import java.util.Map;

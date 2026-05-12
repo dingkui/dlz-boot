@@ -140,7 +140,7 @@
     <logger name="com.dlz.boot.Application" level="info" additivity="true"/>
 
     <!--dlz.framework日志-->
-    <logger name="com.dlz.comm.util.id.TraceUtil" level="error" additivity="true"/>
+    <logger name="com.dlz.kit.util.id.TraceUtil" level="error" additivity="true"/>
     <logger name="com.dlz.spring" level="${DLZ_LOG_FW}" additivity="true"/>
     <logger name="com.dlz.db.util.DbLogUtil" level="${DLZ_LOG_SQL}" additivity="true"/>
 

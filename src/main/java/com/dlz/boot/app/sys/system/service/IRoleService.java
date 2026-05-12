@@ -2,7 +2,7 @@ package com.dlz.boot.app.sys.system.service;
 
 import com.dlz.boot.app.sys.system.entity.Role;
 import com.dlz.boot.app.sys.system.vo.RoleVO;
-import com.dlz.comm.util.tree.TreeComm;
+import com.dlz.kit.util.tree.TreeComm;
 
 import javax.validation.constraints.NotEmpty;
 import java.util.List;

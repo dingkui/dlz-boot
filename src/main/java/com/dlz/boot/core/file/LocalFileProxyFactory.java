@@ -2,8 +2,8 @@ package com.dlz.boot.core.file;
 
 import com.dlz.boot.comm.utils.ImageUtil;
 import com.dlz.boot.core.file.config.DlzFileProperties;
-import com.dlz.comm.consts.Str;
-import com.dlz.comm.util.DateUtil;
+import com.dlz.kit.consts.Str;
+import com.dlz.kit.util.DateUtil;
 import com.dlz.spring.holder.SpringHolder;
 
 import java.io.File;

@@ -7,9 +7,9 @@ import com.dlz.boot.comm.utils.WebUtil;
 import com.dlz.boot.core.secure.TokenUser;
 import com.dlz.boot.core.secure.exception.SecureException;
 import com.dlz.boot.core.secure.utils.AuthUtil;
-import com.dlz.comm.util.DateUtil;
-import com.dlz.comm.util.StringUtils;
-import com.dlz.comm.util.ValUtil;
+import com.dlz.kit.util.DateUtil;
+import com.dlz.kit.util.StringUtils;
+import com.dlz.kit.util.ValUtil;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.Arrays;

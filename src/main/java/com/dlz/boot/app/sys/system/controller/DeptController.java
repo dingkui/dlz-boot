@@ -14,11 +14,10 @@ import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.boot.comm.support.Kv;
 import com.dlz.boot.comm.utils.Func;
-import com.dlz.boot.core.secure.TokenUser;
-import com.dlz.comm.cache.CacheHolder;
-import com.dlz.comm.util.StringUtils;
-import com.dlz.comm.util.tree.TreeComm;
 import com.dlz.db.modal.DB;
+import com.dlz.kit.cache.CacheHolder;
+import com.dlz.kit.util.StringUtils;
+import com.dlz.kit.util.tree.TreeComm;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -48,7 +47,7 @@ public class DeptController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入dept")
 	public R<DeptVO> detail(Dept dept) {
-		Dept detail = DB.Pojo.getById(Dept.class,dept.getId());
+		Dept detail = DB.Pojo.selectById(Dept.class,dept.getId());
 		return R.data(DeptWrapper.build().entityVO(detail));
 	}
 

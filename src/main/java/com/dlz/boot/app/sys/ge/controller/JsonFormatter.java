@@ -1,8 +1,9 @@
 package com.dlz.boot.app.sys.ge.controller;
 
-import com.dlz.comm.json.JSONList;
-import com.dlz.comm.json.JSONMap;
-import com.dlz.comm.util.JacksonUtil;
+import com.dlz.kit.exception.ValidateException;
+import com.dlz.kit.json.JSONList;
+import com.dlz.kit.json.JSONMap;
+import com.dlz.kit.util.JacksonUtil;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -48,7 +49,7 @@ public class JsonFormatter {
         } else if (value instanceof Map) {
             return formatObject((Map<?, ?>) value, indent, maxLine);
         }
-        throw new IllegalArgumentException("Unsupported data type: " + value.getClass());
+        throw new ValidateException("Unsupported data type: " + value.getClass());
     }
 
     private static String formatArray(List<?> list, int indent, int maxLine) {

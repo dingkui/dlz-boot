@@ -2,7 +2,7 @@ package com.dlz.boot.app.comm.validate;
 
 import com.dlz.boot.app.comm.validate.impl.*;
 import com.dlz.boot.app.comm.validate.impl.IdCardValidator;
-import com.dlz.comm.exception.ValidateException;
+import com.dlz.kit.exception.ValidateException;
 
 /**
  * 校验枚举

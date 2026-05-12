@@ -33,7 +33,7 @@ public class LogApiController extends BaseController {
 	 */
 	@GetMapping("/api/detail")
 	public R<LogApi> apiDetail(LogApi log) {
-		return R.data(DB.Pojo.getById(LogApi.class,log.getId()));
+		return R.data(DB.Pojo.selectById(LogApi.class,log.getId()));
 	}
 
 	/**
@@ -50,7 +50,7 @@ public class LogApiController extends BaseController {
 	 */
 	@GetMapping("/error/detail")
 	public R<LogError> errorDtail(LogError log) {
-		return R.data(DB.Pojo.getById(LogError.class,log.getId()));
+		return R.data(DB.Pojo.selectById(LogError.class,log.getId()));
 	}
 
 	/**

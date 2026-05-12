@@ -7,7 +7,7 @@ import com.dlz.boot.comm.api.ResultCode;
 import com.dlz.boot.comm.utils.WebUtil;
 import com.dlz.boot.core.secure.TokenUser;
 import com.dlz.boot.core.secure.exception.SecureException;
-import com.dlz.comm.consts.Str;
+import com.dlz.kit.consts.Str;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.List;

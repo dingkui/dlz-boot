@@ -2,7 +2,7 @@ package com.dlz.boot.comm.convert;
 
 import com.dlz.boot.comm.utils.ClassUtil;
 import com.dlz.boot.comm.utils.ConvertUtil;
-import com.dlz.comm.util.system.FieldReflections;
+import com.dlz.kit.util.system.FieldReflections;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cglib.core.Converter;

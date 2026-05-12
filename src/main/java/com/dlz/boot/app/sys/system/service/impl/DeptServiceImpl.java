@@ -8,14 +8,14 @@ import com.dlz.boot.app.sys.system.wrapper.DeptWrapper;
 import com.dlz.boot.comm.constant.Const;
 import com.dlz.boot.comm.utils.Func;
 import com.dlz.boot.core.secure.utils.AuthUtil;
-import com.dlz.comm.consts.Str;
-import com.dlz.comm.exception.ValidateException;
-import com.dlz.comm.util.StringUtils;
-import com.dlz.comm.util.ValUtil;
-import com.dlz.comm.util.tree.TreeComm;
-import com.dlz.comm.util.tree.TreeUtil;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.wrapper.PojoQuery;
+import com.dlz.kit.consts.Str;
+import com.dlz.kit.exception.ValidateException;
+import com.dlz.kit.util.StringUtils;
+import com.dlz.kit.util.ValUtil;
+import com.dlz.kit.util.tree.TreeComm;
+import com.dlz.kit.util.tree.TreeUtil;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -79,7 +79,7 @@ public class DeptServiceImpl implements IDeptService {
 		final PojoQuery<Dept> queryWrapper = DB.Pojo.select(Dept.class);
 		queryWrapper.or(wrapper -> {
 			List<String> names = Func.toStrList(deptNames);
-			names.forEach(name -> wrapper.lk(Dept::getDeptName, name));
+			names.forEach(name -> wrapper.like(Dept::getDeptName, name));
 		});
 		List<Dept> deptList = queryWrapper.queryBeanList();
 		if (deptList != null && deptList.size() > 0) {
@@ -95,7 +95,7 @@ public class DeptServiceImpl implements IDeptService {
 
 	@Override
 	public List<Dept> getDeptChild(Long deptId) {
-		return DB.Pojo.select(Dept.class).lk(Dept::getAncestors, deptId).queryBeanList();
+		return DB.Pojo.select(Dept.class).like(Dept::getAncestors, deptId).queryBeanList();
 	}
 
 	@Override
@@ -114,7 +114,7 @@ public class DeptServiceImpl implements IDeptService {
 			dept.setAncestors(String.valueOf(Const.DlzConstant.TOP_PARENT_ID));
 		}
 		if (dept.getParentId() > 0) {
-			Dept parent = DB.Pojo.getById(Dept.class,dept.getParentId());
+			Dept parent = DB.Pojo.selectById(Dept.class,dept.getParentId());
 			if (ValUtil.toLongZero(dept.getParentId()) == ValUtil.toLongZero(dept.getId())) {
 				throw new ValidateException("父节点不可选择自身!");
 			}
@@ -129,7 +129,7 @@ public class DeptServiceImpl implements IDeptService {
 	public List<DeptVO> search(String deptName, Long parentId) {
 		final PojoQuery<Dept> queryWrapper = DB.Pojo.select(Dept.class);
 		if (StringUtils.isNotEmpty(deptName)) {
-			queryWrapper.lk(Dept::getDeptName, deptName);
+			queryWrapper.like(Dept::getDeptName, deptName);
 		}
 		if (StringUtils.isNotEmpty(parentId) && parentId > 0L) {
 			queryWrapper.eq(Dept::getParentId, parentId);

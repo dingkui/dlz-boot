@@ -8,9 +8,9 @@ import com.dlz.boot.app.sys.system.vo.PostVO;
 import com.dlz.boot.app.sys.system.wrapper.PostWrapper;
 import com.dlz.boot.comm.api.R;
 import com.dlz.boot.comm.constant.Const;
-import com.dlz.comm.cache.CacheHolder;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.dto.Page;
+import com.dlz.kit.cache.CacheHolder;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
@@ -38,7 +38,7 @@ public class PostController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入post")
 	public R<PostVO> detail(Post post) {
-		return R.data(PostWrapper.build().entityVO(DB.Pojo.getById(Post.class,post.getId())));
+		return R.data(PostWrapper.build().entityVO(DB.Pojo.selectById(Post.class,post.getId())));
 	}
 
 	/**

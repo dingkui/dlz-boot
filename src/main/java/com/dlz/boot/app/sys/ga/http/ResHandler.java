@@ -1,13 +1,13 @@
 package com.dlz.boot.app.sys.ga.http;
 
 import com.dlz.boot.app.sys.ga.dto.HttpDto;
-import com.dlz.comm.consts.Charsets;
-import com.dlz.comm.exception.BussinessException;
-import com.dlz.comm.exception.HttpException;
-import com.dlz.comm.json.JSONMap;
-import com.dlz.comm.util.ExceptionUtils;
-import com.dlz.comm.util.web.HttpRequestParam;
-import com.dlz.comm.util.web.handler.ResponseHandler;
+import com.dlz.kit.consts.Charsets;
+import com.dlz.kit.exception.BussinessException;
+import com.dlz.kit.exception.HttpException;
+import com.dlz.kit.json.JSONMap;
+import com.dlz.kit.util.ExceptionUtils;
+import com.dlz.kit.util.web.HttpRequestParam;
+import com.dlz.kit.util.web.handler.ResponseHandler;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.http.Header;
 import org.apache.http.HttpResponse;

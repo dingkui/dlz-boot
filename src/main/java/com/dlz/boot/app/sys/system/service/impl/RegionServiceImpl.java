@@ -6,10 +6,10 @@ import com.dlz.boot.app.sys.system.excel.RegionExcel;
 import com.dlz.boot.app.sys.system.service.IRegionService;
 import com.dlz.boot.app.sys.system.vo.RegionVO;
 import com.dlz.boot.comm.utils.BeanUtil;
-import com.dlz.comm.consts.Str;
-import com.dlz.comm.exception.ValidateException;
-import com.dlz.comm.util.StringUtils;
 import com.dlz.db.modal.DB;
+import com.dlz.kit.consts.Str;
+import com.dlz.kit.exception.ValidateException;
+import com.dlz.kit.util.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -64,7 +64,7 @@ public class RegionServiceImpl implements IRegionService {
 		if (cnt > 0) {
 			throw new ValidateException("请先删除子节点!");
 		}
-		return DB.Pojo.deleteByIds(Region.class,id,"code")>0;
+		return DB.Pojo.deleteByIds(Region.class,id)>0;
 	}
 
 	@Override
