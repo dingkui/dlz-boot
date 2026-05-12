@@ -1,0 +1,35 @@
+##服务器配置
+server:
+  port: 1180
+db:
+  username:
+dlz:
+  boot:
+    log:
+      root: warn
+      fw: warn
+      app: warn
+      error-log: false
+    swagger:
+      enable: true
+      dockers:
+        - com.dlz.boot.app.demo.ma 后台自定义api
+        - com.dlz.boot.app.demo.api 前端api
+    request:
+      enabled: false
+    context:
+      headers:
+        account-id: Dlz-AccountId
+        request-id: Dlz-RequestId
+    app:
+      sys:
+        simple-login: true
+        auth-captcha-length: 0
+    ga:
+      enable: false
+  db:
+    log:
+      show-caller: true
+      show-run-sql: true
+  cache:
+    cache-class: com.dlz.spring.redis.service.impl.CacheRedisJsonKey

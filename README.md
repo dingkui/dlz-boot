@@ -139,7 +139,7 @@ DB.Pojo.insertBatch(userList).execute();
 
 ```java
 // 角色权限
-@PreAuth(RoleConstant.IS_SYS_ADMIN)
+@PreAuth(AuthFun.IS_SYS_ADMIN)
 public R deleteUser(String ids) { }
 
 // 功能权限

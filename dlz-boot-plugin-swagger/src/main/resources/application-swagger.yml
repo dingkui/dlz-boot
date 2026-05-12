@@ -1,0 +1,42 @@
+#spring配置
+spring:
+  web:
+    resources:
+      add-mappings: ${dlz.boot.swagger.enable}
+
+knife4j:
+  enable: ${dlz.boot.swagger.enable}
+
+  basic:
+    enable: ${dlz.boot.swagger.basic.enable}
+    username: ${dlz.boot.swagger.basic.username}
+    password: ${dlz.boot.swagger.basic.password}
+
+  setting:
+    enableSwaggerModels: true
+    enableDocumentManage: true
+    enableHost: false
+    enableHostText: http://localhost
+    enableRequestCache: true
+    enableFilterMultipartApis: false
+    enableFilterMultipartApiMethodType: POST
+    language: zh-CN
+    enableFooter: false
+    enableFooterCustom: true
+    footerCustomContent:
+
+springdoc:
+  api-docs:
+    enabled: ${dlz.boot.swagger.enable}
+  swagger-ui:
+    enabled: ${dlz.boot.swagger.enable}
+
+#dlz swagger自定义配置
+dlz:
+  boot:
+    swagger:
+      basic:
+        enable: true
+        username: test
+        password: "123"
+      enable:  true
