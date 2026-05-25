@@ -20,11 +20,6 @@
             <artifactId>dlz-boot-base</artifactId>
             <version>${dlz.boot.version}</version>
         </dependency>
-        <dependency>
-            <groupId>top.dlzio</groupId>
-            <artifactId>dlz-spring</artifactId>
-            <version>${dlz.spring.version}</version>
-        </dependency>
         <!--jwt-->
 <!--        <dependency>-->
 <!--            <groupId>com.auth0</groupId>-->

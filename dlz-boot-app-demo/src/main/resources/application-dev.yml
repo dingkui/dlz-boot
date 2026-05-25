@@ -12,6 +12,9 @@ dlz:
       error-log: false
     swagger:
       enable: true
+      basic:
+        username: admin
+        password: 123
       dockers:
         - com.dlz.boot.app.demo.ma 后台自定义api
         - com.dlz.boot.app.demo.api 前端api

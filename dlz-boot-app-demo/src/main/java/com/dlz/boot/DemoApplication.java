@@ -5,6 +5,7 @@ import com.dlz.kit.util.id.TraceUtil;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 
@@ -16,7 +17,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableScheduling
 @SpringBootApplication
 //@ConfigurationPropertiesScan //更新 yml 配置帮助
-//@ComponentScan(basePackages = {"com.dlz.boot"})
+@ComponentScan(basePackages = {"com.dlz.boot","com.dlz.spring"})
 public class DemoApplication implements InitializingBean {
 	public static ConfigurableApplicationContext context;
 	public static void main(String[] args) {

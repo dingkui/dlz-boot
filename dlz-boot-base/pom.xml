@@ -14,6 +14,11 @@
     <dependencies>
         <!--Spring-->
         <dependency>
+            <groupId>top.dlzio</groupId>
+            <artifactId>dlz-spring</artifactId>
+            <version>${dlz.spring.version}</version>
+        </dependency>
+        <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
             <exclusions>
@@ -110,6 +115,17 @@
             <groupId>top.dlzio</groupId>
             <artifactId>dlz-db-spring-boot-starter</artifactId>
             <version>${dlz.db.version}</version>
+            <exclusions>
+                <exclusion>
+                    <artifactId>dlz-db-core</artifactId>
+                    <groupId>top.dlzio</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>top.dlzio</groupId>
+            <artifactId>dlz-db-core</artifactId>
+            <version>7.0.1-1</version>
         </dependency>
         <!-- easyExcel -->
         <dependency>
