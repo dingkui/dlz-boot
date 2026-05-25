@@ -131,7 +131,7 @@ public class SysCache {
 			List<String> names = Func.toStrList(deptNames);
 			return DB.Pojo.select(Dept.class).columns(Dept::getId)
 				.eq(Dept::getIsDeleted, 0)
-				.or(or -> names.forEach(name -> or.like(Post::getPostName, name)))
+				.ors(or -> names.forEach(name -> or.like(Post::getPostName, name)))
 				.queryStrList().stream().collect(Collectors.joining(","));
 		});
 	}
@@ -171,7 +171,7 @@ public class SysCache {
 			List<String> names = Func.toStrList(postNames);
 			return DB.Pojo.select(Post.class).columns(Post::getId)
 				.eq(Post::getIsDeleted, 0)
-				.or(or -> names.forEach(name -> or.like(Post::getPostName, name)))
+				.ors(or -> names.forEach(name -> or.like(Post::getPostName, name)))
 				.queryStrList().stream().collect(Collectors.joining(","));
 		});
 	}

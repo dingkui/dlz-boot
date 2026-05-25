@@ -80,7 +80,7 @@ public class JwtUtil {
 			return null;
 		}
 		try {
-			return Jwts.parserBuilder()
+			return Jwts.parser()
 				.setSigningKey(Base64.getDecoder().decode(getBase64Security())).build()
 				.parseClaimsJws(jsonWebToken).getBody();
 		} catch (Exception ex) {

@@ -43,7 +43,7 @@ public class DictServiceImpl implements IDictService {
         if (StringUtils.isNotEmpty(dict.getId())) {
             eq.ne(Dict::getId, dict.getId());
         }
-        int cnt = eq.count();
+        long cnt = eq.count();
         if (cnt > 0) {
             throw new ValidateException("当前字典键值已存在!");
         }
@@ -60,12 +60,13 @@ public class DictServiceImpl implements IDictService {
         }
         dict.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
         SysCacheEnums.DICT.clear();
-        return DB.Pojo.insertOrUpdate(dict) > 0;
+        DB.Pojo.insertOrUpdate(dict);
+        return true;
     }
 
     @Override
     public boolean removeDict(String ids) {
-        int cnt = DB.Pojo.select(Dict.class).in(Dict::getParentId, ids).count();
+        long cnt = DB.Pojo.select(Dict.class).in(Dict::getParentId, ids).count();
         if (cnt > 0) {
             throw new ValidateException("请先删除子节点!");
         }

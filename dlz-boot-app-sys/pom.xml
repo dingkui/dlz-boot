@@ -6,27 +6,54 @@
     <parent>
         <groupId>top.dlzio</groupId>
         <artifactId>dlz-boot</artifactId>
-        <version>6.6.5</version>
+        <version>6.6.6</version>
     </parent>
     <artifactId>dlz-boot-app-sys</artifactId>
-    <version>6.6.5</version><!--RootVer-->
+    <version>6.6.6</version><!--RootVer-->
     <packaging>jar</packaging>
     <properties>
-        <java.version>1.8</java.version>
-        <dlz.spring.version>6.6.5</dlz.spring.version>
-        <dlz.db.version>7.0.0</dlz.db.version>
+        <jjwt.version>0.12.5</jjwt.version>
     </properties>
     <dependencies>
         <dependency>
             <groupId>top.dlzio</groupId>
             <artifactId>dlz-boot-base</artifactId>
-            <version>6.6.5</version>
+            <version>${dlz.boot.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>top.dlzio</groupId>
+            <artifactId>dlz-spring</artifactId>
+            <version>${dlz.spring.version}</version>
+        </dependency>
+        <!--jwt-->
+<!--        <dependency>-->
+<!--            <groupId>com.auth0</groupId>-->
+<!--            <artifactId>java-jwt</artifactId>-->
+<!--            <version>3.8.1</version>-->
+<!--        </dependency>-->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>${jjwt.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>${jjwt.version}</version>
         </dependency>
         <dependency>
             <groupId>io.springfox</groupId>
             <artifactId>springfox-core</artifactId>
             <version>2.10.5</version>
             <scope>provided</scope>
+        </dependency>
+
+
+        <!-- 验证码 -->
+        <dependency>
+            <groupId>com.github.whvcse</groupId>
+            <artifactId>easy-captcha</artifactId>
+            <version>1.6.2</version>
         </dependency>
     </dependencies>
 </project>

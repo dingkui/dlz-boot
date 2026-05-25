@@ -59,7 +59,8 @@ public class ParamController extends BaseController {
 	@ApiOperation(value = "新增或修改", notes = "传入param")
 	public R submit(@Valid @RequestBody Param param) {
 		SysCacheEnums.PARAM.clear();
-		return R.status(DB.Pojo.insertOrUpdate(param)>0);
+        DB.Pojo.insertOrUpdate(param);
+		return R.status(true);
 	}
 
 

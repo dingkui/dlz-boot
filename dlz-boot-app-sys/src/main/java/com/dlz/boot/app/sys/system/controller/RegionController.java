@@ -97,7 +97,7 @@ public class RegionController extends BaseController {
 	@PostMapping("/save")
 	@ApiOperation(value = "新增", notes = "传入region")
 	public R save(@Valid @RequestBody Region region) {
-		return R.status(DB.Pojo.insertOrUpdate(region)>0);
+		return R.status(DB.Pojo.insertOrUpdate(region)!=null);
 	}
 
 	/**
@@ -106,7 +106,7 @@ public class RegionController extends BaseController {
 	@PostMapping("/update")
 	@ApiOperation(value = "修改", notes = "传入region")
 	public R update(@Valid @RequestBody Region region) {
-		return R.status(DB.Pojo.updateById(region)>0);
+		return R.status(DB.Pojo.updateById(region)!=null);
 	}
 
 	/**

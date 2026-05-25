@@ -31,6 +31,7 @@ springdoc:
   swagger-ui:
     enabled: ${dlz.boot.swagger.enable}
 
+
 #dlz swagger自定义配置
 dlz:
   boot:
@@ -39,4 +40,10 @@ dlz:
         enable: true
         username: test
         password: "123"
-      enable:  true
+      dockers:
+        - com.dlz.boot.app.tds.gen TDS-自动生成api
+        - com.dlz.boot.app.tds.ma TDS-后台自定义api
+        - com.dlz.boot.app.tds.api TDS-前端api
+      enable: true
+      contact:
+        email:

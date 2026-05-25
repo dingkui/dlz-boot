@@ -26,7 +26,6 @@ import com.dlz.kit.cache.CacheUtil;
 import com.dlz.kit.exception.ValidateException;
 import com.dlz.kit.util.StringUtils;
 import com.dlz.kit.util.id.UuidUtil;
-import com.github.xiaoymin.knife4j.annotations.ApiSort;
 import com.wf.captcha.SpecCaptcha;
 import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,7 +40,6 @@ import java.util.Date;
  *
  * @author dk
  */
-@ApiSort(1)
 @RestController
 @EnableConfigurationProperties(DlzAppSysProperties.class)
 @RequestMapping(Const.AppName.NAME_PREFIX + "auth")

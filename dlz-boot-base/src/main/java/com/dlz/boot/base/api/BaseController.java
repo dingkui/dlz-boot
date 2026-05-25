@@ -41,11 +41,11 @@ public class BaseController {
     protected <T> Page<T> queryPage(PojoQuery<T> queryWrapper, Query query) {
         return queryWrapper.page(query.toPage()).queryBeanPage();
     }
-    protected <T> int insertOrUpdate(T obj) {
+    protected <T> T insertOrUpdate(T obj) {
         return DB.Pojo.insertOrUpdate(obj);
     }
 
-    protected <T> int updateById(T obj) {
+    protected <T> T updateById(T obj) {
         return DB.Pojo.updateById(obj);
     }
 

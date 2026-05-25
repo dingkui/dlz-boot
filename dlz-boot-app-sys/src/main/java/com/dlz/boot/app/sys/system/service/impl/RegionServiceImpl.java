@@ -25,9 +25,9 @@ public class RegionServiceImpl implements IRegionService {
 
 	@Override
 	public boolean submit(Region region) {
-		int cnt = DB.Pojo.select(Region.class).eq(Region::getCode, region.getCode()).count();
+        long cnt = DB.Pojo.select(Region.class).eq(Region::getCode, region.getCode()).count();
 		if (cnt > 0) {
-			return DB.Pojo.updateById(region)>0;
+			return DB.Pojo.updateById(region)!=null;
 		}
 		// 设置祖区划编号
 		Region parent = RegionCache.getByCode(region.getParentCode());
@@ -55,12 +55,12 @@ public class RegionServiceImpl implements IRegionService {
 			region.setVillageCode(code);
 			region.setVillageName(name);
 		}
-		return DB.Pojo.insert(region)>0;
+		return DB.Pojo.insert(region)!=null;
 	}
 
 	@Override
 	public boolean removeRegion(String id) {
-		int cnt = DB.Pojo.select(Region.class).eq(Region::getParentCode, id).count();
+        long cnt = DB.Pojo.select(Region.class).eq(Region::getParentCode, id).count();
 		if (cnt > 0) {
 			throw new ValidateException("请先删除子节点!");
 		}

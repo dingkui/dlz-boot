@@ -77,7 +77,7 @@ public class DeptServiceImpl implements IDeptService {
 	@Override
 	public String getDeptIdsByFuzzy(String deptNames) {
 		final PojoQuery<Dept> queryWrapper = DB.Pojo.select(Dept.class);
-		queryWrapper.or(wrapper -> {
+		queryWrapper.ors(wrapper -> {
 			List<String> names = Func.toStrList(deptNames);
 			names.forEach(name -> wrapper.like(Dept::getDeptName, name));
 		});
@@ -100,7 +100,7 @@ public class DeptServiceImpl implements IDeptService {
 
 	@Override
 	public boolean removeDept(String ids) {
-		int cnt = DB.Pojo.select(Dept.class).in(Dept::getParentId, ids).count();
+        long cnt = DB.Pojo.select(Dept.class).in(Dept::getParentId, ids).count();
 		if (cnt > 0) {
 			throw new ValidateException("请先删除子节点!");
 		}
@@ -122,7 +122,7 @@ public class DeptServiceImpl implements IDeptService {
 			dept.setAncestors(ancestors);
 		}
 		dept.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
-		return DB.Pojo.insertOrUpdate(dept)>0;
+		return DB.Pojo.insertOrUpdate(dept)!=null;
 	}
 
 	@Override

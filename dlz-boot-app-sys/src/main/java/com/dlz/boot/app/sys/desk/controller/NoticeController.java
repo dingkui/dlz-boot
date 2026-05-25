@@ -9,7 +9,6 @@ import com.dlz.boot.base.api.Query;
 import com.dlz.boot.base.api.R;
 import com.dlz.db.modal.DB;
 import com.dlz.db.modal.dto.Page;
-import com.github.xiaoymin.knife4j.annotations.ApiSort;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -25,7 +24,6 @@ import java.util.Map;
 @RestController
 @RequestMapping(Const.AppName.DESK_NAME + "/notice")
 @AllArgsConstructor
-@ApiSort(2)
 @Api(value = "用户博客", tags = "博客接口")
 public class NoticeController extends BaseController {
 
@@ -73,7 +71,7 @@ public class NoticeController extends BaseController {
 	@PostMapping("/save")
 	@ApiOperation(value = "新增", notes = "传入notice")
 	public R save(@RequestBody Notice notice) {
-		return R.status(DB.Pojo.insertOrUpdate(notice)>0);
+		return R.status(DB.Pojo.insertOrUpdate(notice)!=null);
 	}
 
 	/**
@@ -82,7 +80,7 @@ public class NoticeController extends BaseController {
 	@PostMapping("/update")
 	@ApiOperation(value = "修改", notes = "传入notice")
 	public R update(@RequestBody Notice notice) {
-		return R.status(DB.Pojo.updateById(notice)>0);
+		return R.status(DB.Pojo.updateById(notice)!=null);
 	}
 
 	/**
@@ -91,7 +89,7 @@ public class NoticeController extends BaseController {
 	@PostMapping("/submit")
 	@ApiOperation(value = "新增或修改", notes = "传入notice")
 	public R submit(@RequestBody Notice notice) {
-		return R.status(DB.Pojo.insertOrUpdate(notice)>0);
+		return R.status(DB.Pojo.insertOrUpdate(notice)!=null);
 	}
 
 	/**

@@ -60,7 +60,7 @@ public class TopMenuController extends BaseController {
 	@PostMapping("/save")
 	@ApiOperation(value = "新增", notes = "传入topMenu")
 	public R save(@Valid @RequestBody TopMenu topMenu) {
-		return R.status(DB.Pojo.insertOrUpdate(topMenu)>0);
+		return R.status(DB.Pojo.insertOrUpdate(topMenu)!=null);
 	}
 
 	/**
@@ -69,7 +69,7 @@ public class TopMenuController extends BaseController {
 	@PostMapping("/update")
 	@ApiOperation(value = "修改", notes = "传入topMenu")
 	public R update(@Valid @RequestBody TopMenu topMenu) {
-		return R.status(DB.Pojo.updateById(topMenu)>0);
+		return R.status(DB.Pojo.updateById(topMenu)!=null);
 	}
 
 	/**
@@ -80,7 +80,7 @@ public class TopMenuController extends BaseController {
 	public R submit(@Valid @RequestBody TopMenu topMenu) {
 		topMenu.setCreateTime(new Date());
 		topMenu.setIsDeleted(0);
-		return R.status(DB.Pojo.insertOrUpdate(topMenu)>0);
+		return R.status(DB.Pojo.insertOrUpdate(topMenu)!=null);
 	}
 
 

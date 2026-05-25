@@ -62,7 +62,7 @@ public class CodeController extends BaseController {
 	@PostMapping("/submit")
 	@ApiOperation(value = "新增或修改", notes = "传入code")
 	public R submit(@Valid @RequestBody Code code) {
-		return R.status(DB.Pojo.insertOrUpdate(code)>0);
+		return R.status(DB.Pojo.insertOrUpdate(code)!=null);
 	}
 
 
@@ -84,7 +84,7 @@ public class CodeController extends BaseController {
 		Code code = DB.Pojo.selectById(Code.class,id);
 		code.setId(null);
 		code.setCodeName(code.getCodeName() + "-copy");
-		return R.status(DB.Pojo.insert(code)>0);
+		return R.status(DB.Pojo.insert(code)!=null);
 	}
 
 	/**

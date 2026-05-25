@@ -50,7 +50,7 @@ public class DatasourceController extends BaseController {
     @PostMapping("/save")
     @ApiOperation(value = "新增", notes = "传入datasource")
     public R save(@Valid @RequestBody Datasource datasource) {
-        return R.status(DB.Pojo.insertOrUpdate(datasource) > 0);
+        return R.status(DB.Pojo.insertOrUpdate(datasource) !=null);
     }
 
     /**
@@ -59,7 +59,8 @@ public class DatasourceController extends BaseController {
     @PostMapping("/update")
     @ApiOperation(value = "修改", notes = "传入datasource")
     public R update(@Valid @RequestBody Datasource datasource) {
-        return R.status(DB.Pojo.updateById(datasource) > 0);
+        DB.Pojo.updateById(datasource);
+        return R.status(true);
     }
 
     /**
@@ -69,7 +70,7 @@ public class DatasourceController extends BaseController {
     @ApiOperation(value = "新增或修改", notes = "传入datasource")
     public R submit(@Valid @RequestBody Datasource datasource) {
         datasource.setUrl(datasource.getUrl().replace("&amp;", "&"));
-        return R.status(DB.Pojo.insertOrUpdate(datasource) > 0);
+        return R.status(DB.Pojo.insertOrUpdate(datasource) !=null);
     }
 
 

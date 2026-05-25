@@ -57,7 +57,7 @@ public class DataScopeController extends BaseController {
 	@ApiOperation(value = "新增", notes = "传入dataScope")
 	public R save(@Valid @RequestBody DataScope dataScope) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.insertOrUpdate(dataScope)>0);
+		return R.status(DB.Pojo.insertOrUpdate(dataScope)!=null);
 	}
 
 	/**
@@ -67,7 +67,7 @@ public class DataScopeController extends BaseController {
 	@ApiOperation(value = "修改", notes = "传入dataScope")
 	public R update(@Valid @RequestBody DataScope dataScope) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.updateById(dataScope)>0);
+		return R.status(DB.Pojo.updateById(dataScope)!=null);
 	}
 
 	/**
@@ -77,7 +77,7 @@ public class DataScopeController extends BaseController {
 	@ApiOperation(value = "新增或修改", notes = "传入dataScope")
 	public R submit(@Valid @RequestBody DataScope dataScope) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.insertOrUpdate(dataScope)>0);
+		return R.status(DB.Pojo.insertOrUpdate(dataScope)!=null);
 	}
 
 

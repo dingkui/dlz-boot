@@ -67,7 +67,7 @@ public class PostController extends BaseController {
 	@ApiOperation(value = "新增", notes = "传入post")
 	public R save(@Valid @RequestBody Post post) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.insert(post)>0);
+		return R.status(DB.Pojo.insert(post)!=null);
 	}
 
 	/**
@@ -77,7 +77,7 @@ public class PostController extends BaseController {
 	@ApiOperation(value = "修改", notes = "传入post")
 	public R update(@Valid @RequestBody Post post) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.updateById(post)>0);
+		return R.status(DB.Pojo.updateById(post)!=null);
 	}
 
 	/**
@@ -87,7 +87,7 @@ public class PostController extends BaseController {
 	@ApiOperation(value = "新增或修改", notes = "传入post")
 	public R submit(@Valid @RequestBody Post post) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.insertOrUpdate(post)>0);
+		return R.status(DB.Pojo.insertOrUpdate(post)!=null);
 	}
 
 

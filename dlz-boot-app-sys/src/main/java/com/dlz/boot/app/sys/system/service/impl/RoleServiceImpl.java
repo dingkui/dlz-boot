@@ -148,7 +148,7 @@ public class RoleServiceImpl implements IRoleService {
 			}
 		}
 		role.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
-		return DB.Pojo.insertOrUpdate(role)>0;
+		return DB.Pojo.insertOrUpdate(role)!=null;
 	}
 
 	@Override
@@ -165,7 +165,7 @@ public class RoleServiceImpl implements IRoleService {
 
 	@Override
 	public boolean removeRole(String ids) {
-		int cnt = DB.Pojo.select(Role.class).in(Role::getParentId, Func.toLongList(ids)).count();
+        long cnt = DB.Pojo.select(Role.class).in(Role::getParentId, Func.toLongList(ids)).count();
 		if (cnt > 0) {
 			throw new ValidateException("请先删除子节点!");
 		}

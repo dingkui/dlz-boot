@@ -40,7 +40,7 @@ public class DictBizServiceImpl implements IDictBizService {
 		if(StringUtils.isNotEmpty(dict.getId())){
 			lqw.ne(DictBiz::getId, dict.getId());
 		}
-		int cnt = lqw.count();
+        long cnt = lqw.count();
 		if (cnt > 0) {
 			throw new ValidateException("当前字典键值已存在!");
 		}
@@ -59,9 +59,9 @@ public class DictBizServiceImpl implements IDictBizService {
 		dict.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
 		SysCacheEnums.DICT_BIZ.clear();
 		if(StringUtils.isNotEmpty(dict.getId())){
-			return DB.Pojo.updateById(dict)>0;
+			return DB.Pojo.updateById(dict)!=null;
 		}else{
-			return DB.Pojo.insert(dict)>0;
+			return DB.Pojo.insert(dict)!=null;
 		}
 	}
 
@@ -69,7 +69,7 @@ public class DictBizServiceImpl implements IDictBizService {
 	public boolean removeDict(String ids) {
 		final PojoQuery<DictBiz> lqw = DB.Pojo.select(DictBiz.class).in(DictBiz::getParentId, ids)
 				.eq(DictBiz::getIsDeleted, 0);
-		int cnt = lqw.count();
+        long cnt = lqw.count();
 		if (cnt > 0) {
 			throw new ValidateException("请先删除子节点!");
 		}

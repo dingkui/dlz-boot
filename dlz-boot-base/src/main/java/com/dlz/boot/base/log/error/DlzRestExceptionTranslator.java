@@ -52,7 +52,7 @@ public class DlzRestExceptionTranslator {
 	@ResponseStatus(HttpStatus.OK)
 	public R handleError(ValidateException e) {
 		log.warn("校验异常："+ e.getMessage());
-		return R.fail(HttpServletResponse.SC_BAD_REQUEST, e.getMessage());
+		return R.fail(HttpServletResponse.SC_BAD_REQUEST, e.getMsg());
 	}
 
 	@ExceptionHandler(Throwable.class)

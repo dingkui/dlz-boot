@@ -28,18 +28,18 @@ public abstract class BaseDb<ME extends BaseDb> implements Serializable {
         }
         Reflections.copy(me,this);
     }
-    public boolean update(){
+    public ME update(){
         Long id = getId();
         if(id==null){
             throw new SystemException("id不能为空");
         }
-        return DB.Pojo.updateById(this)>0;
+        return (ME)DB.Pojo.updateById(this);
     }
-    public boolean insertOrUpdate(){
-        return DB.Pojo.insertOrUpdate(this)>0;
+    public ME insertOrUpdate(){
+        return (ME)DB.Pojo.insertOrUpdate(this);
     }
-    public boolean insert(){
-        return DB.Pojo.insert(this)>0;
+    public ME insert(){
+        return (ME)DB.Pojo.insert(this);
     }
 
     public ME selectOne(Consumer<PojoQuery<ME>> ors){

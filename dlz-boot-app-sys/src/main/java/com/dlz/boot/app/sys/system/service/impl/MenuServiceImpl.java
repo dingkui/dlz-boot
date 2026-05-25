@@ -216,7 +216,7 @@ public class MenuServiceImpl implements IMenuService {
 
     @Override
     public boolean removeMenu(String ids) {
-        int cnt = DB.Pojo.select(Menu.class).in(Menu::getParentId, ids).count();
+        long cnt = DB.Pojo.select(Menu.class).in(Menu::getParentId, ids).count();
         if (cnt > 0) {
             throw new ValidateException("请先删除子节点!");
         }
@@ -229,11 +229,11 @@ public class MenuServiceImpl implements IMenuService {
         if (menu.getId() != null) {
             menuQueryWrapper.ne(Menu::getId, menu.getId());
         }
-        menuQueryWrapper.or(a->a
+        menuQueryWrapper.ors(a->a
                 .eq(Menu::getCode, menu.getCode())
-                .and(s->s.eq(Menu::getName, menu.getName()).eq(Menu::getCategory, MENU_CATEGORY))
+                .ands(s->s.eq(Menu::getName, menu.getName()).eq(Menu::getCategory, MENU_CATEGORY))
         );
-        int cnt = menuQueryWrapper.count();
+        long cnt = menuQueryWrapper.count();
         if (cnt > 0) {
             throw new ValidateException("菜单名或编号已存在!");
         }
@@ -247,7 +247,7 @@ public class MenuServiceImpl implements IMenuService {
             }
         }
         menu.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
-        return DB.Pojo.insertOrUpdate(menu) > 0;
+        return DB.Pojo.insertOrUpdate(menu)!=null;
     }
 
 }

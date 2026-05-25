@@ -103,7 +103,7 @@ public class BaseGeController extends BaseController {
     protected int doSubmit(String appName, String name, JSONMap body) {
         String tableName = getTableName(appName, name);
         Long id = body.getLong("id");
-        int cnt = 0;
+        long cnt = 0;
         int re;
         int action = 1;//0无效 1 新增 2 修改 3 删除
         if (id != null) {
