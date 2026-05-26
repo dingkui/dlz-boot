@@ -6,27 +6,22 @@
     <parent>
         <groupId>top.dlzio</groupId>
         <artifactId>dlz-boot</artifactId>
-        <version>6.6.6</version>
+        <version>6.6.6-1</version>
     </parent>
-    <version>6.6.6</version>
+    <version>6.6.6-1</version>
     <artifactId>dlz-boot-app-demo</artifactId>
     <packaging>jar</packaging>
-    <properties>
-        <spring.boot.version>2.6.2</spring.boot.version>
-        <dlz-boot-base.version>6.6.6</dlz-boot-base.version>
-        <dlz-boot-plugin-swagger.version>6.6.6</dlz-boot-plugin-swagger.version>
-    </properties>
     <dependencies>
         <!-- 日志实现 -->
         <dependency>
             <groupId>top.dlzio</groupId>
             <artifactId>dlz-boot-plugin-swagger</artifactId>
-            <version>${dlz-boot-plugin-swagger.version}</version>
+            <version>${dlz-boot.version}</version>
         </dependency>
         <dependency>
             <groupId>top.dlzio</groupId>
             <artifactId>dlz-boot-base</artifactId>
-            <version>${dlz-boot-base.version}</version>
+            <version>${dlz-boot.version}</version>
             <exclusions>
                 <!--ExcelUtil用到-->
                 <exclusion>
@@ -53,7 +48,7 @@
         <dependency>
             <groupId>org.xerial</groupId>
             <artifactId>sqlite-jdbc</artifactId>
-            <version>3.41.2.2</version>
+            <version>${sqlite-jdbc.version}</version>
         </dependency>
 <!--        <dependency>-->
 <!--            <groupId>com.h2database</groupId>-->
@@ -95,7 +90,7 @@
                 <plugin>
                     <groupId>org.springframework.boot</groupId>
                     <artifactId>spring-boot-maven-plugin</artifactId>
-                    <version>${spring.boot.version}</version>
+                    <version>${spring-boot-maven-plugin.version}</version>
                     <configuration>
                         <finalName>${project.build.finalName}</finalName>
                         <excludes>
@@ -129,6 +124,21 @@
                     <compilerArgs>
                         <arg>-parameters</arg>
                     </compilerArgs>
+                </configuration>
+            </plugin>
+            <!-- 本地安装和发布时都跳过 demo 模块 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-install-plugin</artifactId>
+                <configuration>
+                    <skip>true</skip>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-deploy-plugin</artifactId>
+                <configuration>
+                    <skip>true</skip>
                 </configuration>
             </plugin>
         </plugins>

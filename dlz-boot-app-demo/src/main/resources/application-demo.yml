@@ -20,6 +20,8 @@ spring:
       filter:
         config:
           enabled: false
+        stat:
+          merge-sql: false
   web:
     resources:
       static-locations: classpath:/static/

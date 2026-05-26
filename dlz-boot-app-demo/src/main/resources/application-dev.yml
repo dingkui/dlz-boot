@@ -34,5 +34,8 @@ dlz:
     log:
       show-caller: true
       show-run-sql: true
+    helper:
+      auto-update: true
+      packageName: com.dlz.boot.app.demo.model
   cache:
     cache-class: com.dlz.spring.redis.service.impl.CacheRedisJsonKey

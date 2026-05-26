@@ -6,22 +6,22 @@
     <parent>
         <groupId>top.dlzio</groupId>
         <artifactId>dlz-boot</artifactId>
-        <version>6.6.6</version>
+        <version>6.6.6-1</version>
     </parent>
     <artifactId>dlz-boot-plugin-swagger</artifactId>
-    <version>6.6.6</version>
+    <version>6.6.6-1</version>
     <packaging>jar</packaging>
     <dependencies>
         <!--boot-->
         <dependency>
             <groupId>com.github.xiaoymin</groupId>
             <artifactId>knife4j-openapi3-spring-boot-starter</artifactId>
-            <version>4.4.0</version>
+            <version>${knife4j-openapi3-spring-boot-starter.version}</version>
         </dependency>
         <dependency>
             <groupId>com.github.xiaoymin</groupId>
             <artifactId>knife4j-annotations</artifactId>
-            <version>2.0.9</version>
+            <version>${knife4j-annotations.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>

@@ -1,7 +1,10 @@
 package com.dlz.boot.app.demo.ma;
 
+import com.dlz.boot.app.demo.model.User;
 import com.dlz.boot.base.api.BaseController;
 import com.dlz.boot.base.api.R;
+import com.dlz.db.modal.DB;
+import com.dlz.db.modal.dto.Page;
 import com.dlz.kit.cache.CacheHolder;
 import com.dlz.kit.json.JSONMap;
 import com.github.xiaoymin.knife4j.annotations.ApiSort;
@@ -41,6 +44,22 @@ public class TestController extends BaseController {
 		CacheHolder.clearAll();
 		return R.data("");
 	}
+    /**
+     * 详情
+     */
+    @GetMapping("/page")
+    public R<Page<User>> page() {
+        User user = new User();
+        user.setName("张三");
+        user.setAge(25);
+        User user2 = new User();
+        user2.setName("张三2");
+        user2.setAge(25);
+        DB.Pojo.insert(user);
+        DB.Pojo.insert(user2);
+        final Page<User> userPage = DB.Pojo.select(User.class).page(1, 10).queryBeanPage();
+        return R.data(userPage);
+    }
 
     /**
      * 详情
