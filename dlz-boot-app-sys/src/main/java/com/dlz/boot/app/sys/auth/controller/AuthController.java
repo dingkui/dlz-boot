@@ -24,6 +24,7 @@ import com.dlz.db.modal.dto.ResultMap;
 import com.dlz.db.modal.wrapper.SqlQuery;
 import com.dlz.kit.cache.CacheUtil;
 import com.dlz.kit.exception.ValidateException;
+import com.dlz.kit.json.JSONMap;
 import com.dlz.kit.util.StringUtils;
 import com.dlz.kit.util.id.UuidUtil;
 import com.wf.captcha.SpecCaptcha;
@@ -86,7 +87,7 @@ public class AuthController {
 	})
 	@ApiOperation(value = "登录用户信息-分页", notes = "传入proFw")
 	public R<Page<ResultMap>> loginLogList(String id, String userId, String userName, String online, Query query) {
-		DB.Sql.execute("key.sys.loginLog.off");
+		DB.Sql.execute("key.sys.loginLog.off",new JSONMap());
 		SqlQuery pm = DB.Sql.select("key.sys.loginLog.list");
 		pm.addPara("id", id);
 		pm.addPara("userId", userId);
