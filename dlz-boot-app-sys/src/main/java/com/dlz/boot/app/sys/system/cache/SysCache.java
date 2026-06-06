@@ -130,7 +130,7 @@ public class SysCache {
 		return SysCacheEnums.DEPT.get("idByName:" + deptNames, () -> {
 			List<String> names = Func.toStrList(deptNames);
 			return DB.Pojo.select(Dept.class).columns(Dept::getId)
-				.eq(Dept::getIsDeleted, 0)
+				.eq(Dept::getDeleted, 0)
 				.ors(or -> names.forEach(name -> or.like(Post::getPostName, name)))
 				.queryStrList().stream().collect(Collectors.joining(","));
 		});
@@ -146,7 +146,7 @@ public class SysCache {
 		return SysCacheEnums.DEPT.get("nameByid：" + deptIds, () ->
 			DB.Pojo.select(Dept.class).columns(Dept::getDeptName)
 				.in(Dept::getId, deptIds)
-				.eq(Dept::getIsDeleted, 0)
+				.eq(Dept::getDeleted, 0)
 				.queryStrList());
 	}
 
@@ -170,7 +170,7 @@ public class SysCache {
 		return SysCacheEnums.POST.get("idByName:" + postNames, () -> {
 			List<String> names = Func.toStrList(postNames);
 			return DB.Pojo.select(Post.class).columns(Post::getId)
-				.eq(Post::getIsDeleted, 0)
+				.eq(Post::getDeleted, 0)
 				.ors(or -> names.forEach(name -> or.like(Post::getPostName, name)))
 				.queryStrList().stream().collect(Collectors.joining(","));
 		});
@@ -186,7 +186,7 @@ public class SysCache {
 		return SysCacheEnums.POST.get("nameById：" + postIds, () ->
 			DB.Pojo.select(Post.class).columns( Post::getPostName)
 				.in(Post::getId, postIds)
-				.eq(Post::getIsDeleted, 0)
+				.eq(Post::getDeleted, 0)
 				.queryStrList());
 	}
 
@@ -210,7 +210,7 @@ public class SysCache {
 		return SysCacheEnums.ROLE.get("idByName：" + roleNames, () ->
 			DB.Pojo.select(Role.class).columns(Role::getId)
 				.in(Role::getRoleName, roleNames)
-				.eq(Role::getIsDeleted, 0)
+				.eq(Role::getDeleted, 0)
 				.queryStrList()
 				.stream()
 				.collect(Collectors.joining(",")));
@@ -226,7 +226,7 @@ public class SysCache {
 		return SysCacheEnums.ROLE.get("nameById：" + roleIds, () ->
 			DB.Pojo.select(Role.class).columns(Role::getRoleName)
 				.in(Role::getId, roleIds)
-				.eq(Role::getIsDeleted, 0)
+				.eq(Role::getDeleted, 0)
 				.queryStrList());
 	}
 
@@ -240,7 +240,7 @@ public class SysCache {
 		return SysCacheEnums.ROLE.get("alias.id:" + roleIds, () ->
 			DB.Pojo.select(Role.class).columns(Role::getRoleAlias)
 				.in(Role::getId, roleIds)
-				.eq(Role::getIsDeleted, 0)
+				.eq(Role::getDeleted, 0)
 				.queryStrList());
 	}
 
@@ -313,7 +313,7 @@ public class SysCache {
 	public static Long getUserId(String account) {
 		return SysCacheEnums.USER.get("idByAccount:" + account, () ->
 			DB.Pojo.select(User.class).columns(User::getId).eq(User::getAccount, account)
-				.eq(User::getIsDeleted, Const.DlzConstant.DB_NOT_DELETED)
+				.eq(User::getDeleted, Const.DlzConstant.DB_NOT_DELETED)
 				.queryLong());
 	}
 }

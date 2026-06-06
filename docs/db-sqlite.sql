@@ -22,7 +22,7 @@ CREATE TABLE sys_attach (
     update_user INTEGER,
     update_time TEXT,
     status INTEGER,
-    is_deleted INTEGER
+    deleted INTEGER
 );
 
 -- ----------------------------
@@ -40,7 +40,7 @@ CREATE TABLE sys_tenant_package (
     update_user INTEGER,
     update_time TEXT,
     status INTEGER,
-    is_deleted INTEGER
+    deleted INTEGER
 );
 
 -- ----------------------------
@@ -66,7 +66,7 @@ CREATE TABLE sys_client (
     update_user INTEGER,
     update_time TEXT,
     status INTEGER NOT NULL,
-    is_deleted INTEGER NOT NULL
+    deleted INTEGER NOT NULL
 );
 
 -- ----------------------------
@@ -92,7 +92,7 @@ CREATE TABLE sys_code (
     wrap_mode INTEGER,
     api_path TEXT,
     web_path TEXT,
-    is_deleted INTEGER DEFAULT 0
+    deleted INTEGER DEFAULT 0
 );
 
 -- ----------------------------
@@ -118,7 +118,7 @@ CREATE TABLE sys_datasource (
     update_user INTEGER,
     update_time TEXT,
     status INTEGER,
-    is_deleted INTEGER
+    deleted INTEGER
 );
 
 -- ----------------------------
@@ -140,7 +140,7 @@ CREATE TABLE sys_dept (
     full_name TEXT,
     sort INTEGER,
     remark TEXT,
-    is_deleted INTEGER DEFAULT 0
+    deleted INTEGER DEFAULT 0
 );
 
 -- ----------------------------
@@ -163,7 +163,7 @@ CREATE TABLE sys_dict (
     sort INTEGER,
     remark TEXT,
     is_sealed INTEGER DEFAULT 0,
-    is_deleted INTEGER DEFAULT 0
+    deleted INTEGER DEFAULT 0
 );
 
 -- ----------------------------
@@ -180,7 +180,7 @@ CREATE TABLE sys_dict_biz (
     sort INTEGER,
     remark TEXT,
     is_sealed INTEGER DEFAULT 0,
-    is_deleted INTEGER DEFAULT 0
+    deleted INTEGER DEFAULT 0
 );
 
 -- ----------------------------
@@ -277,7 +277,7 @@ CREATE TABLE sys_menu (
     action INTEGER DEFAULT 0,
     is_open INTEGER DEFAULT 1,
     remark TEXT,
-    is_deleted INTEGER DEFAULT 0
+    deleted INTEGER DEFAULT 0
 );
 
 -- ----------------------------
@@ -297,7 +297,7 @@ CREATE TABLE sys_notice (
     update_user INTEGER,
     update_time TEXT,
     status INTEGER,
-    is_deleted INTEGER
+    deleted INTEGER
 );
 
 -- ----------------------------
@@ -322,7 +322,7 @@ CREATE TABLE sys_oss (
     update_user INTEGER,
     update_time TEXT,
     status INTEGER,
-    is_deleted INTEGER DEFAULT 0
+    deleted INTEGER DEFAULT 0
 );
 
 -- ----------------------------
@@ -341,7 +341,7 @@ CREATE TABLE sys_param (
     update_user INTEGER,
     update_time TEXT,
     status INTEGER,
-    is_deleted INTEGER DEFAULT 0
+    deleted INTEGER DEFAULT 0
 );
 
 -- ----------------------------
@@ -362,7 +362,7 @@ CREATE TABLE sys_post (
     update_user INTEGER,
     update_time TEXT,
     status INTEGER,
-    is_deleted INTEGER
+    deleted INTEGER
 );
 
 -- ----------------------------
@@ -384,7 +384,7 @@ CREATE TABLE sys_process_leave (
     update_user INTEGER,
     update_time TEXT,
     status INTEGER,
-    is_deleted INTEGER
+    deleted INTEGER
 );
 
 -- ----------------------------
@@ -423,7 +423,7 @@ CREATE TABLE sys_role (
     role_alias TEXT,
     sort INTEGER,
     remark TEXT,
-    is_deleted INTEGER DEFAULT 0
+    deleted INTEGER DEFAULT 0
 );
 
 -- ----------------------------
@@ -435,7 +435,7 @@ CREATE TABLE sys_sql (
     sql_key TEXT UNIQUE,
     sql_value TEXT,
     remark TEXT,
-    is_deleted INTEGER DEFAULT 0
+    deleted INTEGER DEFAULT 0
 );
 
 -- ----------------------------
@@ -463,7 +463,7 @@ CREATE TABLE sys_user (
     update_user INTEGER,
     update_time TEXT,
     status INTEGER,
-    is_deleted INTEGER DEFAULT 0
+    deleted INTEGER DEFAULT 0
 );
 
 -- ----------------------------

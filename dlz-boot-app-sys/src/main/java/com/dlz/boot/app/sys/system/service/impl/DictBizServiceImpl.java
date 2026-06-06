@@ -56,7 +56,7 @@ public class DictBizServiceImpl implements IDictBizService {
 		if (StringUtils.isEmpty(dict.getParentId())) {
 			dict.setParentId(Const.DlzConstant.TOP_PARENT_ID);
 		}
-		dict.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
+		dict.setDeleted(Const.DlzConstant.DB_NOT_DELETED);
 		SysCacheEnums.DICT_BIZ.clear();
 		if(StringUtils.isNotEmpty(dict.getId())){
 			return DB.Pojo.updateById(dict)!=null;
@@ -68,12 +68,12 @@ public class DictBizServiceImpl implements IDictBizService {
 	@Override
 	public boolean removeDict(String ids) {
 		final PojoQuery<DictBiz> lqw = DB.Pojo.select(DictBiz.class).in(DictBiz::getParentId, ids)
-				.eq(DictBiz::getIsDeleted, 0);
+				.eq(DictBiz::getDeleted, 0);
         long cnt = lqw.count();
 		if (cnt > 0) {
 			throw new ValidateException("请先删除子节点!");
 		}
-		return DB.Pojo.update(DictBiz.class).set(DictBiz::getIsDeleted, 1).in(DictBiz::getId, ids).execute()>0;
+		return DB.Pojo.update(DictBiz.class).set(DictBiz::getDeleted, 1).in(DictBiz::getId, ids).execute()>0;
 	}
 
 }

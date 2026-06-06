@@ -81,7 +81,7 @@ public class MenuServiceImpl implements IMenuService {
             return null;
         }
         List<Menu> allMenus = DB.Pojo.select(Menu.class)
-                .eq(Menu::getIsDeleted, 0)
+                .eq(Menu::getDeleted, 0)
                 .eq(Menu::getCategory, 1)
                 .queryBeanList();
         List<Menu> roleMenus;
@@ -246,7 +246,7 @@ public class MenuServiceImpl implements IMenuService {
                 throw new ValidateException("父节点只可选择菜单类型!");
             }
         }
-        menu.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
+        menu.setDeleted(Const.DlzConstant.DB_NOT_DELETED);
         return DB.Pojo.insertOrUpdate(menu)!=null;
     }
 

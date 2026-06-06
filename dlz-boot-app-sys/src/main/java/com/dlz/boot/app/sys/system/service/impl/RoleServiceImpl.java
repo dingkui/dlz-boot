@@ -147,7 +147,7 @@ public class RoleServiceImpl implements IRoleService {
 				throw new ValidateException("父节点不可选择自身!");
 			}
 		}
-		role.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
+		role.setDeleted(Const.DlzConstant.DB_NOT_DELETED);
 		return DB.Pojo.insertOrUpdate(role)!=null;
 	}
 

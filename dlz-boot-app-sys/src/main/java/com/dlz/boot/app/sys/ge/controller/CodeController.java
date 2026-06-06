@@ -159,12 +159,12 @@ public class CodeController extends BaseGeController {
                     () -> {
                         Long menuId = DB.Pojo.select(Menu.class).columns(Menu::getId)
                                 .eq(Menu::getCode, beanName)
-                                .eq(Menu::getIsDeleted, 0)
+                                .eq(Menu::getDeleted, 0)
                                 .queryLong();
                         if(menuId==null){
                             Long menuIdTop = DB.Pojo.select(Menu.class).columns(Menu::getId)
                                     .eq(Menu::getCode, serviceName)
-                                    .eq(Menu::getIsDeleted, 0)
+                                    .eq(Menu::getDeleted, 0)
                                     .queryLong();
 
                             Menu menu = new Menu();
@@ -180,7 +180,7 @@ public class CodeController extends BaseGeController {
                             menu.setCategory(1);
                             menu.setAction(0);
                             menu.setIsOpen(1);
-                            menu.setIsDeleted(0);
+                            menu.setDeleted(0);
                             DB.Pojo.insert(menu);
                             menuId = menu.getId();
                         }
@@ -189,7 +189,7 @@ public class CodeController extends BaseGeController {
                             Long subMenuId = DB.Pojo.select(Menu.class).columns(Menu::getId)
                                     .eq(Menu::getCode, beanName + "_" + op.v1)
                                     .eq(Menu::getParentId, menuId)
-                                    .eq(Menu::getIsDeleted, 0)
+                                    .eq(Menu::getDeleted, 0)
                                     .queryLong();
                             if(subMenuId==null){
                                 Menu opMenu = new Menu();
@@ -204,11 +204,11 @@ public class CodeController extends BaseGeController {
                                 opMenu.setCategory(2);
                                 opMenu.setAction(2);
                                 opMenu.setIsOpen(1);
-                                opMenu.setIsDeleted(0);
+                                opMenu.setDeleted(0);
                                 DB.Pojo.insert(opMenu);
                             }
                         }
-                        DB.Pojo.delete(Menu.class).eq(Menu::getCode, beanName).eq(Menu::getIsDeleted, 1).execute();
+                        DB.Pojo.delete(Menu.class).eq(Menu::getCode, beanName).eq(Menu::getDeleted, 1).execute();
                         return true;
                     }
             );

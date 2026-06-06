@@ -26,13 +26,13 @@ public class DictServiceImpl implements IDictService {
 
     @Override
     public List<DictVO> tree() {
-        final String sql = "select id, parent_id, dict_value as title, id as value, id as \"key\" from sys_dict where is_deleted = 0";
+        final String sql = "select id, parent_id, dict_value as title, id as value, id as \"key\" from sys_dict where deleted = 0";
         return TreeUtil.toTree(DB.Sql.select(sql).queryList(DictVO.class));
     }
 
     @Override
     public List<DictVO> parentTree() {
-        final String sql = "select id, parent_id, dict_value as title, id as value, id as \"key\" from sys_dict where is_deleted = 0 and parent_id = 0";
+        final String sql = "select id, parent_id, dict_value as title, id as value, id as \"key\" from sys_dict where deleted = 0 and parent_id = 0";
         return TreeUtil.toTree(DB.Sql.select(sql).queryList(DictVO.class));
     }
 
@@ -58,7 +58,7 @@ public class DictServiceImpl implements IDictService {
         if (StringUtils.isEmpty(dict.getParentId())) {
             dict.setParentId(Const.DlzConstant.TOP_PARENT_ID);
         }
-        dict.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
+        dict.setDeleted(Const.DlzConstant.DB_NOT_DELETED);
         SysCacheEnums.DICT.clear();
         DB.Pojo.insertOrUpdate(dict);
         return true;

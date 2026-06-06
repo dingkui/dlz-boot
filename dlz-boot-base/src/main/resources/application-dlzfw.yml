@@ -8,8 +8,6 @@ dlz:
       show-caller: true
       show-run-sql: false
       show-result: false
-    blob-charsetname: GBK
     use-db-sql: false
-    dbtype: mysql
   cache:
     cache-class: com.dlz.spring.redis.service.impl.CacheRedisJsonKey

@@ -12,14 +12,14 @@
             LEFT JOIN sys_menu m ON rm.menu_id = m.id
             LEFT JOIN sys_role r ON rm.role_id = r.id
         WHERE m.path IS NOT NULL
-          and m.is_deleted = 0
+          and m.deleted = 0
           AND rm.role_id IN (${roleIds})
         GROUP BY m.path
     ]]></sql>
 	<sql sqlId="key.role.list"><![CDATA[
         select id, parent_id, role_name as title, id as "value", id as "key"
         from sys_role
-        where is_deleted = 0
+        where deleted = 0
         [and role_alias <> #{excludeRole}]
     ]]></sql>
 </sqlList>

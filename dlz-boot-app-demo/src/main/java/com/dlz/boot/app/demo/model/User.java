@@ -19,6 +19,6 @@ public class User {
     private String flag;
     private String score;
     private String deptId;
-    private String isDeleted;
+    private String deleted;
 
 }

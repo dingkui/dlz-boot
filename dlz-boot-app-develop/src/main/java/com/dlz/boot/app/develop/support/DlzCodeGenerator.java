@@ -81,7 +81,7 @@ public class DlzCodeGenerator {
 	/**
 	 * 基础业务字段
 	 */
-	private String[] superEntityColumns = {"create_time", "create_user", "create_dept", "update_time", "update_user", "status", "is_deleted"};
+	private String[] superEntityColumns = {"create_time", "create_user", "create_dept", "update_time", "update_user", "status", "deleted"};
 	/**
 	 * 租户字段
 	 */

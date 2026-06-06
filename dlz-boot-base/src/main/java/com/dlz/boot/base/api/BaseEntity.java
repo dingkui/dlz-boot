@@ -76,5 +76,5 @@ public class BaseEntity implements Serializable {
 	 * 状态[0:未删除,1:删除]
 	 */
 	@ApiModelProperty(value = "是否已删除")
-	private Integer isDeleted;
+	private Integer deleted;
 }

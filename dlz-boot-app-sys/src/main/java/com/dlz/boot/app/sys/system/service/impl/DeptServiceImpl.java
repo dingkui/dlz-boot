@@ -121,7 +121,7 @@ public class DeptServiceImpl implements IDeptService {
 			String ancestors = parent.getAncestors() +  Str.COMMA + dept.getParentId();
 			dept.setAncestors(ancestors);
 		}
-		dept.setIsDeleted(Const.DlzConstant.DB_NOT_DELETED);
+		dept.setDeleted(Const.DlzConstant.DB_NOT_DELETED);
 		return DB.Pojo.insertOrUpdate(dept)!=null;
 	}
 

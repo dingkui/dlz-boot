@@ -28,7 +28,7 @@
 #end
 
     <select id="select$!{entity}Page" resultMap="$!{table.entityPath}ResultMap">
-        select * from $!{table.name} where is_deleted = 0
+        select * from $!{table.name} where deleted = 0
     </select>
 
 </mapper>

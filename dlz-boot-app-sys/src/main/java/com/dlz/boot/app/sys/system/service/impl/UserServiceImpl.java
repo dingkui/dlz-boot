@@ -166,7 +166,7 @@ public class UserServiceImpl implements IUserService {
         if (Func.contains(Func.toLongArray(userIds), AuthUtil.getUserId())) {
             throw new ValidateException("不能删除本账号!");
         }
-        return DB.Pojo.update(User.class).set(User::getIsDeleted, 1).in(User::getId, Func.toLongList(userIds)).execute() > 0;
+        return DB.Pojo.update(User.class).set(User::getDeleted, 1).in(User::getId, Func.toLongList(userIds)).execute() > 0;
     }
 
     @Override

@@ -108,7 +108,7 @@ User user = userMapper.selectById(1);  // 还要写 UserMapper.java 和 UserMapp
 - 🔗 **链式 API**：流畅的编程体验
 - 🛡️ **Lambda 表达式**：类型安全，重构友好
 - 📍 **SQL 代码定位**：日志直接显示调用位置（独家特性）
-- 🗑️ **自动逻辑删除**：检测 `isDeleted` 字段自动处理
+- 🗑️ **自动逻辑删除**：检测 `deleted` 字段自动处理
 
 **更多示例**：
 ```java
@@ -501,7 +501,7 @@ public class Dept extends BaseEntity {
     private Long parentId;        // 父部门ID
     private String ancestors;     // 祖级列表
     private Integer sort;         // 排序
-    // BaseEntity 已包含：id, createUser, createTime, updateUser, updateTime, status, isDeleted
+    // BaseEntity 已包含：id, createUser, createTime, updateUser, updateTime, status, deleted
 }
 ```
 
@@ -713,7 +713,7 @@ dlz:
 // 例如：用户只能查看本部门数据
 List<User> users = DB.Pojo.select(User.class).list();
 // 自动生成 SQL: 
-// SELECT * FROM user WHERE dept_id = ? AND is_deleted = 0
+// SELECT * FROM user WHERE dept_id = ? AND deleted = 0
 ```
 
 ### Q7: 如何集成前端框架？

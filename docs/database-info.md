@@ -15,7 +15,7 @@ sys_attach（附件表）
 | update_user   | BIGINT(19)    | YES  |     |         | 修改人     |
 | update_time   | DATETIME(19)  | YES  |     |         | 修改时间    |
 | status        | INT(10)       | YES  |     |         | 状态      |
-| is_deleted    | INT(10)       | YES  |     |         | 是否已删除   |
+| deleted    | INT(10)       | YES  |     |         | 是否已删除   |
 
 sys_client（客户端表）
 
@@ -39,7 +39,7 @@ sys_client（客户端表）
 | update_user             | BIGINT(19)    | YES  |     |         | 修改人     |
 | update_time             | DATETIME(19)  | YES  |     |         | 修改时间    |
 | status                  | INT(10)       | NO   |     |         | 状态      |
-| is_deleted              | INT(10)       | NO   |     |         | 是否已删除   |
+| deleted              | INT(10)       | NO   |     |         | 是否已删除   |
 
 sys_code（代码生成表）
 
@@ -57,7 +57,7 @@ sys_code（代码生成表）
 | wrap_mode     | INT(10)       | YES  |     |         | 包装器模式   |
 | api_path      | VARCHAR(2000) | YES  |     |         | 后端路径    |
 | web_path      | VARCHAR(2000) | YES  |     |         | 前端路径    |
-| is_deleted    | INT(10)       | YES  |     | 0       | 是否已删除   |
+| deleted    | INT(10)       | YES  |     | 0       | 是否已删除   |
 
 sys_datasource（数据源配置表）
 
@@ -76,7 +76,7 @@ sys_datasource（数据源配置表）
 | update_user  | BIGINT(19)   | YES  |     |         | 修改人     |
 | update_time  | DATETIME(19) | YES  |     |         | 修改时间    |
 | status       | INT(10)      | YES  |     |         | 状态      |
-| is_deleted   | INT(10)      | YES  |     |         | 是否已删除   |
+| deleted   | INT(10)      | YES  |     |         | 是否已删除   |
 
 sys_dept（机构表）
 
@@ -91,7 +91,7 @@ sys_dept（机构表）
 | full_name     | VARCHAR(45)   | YES  |     |         | 部门全称    |
 | sort          | INT(10)       | YES  |     |         | 排序      |
 | remark        | VARCHAR(255)  | YES  |     |         | 备注      |
-| is_deleted    | INT(10)       | YES  |     | 0       | 是否已删除   |
+| deleted    | INT(10)       | YES  |     | 0       | 是否已删除   |
 
 sys_dict（字典表）
 
@@ -105,7 +105,7 @@ sys_dict（字典表）
 | sort       | INT(10)      | YES  |     |         | 排序      |
 | remark     | VARCHAR(255) | YES  |     |         | 字典备注    |
 | is_sealed  | INT(10)      | YES  |     | 0       | 是否已封存   |
-| is_deleted | INT(10)      | YES  |     | 0       | 是否已删除   |
+| deleted | INT(10)      | YES  |     | 0       | 是否已删除   |
 
 sys_dict_biz（业务字典表）
 
@@ -120,7 +120,7 @@ sys_dict_biz（业务字典表）
 | sort       | INT(10)      | YES  |     |         | 排序      |
 | remark     | VARCHAR(255) | YES  |     |         | 字典备注    |
 | is_sealed  | INT(10)      | YES  |     | 0       | 是否已封存   |
-| is_deleted | INT(10)      | YES  |     | 0       | 是否已删除   |
+| deleted | INT(10)      | YES  |     | 0       | 是否已删除   |
 
 sys_log_api（接口日志表）
 
@@ -209,7 +209,7 @@ sys_menu（菜单表）
 | action     | INT(10)      | YES  |     | 0       | 操作按钮类型  |
 | is_open    | INT(10)      | YES  |     | 1       | 是否打开新页面 |
 | remark     | VARCHAR(255) | YES  |     |         | 备注      |
-| is_deleted | INT(10)      | YES  |     | 0       | 是否已删除   |
+| deleted | INT(10)      | YES  |     | 0       | 是否已删除   |
 
 sys_notice（通知公告表）
 
@@ -227,7 +227,7 @@ sys_notice（通知公告表）
 | update_user  | BIGINT(19)    | YES  |     |         | 修改人     |
 | update_time  | DATETIME(19)  | YES  |     |         | 修改时间    |
 | status       | INT(10)       | YES  |     |         | 状态      |
-| is_deleted   | INT(10)       | YES  |     |         | 是否已删除   |
+| deleted   | INT(10)       | YES  |     |         | 是否已删除   |
 
 sys_oss（对象存储表）
 
@@ -250,7 +250,7 @@ sys_oss（对象存储表）
 | update_user | BIGINT(19)   | YES  |     |         | 修改人     |
 | update_time | DATETIME(19) | YES  |     |         | 修改时间    |
 | status      | INT(10)      | YES  |     |         | 状态      |
-| is_deleted  | INT(10)      | YES  |     | 0       | 是否已删除   |
+| deleted  | INT(10)      | YES  |     | 0       | 是否已删除   |
 
 sys_param（参数表）
 
@@ -267,7 +267,7 @@ sys_param（参数表）
 | update_user | BIGINT(19)   | YES  |     |         | 修改人     |
 | update_time | DATETIME(19) | YES  |     |         | 修改时间    |
 | status      | INT(10)      | YES  |     |         | 状态      |
-| is_deleted  | INT(10)      | YES  |     | 0       | 是否已删除   |
+| deleted  | INT(10)      | YES  |     | 0       | 是否已删除   |
 
 sys_post（岗位表）
 
@@ -286,7 +286,7 @@ sys_post（岗位表）
 | update_user | BIGINT(19)   | YES  |     |         | 修改人     |
 | update_time | DATETIME(19) | YES  |     |         | 修改时间    |
 | status      | INT(10)      | YES  |     |         | 状态      |
-| is_deleted  | INT(10)      | YES  |     |         | 是否已删除   |
+| deleted  | INT(10)      | YES  |     |         | 是否已删除   |
 
 sys_process_leave（流程请假业务表）
 
@@ -306,7 +306,7 @@ sys_process_leave（流程请假业务表）
 | update_user           | BIGINT(19)   | YES  |     |         | 修改人     |
 | update_time           | DATETIME(19) | YES  |     |         | 修改时间    |
 | status                | INT(10)      | YES  |     |         | 状态      |
-| is_deleted            | INT(10)      | YES  |     |         | 是否已删除   |
+| deleted            | INT(10)      | YES  |     |         | 是否已删除   |
 
 sys_region（行政区划表）
 
@@ -339,7 +339,7 @@ sys_report_file（报表文件表）
 | content     | MEDIUMBLOB(16777215) | YES  |     |         | 文件内容    |
 | create_time | DATETIME(19)         | YES  |     |         | 创建时间    |
 | update_time | DATETIME(19)         | YES  |     |         | 更新时间    |
-| is_deleted  | INT(10)              | YES  |     | 0       | 是否已删除   |
+| deleted  | INT(10)              | YES  |     | 0       | 是否已删除   |
 
 sys_role（角色表）
 
@@ -351,7 +351,7 @@ sys_role（角色表）
 | role_name  | VARCHAR(255) | YES  |     |         | 角色名     |
 | sort       | INT(10)      | YES  |     |         | 排序      |
 | role_alias | VARCHAR(255) | YES  |     |         | 角色别名    |
-| is_deleted | INT(10)      | YES  |     | 0       | 是否已删除   |
+| deleted | INT(10)      | YES  |     | 0       | 是否已删除   |
 
 sys_role_menu（角色菜单关联表）
 
@@ -387,7 +387,7 @@ sys_scope_api（接口权限表）
 | update_user   | BIGINT(19)   | YES  |     |         | 修改人     |
 | update_time   | DATETIME(19) | YES  |     |         | 修改时间    |
 | status        | INT(10)      | YES  |     |         | 状态      |
-| is_deleted    | INT(10)      | YES  |     |         | 是否已删除   |
+| deleted    | INT(10)      | YES  |     |         | 是否已删除   |
 
 sys_scope_data（数据权限表）
 
@@ -409,7 +409,7 @@ sys_scope_data（数据权限表）
 | update_user   | BIGINT(19)    | YES  |     |         | 修改人     |
 | update_time   | DATETIME(19)  | YES  |     |         | 修改时间    |
 | status        | INT(10)       | YES  |     |         | 状态      |
-| is_deleted    | INT(10)       | YES  |     |         | 是否已删除   |
+| deleted    | INT(10)       | YES  |     |         | 是否已删除   |
 
 sys_sms（短信配置表）
 
@@ -431,7 +431,7 @@ sys_sms（短信配置表）
 | update_user | BIGINT(19)   | YES  |     |         | 修改人     |
 | update_time | DATETIME(19) | YES  |     |         | 修改时间    |
 | status      | INT(10)      | YES  |     |         | 状态      |
-| is_deleted  | INT(10)      | YES  |     | 0       | 是否已删除   |
+| deleted  | INT(10)      | YES  |     | 0       | 是否已删除   |
 
 sys_tenant（租户表）
 
@@ -455,7 +455,7 @@ sys_tenant（租户表）
 | update_user    | BIGINT(19)    | YES  |     |         | 修改人     |
 | update_time    | DATETIME(19)  | YES  |     |         | 修改时间    |
 | status         | INT(10)       | YES  |     |         | 状态      |
-| is_deleted     | INT(10)       | YES  |     | 0       | 是否已删除   |
+| deleted     | INT(10)       | YES  |     | 0       | 是否已删除   |
 
 sys_top_menu（顶部菜单表）
 
@@ -473,7 +473,7 @@ sys_top_menu（顶部菜单表）
 | update_user | BIGINT(19)   | YES  |     |         | 修改人     |
 | update_time | DATETIME(19) | YES  |     |         | 修改时间    |
 | status      | INT(10)      | YES  |     |         | 状态      |
-| is_deleted  | INT(10)      | YES  |     |         | 是否已删除   |
+| deleted  | INT(10)      | YES  |     |         | 是否已删除   |
 
 sys_top_menu_setting（顶部菜单配置表）
 
@@ -509,7 +509,7 @@ sys_user（用户表）
 | update_user | BIGINT(19)    | YES  |     |         | 修改人     |
 | update_time | DATETIME(19)  | YES  |     |         | 修改时间    |
 | status      | INT(10)       | YES  |     |         | 状态      |
-| is_deleted  | INT(10)       | YES  |     | 0       | 是否已删除   |
+| deleted  | INT(10)       | YES  |     | 0       | 是否已删除   |
 
 sys_user_dept（用户部门表）
 

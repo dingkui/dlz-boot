@@ -228,7 +228,7 @@ public class UserController extends BaseController {
 	@GetMapping("export-user")
 	@ApiOperation(value = "导出用户", notes = "传入user")
 	public void exportUser(@ApiIgnore @RequestParam Map<String, Object> user, HttpServletResponse response) {
-		final PojoQuery<User> eq = DB.Pojo.select(User.class).auto(user).eq(User::getIsDeleted, Const.DlzConstant.DB_NOT_DELETED);
+		final PojoQuery<User> eq = DB.Pojo.select(User.class).auto(user).eq(User::getDeleted, Const.DlzConstant.DB_NOT_DELETED);
 		List<UserExcel> list = eq.queryList(UserExcel.class);
 		ExcelUtil.export(response, "用户数据" + DateUtil.DATE_MINI.formatNow(), "用户数据表", list, UserExcel.class);
 	}

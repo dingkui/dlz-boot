@@ -23,61 +23,57 @@ import java.util.Properties;
  */
 public class DlzApplication {
 
-	/**
-	 * Create an application context
-	 * java -jar app.jar --spring.profiles.active=prod --server.port=2333
-	 *
-	 * @param appName application name
-	 * @param source  The sources
-	 * @return an application context created from the current state
-	 */
-	public static ConfigurableApplicationContext run(String appName, Class source, String... args) {
-		SpringApplicationBuilder builder = createSpringApplicationBuilder(appName, source, args);
-		return builder.run(args);
-	}
+    /**
+     * Create an application context
+     * java -jar app.jar --spring.profiles.active=prod --server.port=2333
+     *
+     * @param appName application name
+     * @param source  The sources
+     * @return an application context created from the current state
+     */
+    public static ConfigurableApplicationContext run(String appName, Class source, String... args) {
+        SpringApplicationBuilder builder = createSpringApplicationBuilder(appName, source, args);
+        return builder.run(args);
+    }
 
-	public static SpringApplicationBuilder createSpringApplicationBuilder(String appName, Class source, String... args) {
-		Assert.hasText(appName, "[appName]服务名不能为空");
-		// 读取环境变量，使用spring boot的规则
-		ConfigurableEnvironment environment = new StandardEnvironment();
-		MutablePropertySources propertySources = environment.getPropertySources();
-		propertySources.addFirst(new SimpleCommandLinePropertySource(args));
-		propertySources.addLast(new MapPropertySource(StandardEnvironment.SYSTEM_PROPERTIES_PROPERTY_SOURCE_NAME, environment.getSystemProperties()));
-		propertySources.addLast(new SystemEnvironmentPropertySource(StandardEnvironment.SYSTEM_ENVIRONMENT_PROPERTY_SOURCE_NAME, environment.getSystemEnvironment()));
-		// 获取配置的环境变量
-		String[] activeProfiles = environment.getActiveProfiles();
-		// 判断环境:dev、test、prod
-		List<String> profiles = Arrays.asList(activeProfiles);
-		// 预设的环境
-		List<String> presetProfiles = new ArrayList<>(Arrays.asList(Const.Profile.DEV_CODE, Const.Profile.TEST_CODE, Const.Profile.PROD_CODE));
-		// 交集
-		presetProfiles.retainAll(profiles);
-		// 当前使用
-		List<String> activeProfileList = new ArrayList<>(profiles);
-		SpringApplicationBuilder builder = new SpringApplicationBuilder(source);
-		String profile;
+    public static SpringApplicationBuilder createSpringApplicationBuilder(String appName, Class source, String... args) {
+        Assert.hasText(appName, "[appName]服务名不能为空");
+        // 读取环境变量，使用spring boot的规则
+        ConfigurableEnvironment environment = new StandardEnvironment();
+        MutablePropertySources propertySources = environment.getPropertySources();
+        propertySources.addFirst(new SimpleCommandLinePropertySource(args));
+        propertySources.addLast(new MapPropertySource(StandardEnvironment.SYSTEM_PROPERTIES_PROPERTY_SOURCE_NAME, environment.getSystemProperties()));
+        propertySources.addLast(new SystemEnvironmentPropertySource(StandardEnvironment.SYSTEM_ENVIRONMENT_PROPERTY_SOURCE_NAME, environment.getSystemEnvironment()));
+        // 获取配置的环境变量
+        String[] activeProfiles = environment.getActiveProfiles();
+        // 判断环境:dev、test、prod
+        List<String> profiles = Arrays.asList(activeProfiles);
+        // 预设的环境
+        List<String> presetProfiles = new ArrayList<>(Arrays.asList(Const.Profile.DEV_CODE, Const.Profile.TEST_CODE, Const.Profile.PROD_CODE));
+        // 交集
+        presetProfiles.retainAll(profiles);
+        // 当前使用
+        List<String> activeProfileList = new ArrayList<>(profiles);
+        SpringApplicationBuilder builder = new SpringApplicationBuilder(source);
+        String profile;
 
-		if (activeProfileList.isEmpty()) {
-			// 默认dev开发
-			profile = Const.Profile.DEV_CODE;
+        if (activeProfileList.isEmpty()) {
+            // 默认dev开发
+            profile = Const.Profile.DEV_CODE;
 //			activeProfileList.add(profile);
 //			builder.profiles(profile);
-		} else if (activeProfileList.size() == 1) {
-			profile = activeProfileList.get(0);
-		} else {
-			// 同时存在dev、test、prod环境时
-			throw new RuntimeException("同时存在环境变量:[" + StringUtils.arrayToCommaDelimitedString(activeProfiles) + "]");
-		}
-		// 获取 application.yml 中的配置
-		String argAppName = environment.getProperty("spring.application.name");
-		String runAppName = argAppName == null ? appName : argAppName;
-		
-		// 根据配置决定是否启用swagger
-		List<String> configProfiles = new ArrayList<>(Arrays.asList("db","dlzboot","dlzfw","server"));
-		String swaggerEnable = environment.getProperty("dlz.boot.swagger.enable", "true");
-		if (Boolean.parseBoolean(swaggerEnable)) {
-			configProfiles.add("swagger");
-		}
+        } else if (activeProfileList.size() == 1) {
+            profile = activeProfileList.get(0);
+        } else {
+            // 同时存在dev、test、prod环境时
+            throw new RuntimeException("同时存在环境变量:[" + StringUtils.arrayToCommaDelimitedString(activeProfiles) + "]");
+        }
+        // 获取 application.yml 中的配置
+        String argAppName = environment.getProperty("spring.application.name");
+        String runAppName = argAppName == null ? appName : argAppName;
+
+        // 根据配置决定是否启用swagger
+        List<String> configProfiles = new ArrayList<>(Arrays.asList("db","dlzboot","dlzfw","server","swagger","fabric"));
         configProfiles.add(runAppName);
         configProfiles.add(profile);
         final String[] array = configProfiles.toArray(new String[0]);

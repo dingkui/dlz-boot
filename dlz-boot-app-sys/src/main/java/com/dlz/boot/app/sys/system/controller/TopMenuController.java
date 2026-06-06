@@ -79,7 +79,7 @@ public class TopMenuController extends BaseController {
 	@ApiOperation(value = "新增或修改", notes = "传入topMenu")
 	public R submit(@Valid @RequestBody TopMenu topMenu) {
 		topMenu.setCreateTime(new Date());
-		topMenu.setIsDeleted(0);
+		topMenu.setDeleted(0);
 		return R.status(DB.Pojo.insertOrUpdate(topMenu)!=null);
 	}
 

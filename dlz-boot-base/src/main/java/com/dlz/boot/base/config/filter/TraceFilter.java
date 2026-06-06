@@ -5,6 +5,8 @@ import com.dlz.kit.util.StringUtils;
 import com.dlz.kit.util.id.TraceUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
+import org.springframework.web.method.HandlerMethod;
+import org.springframework.web.servlet.HandlerMapping;
 
 import javax.servlet.*;
 import javax.servlet.annotation.WebFilter;
@@ -42,21 +44,32 @@ public class TraceFilter implements Filter {
                     requestURI.startsWith("/file") ||
                     requestURI.startsWith("/webjars") ||
                     requestURI.startsWith("/s/") ||
-                    requestURI.endsWith(".ico")) {
+                    requestURI.endsWith(".ico") ||
+                    requestURI.endsWith(".css") ||
+                    requestURI.endsWith(".js")) {
                 TraceUtil.clearTraceId();
                 return;
             }
 
+            String handlerInfo = "";
+            Object handler = request.getAttribute(HandlerMapping.BEST_MATCHING_HANDLER_ATTRIBUTE);
+            if (handler instanceof HandlerMethod) {
+                HandlerMethod hm = (HandlerMethod) handler;
+                handlerInfo = "[" + hm.getBeanType().getSimpleName() + "." + hm.getMethod().getName() + "] ";
+            }
+
             if (!request.getParameterMap().isEmpty()) {
-                log.info("{}ms {} {}{} 参数：{}",
+                log.info("{}ms {} {}{}{} 参数：{}",
                         System.currentTimeMillis() - l,
+                        handlerInfo,
                         req.getMethod(),
                         requestURI,
                         queryString == null ? "" : "?" + URLDecoder.decode(queryString, "UTF-8"),
                         JacksonUtil.getJson(request.getParameterMap()));
             } else {
-                log.info("{}ms {} {}{}",
+                log.info("{}ms {} {}{}{}",
                         System.currentTimeMillis() - l,
+                        handlerInfo,
                         req.getMethod(),
                         requestURI,
                         queryString == null ? "" : "?" + URLDecoder.decode(queryString, "UTF-8"));

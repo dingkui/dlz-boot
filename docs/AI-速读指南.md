@@ -47,7 +47,7 @@ public class User extends BaseEntity {
     private String account;
     private String name;
     private Integer status;
-    // BaseEntity 已包含: id, createUser, createTime, updateUser, updateTime, status, isDeleted
+    // BaseEntity 已包含: id, createUser, createTime, updateUser, updateTime, status, deleted
 }
 ```
 
@@ -178,7 +178,7 @@ DB.Dynamic  —— 数据源切换作用域
 
 - 表名：默认类名驼峰转下划线（`User` → `user`）。自定义：`@TableName("t_user")`
 - 字段名：默认驼峰转下划线（`createTime` → `create_time`）。自定义：`@TableField("ct")`
-- 逻辑删除：Bean 含 `isDeleted` 字段时自动注入 `IS_DELETED=0`
+- 逻辑删除：Bean 含 `deleted` 字段时自动注入 `deleted=0`
 
 ## 统一响应
 
@@ -234,7 +234,7 @@ download(file, response)     // 文件下载
 
 - **无需 Mapper/XML** - 直接使用 DB 静态方法
 - **Lambda 表达式** - 类型安全，重构友好
-- **自动逻辑删除** - 检测 isDeleted 字段自动处理
+- **自动逻辑删除** - 检测 deleted 字段自动处理
 - **SQL 代码定位** - 日志显示调用位置（独家）
 - **链式 API** - 流畅的编程体验
 
@@ -271,7 +271,7 @@ DigestUtil      // 加密工具
 
 1. **简单 CRUD** - Controller 直接用 DB.Pojo，无需 Service
 2. **复杂业务** - 创建 Service 层，使用 @Transactional
-3. **逻辑删除** - Entity 有 isDeleted 字段自动启用
+3. **逻辑删除** - Entity 有 deleted 字段自动启用
 4. **分页查询** - 使用 `.page(pageNum, pageSize).queryBeanPage()`
 5. **条件构造** - 第一个参数为条件判断，false 时不拼接
 
