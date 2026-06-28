@@ -6,10 +6,10 @@
     <parent>
         <groupId>top.dlzio</groupId>
         <artifactId>dlz-boot</artifactId>
-        <version>6.6.6-3</version>
+        <version>6.6.6-4</version>
     </parent>
     <artifactId>dlz-boot-base</artifactId>
-    <version>6.6.6-3</version><!--RootVer-->
+    <version>6.6.6-4</version><!--RootVer-->
     <packaging>jar</packaging>
     <dependencies>
         <!--dlz-db-spring-->
@@ -17,11 +17,28 @@
             <groupId>top.dlzio</groupId>
             <artifactId>dlz-spring</artifactId>
             <version>${dlz-spring.version}</version>
+            <exclusions>
+                <exclusion>
+                    <artifactId>dlz-kit</artifactId>
+                    <groupId>top.dlzio</groupId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>top.dlzio</groupId>
             <artifactId>dlz-db-spring-boot-starter</artifactId>
             <version>${dlz-db.version}</version>
+            <exclusions>
+                <exclusion>
+                    <artifactId>dlz-kit</artifactId>
+                    <groupId>top.dlzio</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>top.dlzio</groupId>
+            <artifactId>dlz-kit</artifactId>
+            <version>${dlz-kit.version}</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
