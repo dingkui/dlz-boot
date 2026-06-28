@@ -1,13 +1,13 @@
 package com.dlz.boot.base.jackson;
 
 import com.dlz.kit.json.JSONMap;
+import com.dlz.kit.json.jackson.JSONMapDeserializer;
 import com.fasterxml.jackson.databind.Module;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 
-@Configuration(proxyBeanMethods = false)
+//@Configuration
 public class JSONMapJacksonConfiguration {
     @Bean(name = "jsonMapJacksonModule")
     @ConditionalOnMissingBean(name = "jsonMapJacksonModule")
