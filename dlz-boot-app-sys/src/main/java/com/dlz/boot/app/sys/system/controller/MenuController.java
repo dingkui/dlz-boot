@@ -50,7 +50,7 @@ public class MenuController extends BaseController {
 	@PreAuth(AuthFun.IS_ADMINISTRATOR)
 	@ApiOperation(value = "详情", notes = "传入menu")
 	public R<MenuVO> detail(Menu menu) {
-		Menu detail = DB.Pojo.select(menu).queryBean();
+		Menu detail = DB.Pojo.selectW(menu).queryBean();
 		return R.data(MenuWrapper.build().entityVO(detail));
 	}
 
@@ -65,7 +65,7 @@ public class MenuController extends BaseController {
 	@PreAuth(AuthFun.IS_ADMINISTRATOR)
 	@ApiOperation(value = "列表", notes = "传入menu")
 	public R<List<MenuVO>> list(@ApiIgnore @RequestParam Map<String, Object> menu) {
-		List<Menu> list = DB.Pojo.select(Menu.class).auto(menu).orderByAsc(Menu::getSort).queryBeanList();
+		List<Menu> list = DB.Pojo.selectW(Menu.class).auto(menu).orderByAsc(Menu::getSort).queryBeanList();
 		return R.data(MenuWrapper.build().listNodeVO(list));
 	}
 
@@ -95,7 +95,7 @@ public class MenuController extends BaseController {
 	@PreAuth(AuthFun.IS_ADMINISTRATOR)
 	@ApiOperation(value = "菜单列表", notes = "传入menu")
 	public R<List<MenuVO>> menuList(@ApiIgnore @RequestParam Map<String, Object> menu) {
-		List<Menu> list = DB.Pojo.select(Menu.class).auto(menu).eq(Menu::getCategory, 1).orderByAsc(Menu::getSort).queryBeanList();
+		List<Menu> list = DB.Pojo.selectW(Menu.class).auto(menu).eq(Menu::getCategory, 1).orderByAsc(Menu::getSort).queryBeanList();
 		return R.data(MenuWrapper.build().listNodeVO(list));
 	}
 
@@ -242,7 +242,7 @@ public class MenuController extends BaseController {
 		if (StringUtils.isEmpty(user)) {
 			return null;
 		}
-		List<TopMenu> list = DB.Pojo.select(TopMenu.class).setAllowFullQuery(true).orderByAsc(TopMenu::getSort).queryBeanList();
+		List<TopMenu> list = DB.Pojo.selectW(TopMenu.class).setAllowFullQuery(true).orderByAsc(TopMenu::getSort).queryBeanList();
 		return R.data(list);
 	}
 

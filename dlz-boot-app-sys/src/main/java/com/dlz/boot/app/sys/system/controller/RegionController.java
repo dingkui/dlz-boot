@@ -134,7 +134,7 @@ public class RegionController extends BaseController {
 	@GetMapping("/select")
 	@ApiOperation(value = "下拉数据源", notes = "传入tenant")
 	public R<List<Region>> select(@RequestParam(required = false, defaultValue = "00") String code) {
-		List<Region> list = DB.Pojo.select(Region.class).eq(Region::getParentCode, code).queryBeanList();
+		List<Region> list = DB.Pojo.selectW(Region.class).eq(Region::getParentCode, code).queryBeanList();
 		return R.data(list);
 	}
 
@@ -155,7 +155,7 @@ public class RegionController extends BaseController {
 	@GetMapping("export-region")
 	@ApiOperation(value = "导出行政区划", notes = "传入user")
 	public void exportRegion(@ApiIgnore @RequestParam Map<String, Object> region, HttpServletResponse response) {
-		List<RegionExcel> list = DB.Pojo.select(Region.class).auto(region).queryList(RegionExcel.class);
+		List<RegionExcel> list = DB.Pojo.selectW(Region.class).auto(region).queryList(RegionExcel.class);
 		ExcelUtil.export(response, "行政区划数据" + DateUtil.DATETIME_MINI.formatNow(), "行政区划数据表", list, RegionExcel.class);
 	}
 

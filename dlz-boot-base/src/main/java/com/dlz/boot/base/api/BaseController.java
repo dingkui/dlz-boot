@@ -54,7 +54,7 @@ public class BaseController {
     }
 
     protected <T> PojoQuery<T> mkQuery(Class<T> tClass, Query query, Map<String, Object> para) {
-        final PojoQuery<T> query1 = DB.Pojo.select(tClass);
+        final PojoQuery<T> query1 = DB.Pojo.selectW(tClass);
         if (para != null) {
             query1.auto(para);
         }
@@ -69,11 +69,11 @@ public class BaseController {
     }
 
     protected <T> PojoQuery<T> mkQuery(T t, Query query) {
-        return DB.Pojo.select(t).page(query.toPage());
+        return DB.Pojo.selectW(t).page(query.toPage());
     }
 
     protected <T> Page<T> queryPage(T t, Query query) {
-        return DB.Pojo.select(t).page(query.toPage()).queryBeanPage();
+        return DB.Pojo.selectW(t).page(query.toPage()).queryBeanPage();
     }
 
     protected Page<ResultMap> getPage(Page<ResultMap> page) {

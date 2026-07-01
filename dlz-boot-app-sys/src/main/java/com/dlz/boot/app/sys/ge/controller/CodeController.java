@@ -157,12 +157,12 @@ public class CodeController extends BaseGeController {
             //3.gen menu
             save(() -> true,
                     () -> {
-                        Long menuId = DB.Pojo.select(Menu.class).columns(Menu::getId)
+                        Long menuId = DB.Pojo.selectW(Menu.class).select(Menu::getId)
                                 .eq(Menu::getCode, beanName)
                                 .eq(Menu::getDeleted, 0)
                                 .queryLong();
                         if(menuId==null){
-                            Long menuIdTop = DB.Pojo.select(Menu.class).columns(Menu::getId)
+                            Long menuIdTop = DB.Pojo.selectW(Menu.class).select(Menu::getId)
                                     .eq(Menu::getCode, serviceName)
                                     .eq(Menu::getDeleted, 0)
                                     .queryLong();
@@ -186,7 +186,7 @@ public class CodeController extends BaseGeController {
                         }
                         for (int i = 0; i < ops.size(); i++) {
                             VAL.VAL3<String, String, String> op = ops.get(i);
-                            Long subMenuId = DB.Pojo.select(Menu.class).columns(Menu::getId)
+                            Long subMenuId = DB.Pojo.selectW(Menu.class).select(Menu::getId)
                                     .eq(Menu::getCode, beanName + "_" + op.v1)
                                     .eq(Menu::getParentId, menuId)
                                     .eq(Menu::getDeleted, 0)
@@ -208,7 +208,7 @@ public class CodeController extends BaseGeController {
                                 DB.Pojo.insert(opMenu);
                             }
                         }
-                        DB.Pojo.delete(Menu.class).eq(Menu::getCode, beanName).eq(Menu::getDeleted, 1).execute();
+                        DB.Pojo.deleteW(Menu.class).eq(Menu::getCode, beanName).eq(Menu::getDeleted, 1).execute();
                         return true;
                     }
             );
@@ -217,7 +217,7 @@ public class CodeController extends BaseGeController {
                 String option = getTpl("option");
                 option = option.replaceAll("#column#", columnsStr);
 //                option = JsonFormatter.formatJSON(option);
-                int execute = DB.Pojo.update(Code.class).eq(Code::getId, code.getId())
+                int execute = DB.Pojo.updateW(Code.class).eq(Code::getId, code.getId())
                         .set(Code::getOptions, option)
                         .set(Code::getName, beanName)
                         .set(Code::getTablePrefix, tablePrefix)

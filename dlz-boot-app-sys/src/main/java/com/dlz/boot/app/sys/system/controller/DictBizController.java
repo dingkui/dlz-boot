@@ -48,7 +48,7 @@ public class DictBizController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入dict")
 	public R<DictBizVO> detail(DictBiz dict) {
-		DictBiz detail = DB.Pojo.select(DictBiz.class).eq(DictBiz::getId, dict.getId()).queryBean();
+		DictBiz detail = DB.Pojo.selectW(DictBiz.class).eq(DictBiz::getId, dict.getId()).queryBean();
 		return R.data(DictBizWrapper.build().entityVO(detail));
 	}
 
@@ -62,7 +62,7 @@ public class DictBizController extends BaseController {
 	})
 	@ApiOperation(value = "列表", notes = "传入dict")
 	public R<List<DictBizVO>> list(@ApiIgnore @RequestParam Map<String, Object> dict) {
-		List<DictBiz> list = DB.Pojo.select(DictBiz.class).auto(dict).orderByAsc(DictBiz::getSort).queryBeanList();
+		List<DictBiz> list = DB.Pojo.selectW(DictBiz.class).auto(dict).orderByAsc(DictBiz::getSort).queryBeanList();
 		return R.data(DictBizWrapper.build().listNodeVO(list));
 	}
 
@@ -76,7 +76,7 @@ public class DictBizController extends BaseController {
 	})
 	@ApiOperation(value = "列表", notes = "传入dict")
 	public R<Page<DictBizVO>> parentList(@ApiIgnore @RequestParam Map<String, Object> dict, Query query) {
-		return R.data(DB.Pojo.select(DictBiz.class)
+		return R.data(DB.Pojo.selectW(DictBiz.class)
 				.eq(DictBiz::getParentId, Const.DlzConstant.TOP_PARENT_ID)
 				.auto(dict)
 				.page(query.toPage())
@@ -101,7 +101,7 @@ public class DictBizController extends BaseController {
 		}
 		dict.remove("parentId");
 		final DictBiz byId = DictBizCache.getById(parentId);
-		List<DictBiz> list = DB.Pojo.select(DictBiz.class)
+		List<DictBiz> list = DB.Pojo.selectW(DictBiz.class)
 				.eq(DictBiz::getCode, byId.getCode())
 				.ne(DictBiz::getId, parentId)
 				.orderByAsc(DictBiz::getSort)

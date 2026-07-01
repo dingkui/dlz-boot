@@ -80,7 +80,7 @@ public class MenuServiceImpl implements IMenuService {
         if (StringUtil.isBlank(roleId)) {
             return null;
         }
-        List<Menu> allMenus = DB.Pojo.select(Menu.class)
+        List<Menu> allMenus = DB.Pojo.selectW(Menu.class)
                 .eq(Menu::getDeleted, 0)
                 .eq(Menu::getCategory, 1)
                 .queryBeanList();
@@ -176,13 +176,13 @@ public class MenuServiceImpl implements IMenuService {
 
     @Override
     public List<String> roleTreeKeys(String roleIds) {
-        List<RoleMenu> roleMenus = DB.Pojo.select(RoleMenu.class).in(RoleMenu::getRoleId, Func.toLongList(roleIds)).queryBeanList();
+        List<RoleMenu> roleMenus = DB.Pojo.selectW(RoleMenu.class).in(RoleMenu::getRoleId, Func.toLongList(roleIds)).queryBeanList();
         return roleMenus.stream().map(roleMenu -> ValUtil.toStr(roleMenu.getMenuId())).collect(Collectors.toList());
     }
 
     @Override
     public List<String> topTreeKeys(String topMenuIds) {
-        List<TopMenuSetting> settings = DB.Pojo.select(TopMenuSetting.class)
+        List<TopMenuSetting> settings = DB.Pojo.selectW(TopMenuSetting.class)
                 .in(TopMenuSetting::getTopMenuId, topMenuIds)
                 .queryBeanList();
         return settings.stream().map(setting -> ValUtil.toStr(setting.getMenuId())).collect(Collectors.toList());
@@ -190,7 +190,7 @@ public class MenuServiceImpl implements IMenuService {
 
     @Override
     public List<String> dataScopeTreeKeys(String roleIds) {
-        List<RoleScope> roleScopes = DB.Pojo.select(RoleScope.class)
+        List<RoleScope> roleScopes = DB.Pojo.selectW(RoleScope.class)
 				.eq(RoleScope::getScopeCategory, Const.DlzConstant.DATA_SCOPE_CATEGORY)
 				.in(RoleScope::getRoleId, roleIds)
 				.queryBeanList();
@@ -199,7 +199,7 @@ public class MenuServiceImpl implements IMenuService {
 
     @Override
     public List<String> apiScopeTreeKeys(String roleIds) {
-        List<RoleScope> roleScopes = DB.Pojo.select(RoleScope.class)
+        List<RoleScope> roleScopes = DB.Pojo.selectW(RoleScope.class)
 				.eq(RoleScope::getScopeCategory, Const.DlzConstant.API_SCOPE_CATEGORY)
 				.in(RoleScope::getRoleId, roleIds)
 				.queryBeanList();
@@ -216,7 +216,7 @@ public class MenuServiceImpl implements IMenuService {
 
     @Override
     public boolean removeMenu(String ids) {
-        long cnt = DB.Pojo.select(Menu.class).in(Menu::getParentId, ids).count();
+        long cnt = DB.Pojo.selectW(Menu.class).in(Menu::getParentId, ids).count();
         if (cnt > 0) {
             throw new ValidateException("请先删除子节点!");
         }
@@ -225,7 +225,7 @@ public class MenuServiceImpl implements IMenuService {
 
     @Override
     public boolean submit(Menu menu) {
-        final PojoQuery<Menu> menuQueryWrapper = DB.Pojo.select(Menu.class);
+        final PojoQuery<Menu> menuQueryWrapper = DB.Pojo.selectW(Menu.class);
         if (menu.getId() != null) {
             menuQueryWrapper.ne(Menu::getId, menu.getId());
         }

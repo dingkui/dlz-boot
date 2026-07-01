@@ -135,7 +135,7 @@ public class DeptController extends BaseController {
 			User user = SysCache.getUser(userId);
 			deptId = user.getDeptId();
 		}
-		List<Dept> list = DB.Pojo.select(Dept.class).in(Dept::getId, deptId).queryBeanList();
+		List<Dept> list = DB.Pojo.selectW(Dept.class).in(Dept::getId, deptId).queryBeanList();
 		return R.data(list);
 	}
 

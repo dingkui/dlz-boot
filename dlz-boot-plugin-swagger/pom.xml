@@ -6,10 +6,10 @@
     <parent>
         <groupId>top.dlzio</groupId>
         <artifactId>dlz-boot</artifactId>
-        <version>6.6.6-4</version>
+        <version>6.6.7</version>
     </parent>
     <artifactId>dlz-boot-plugin-swagger</artifactId>
-    <version>6.6.6-4</version>
+    <version>6.6.7</version>
     <packaging>jar</packaging>
     <dependencies>
         <!--boot-->

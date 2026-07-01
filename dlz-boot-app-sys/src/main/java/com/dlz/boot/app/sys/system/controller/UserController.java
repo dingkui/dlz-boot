@@ -59,7 +59,7 @@ public class UserController extends BaseController {
 	@GetMapping("/detail")
 	@PreAuth(AuthFun.IS_SYS_ADMIN)
 	public R<UserVO> detail(User user) {
-		User detail = DB.Pojo.select(User.class).eq("id", user.getId()).queryBean();
+		User detail = DB.Pojo.selectW(User.class).eq("id", user.getId()).queryBean();
 		return R.data(UserWrapper.build().entityVO(detail));
 	}
 
@@ -70,7 +70,7 @@ public class UserController extends BaseController {
 	@GetMapping("/info")
 	public R<UserVO> info() {
         TokenUser user= AuthUtil.getUser();
-		User detail = DB.Pojo.select(User.class).eq("id", user.getUserId()).queryBean();
+		User detail = DB.Pojo.selectW(User.class).eq("id", user.getUserId()).queryBean();
 		return R.data(UserWrapper.build().entityVO(detail));
 	}
 
@@ -206,7 +206,7 @@ public class UserController extends BaseController {
 	@GetMapping("/user-list")
 	@ApiOperation(value = "用户列表", notes = "传入user")
 	public R<List<User>> userList(User user) {
-		List<User> list = DB.Pojo.select(user).queryBeanList();
+		List<User> list = DB.Pojo.selectW(user).queryBeanList();
 		return R.data(list);
 	}
 
@@ -228,7 +228,7 @@ public class UserController extends BaseController {
 	@GetMapping("export-user")
 	@ApiOperation(value = "导出用户", notes = "传入user")
 	public void exportUser(@ApiIgnore @RequestParam Map<String, Object> user, HttpServletResponse response) {
-		final PojoQuery<User> eq = DB.Pojo.select(User.class).auto(user).eq(User::getDeleted, Const.DlzConstant.DB_NOT_DELETED);
+		final PojoQuery<User> eq = DB.Pojo.selectW(User.class).auto(user).eq(User::getDeleted, Const.DlzConstant.DB_NOT_DELETED);
 		List<UserExcel> list = eq.queryList(UserExcel.class);
 		ExcelUtil.export(response, "用户数据" + DateUtil.DATE_MINI.formatNow(), "用户数据表", list, UserExcel.class);
 	}
@@ -296,7 +296,7 @@ public class UserController extends BaseController {
 	@ApiOperation(value = "账号解锁", notes = "传入id")
 	@PreAuth(AuthFun.IS_SYS_ADMIN)
 	public R unlock(String userIds) {
-		List<User> userList = DB.Pojo.select(User.class).in(User::getId, userIds).queryBeanList();
+		List<User> userList = DB.Pojo.selectW(User.class).in(User::getId, userIds).queryBeanList();
 		userList.forEach(user -> CacheUtil.evict(CacheNames.USER_FAIL_KEY, user.getAccount()));
 		SysCacheEnums.USER.clear();
 		return R.success("操作成功");

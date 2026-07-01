@@ -93,7 +93,7 @@ public class CodeController extends BaseController {
 	@PostMapping("/gen-code")
 	@ApiOperation(value = "代码生成", notes = "传入ids")
 	public R genCode(@ApiParam(value = "主键集合", required = true) @RequestParam String ids, @RequestParam(defaultValue = "sword") String system) {
-		Collection<Code> codes = DB.Pojo.select(Code.class).in(Code::getId,ids).queryBeanList();
+		Collection<Code> codes = DB.Pojo.selectW(Code.class).in(Code::getId,ids).queryBeanList();
 		codes.forEach(code -> {
 			DlzCodeGenerator generator = new DlzCodeGenerator();
 			// 设置数据源
@@ -126,7 +126,7 @@ public class CodeController extends BaseController {
 	@PostMapping("/gen-code2")
 	@ApiOperation(value = "代码生成", notes = "传入ids")
 	public R genCode2(@ApiParam(value = "主键集合", required = true) @RequestParam String ids, @RequestParam(defaultValue = "sword") String system) {
-		Collection<Code> codes = DB.Pojo.select(Code.class).in(Code::getId,ids).queryBeanList();
+		Collection<Code> codes = DB.Pojo.selectW(Code.class).in(Code::getId,ids).queryBeanList();
 		codes.forEach(code -> {
 			DlzCodeGenerator generator = new DlzCodeGenerator();
 			// 设置数据源

@@ -35,7 +35,7 @@ public class DictBizServiceImpl implements IDictBizService {
 
 	@Override
 	public boolean submit(DictBiz dict) {
-		final PojoQuery<DictBiz> lqw = DB.Pojo.select(DictBiz.class).eq(DictBiz::getCode, dict.getCode())
+		final PojoQuery<DictBiz> lqw = DB.Pojo.selectW(DictBiz.class).eq(DictBiz::getCode, dict.getCode())
 				.eq(DictBiz::getDictKey, dict.getDictKey());
 		if(StringUtils.isNotEmpty(dict.getId())){
 			lqw.ne(DictBiz::getId, dict.getId());
@@ -47,7 +47,7 @@ public class DictBizServiceImpl implements IDictBizService {
 		// 修改顶级字典后同步更新下属字典的编号
 		if (StringUtils.isNotEmpty(dict.getId()) && dict.getParentId().longValue() == Const.DlzConstant.TOP_PARENT_ID) {
 			DictBiz parent = DictBizCache.getById(dict.getId());
-			DB.Pojo.update(DictBiz.class)
+			DB.Pojo.updateW(DictBiz.class)
 					.set(DictBiz::getCode, dict.getCode())
 					.eq(DictBiz::getCode, parent.getCode())
 					.ne(DictBiz::getParentId, Const.DlzConstant.TOP_PARENT_ID)
@@ -67,13 +67,13 @@ public class DictBizServiceImpl implements IDictBizService {
 
 	@Override
 	public boolean removeDict(String ids) {
-		final PojoQuery<DictBiz> lqw = DB.Pojo.select(DictBiz.class).in(DictBiz::getParentId, ids)
+		final PojoQuery<DictBiz> lqw = DB.Pojo.selectW(DictBiz.class).in(DictBiz::getParentId, ids)
 				.eq(DictBiz::getDeleted, 0);
         long cnt = lqw.count();
 		if (cnt > 0) {
 			throw new ValidateException("请先删除子节点!");
 		}
-		return DB.Pojo.update(DictBiz.class).set(DictBiz::getDeleted, 1).in(DictBiz::getId, ids).execute()>0;
+		return DB.Pojo.updateW(DictBiz.class).set(DictBiz::getDeleted, 1).in(DictBiz::getId, ids).execute()>0;
 	}
 
 }

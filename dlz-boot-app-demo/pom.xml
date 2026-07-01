@@ -6,9 +6,9 @@
     <parent>
         <groupId>top.dlzio</groupId>
         <artifactId>dlz-boot</artifactId>
-        <version>6.6.6-4</version>
+        <version>6.6.7</version>
     </parent>
-    <version>6.6.6-4</version>
+    <version>6.6.7</version>
     <artifactId>dlz-boot-app-demo</artifactId>
     <packaging>jar</packaging>
     <dependencies>

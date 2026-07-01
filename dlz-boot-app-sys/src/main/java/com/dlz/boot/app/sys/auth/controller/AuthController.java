@@ -59,7 +59,7 @@ public class AuthController {
 		if (StringUtils.isNotEmpty(user)){
 			Date date = new Date();
 			Long userId = user.getUserId();
-			final int execute = DB.Pojo.update(LoginLog.class)
+			final int execute = DB.Pojo.updateW(LoginLog.class)
 					.set(LoginLog::getOnline, online)
 					.set(LoginLog::getLastLoginTime, date)
 					.eq(LoginLog::getUserId, userId)

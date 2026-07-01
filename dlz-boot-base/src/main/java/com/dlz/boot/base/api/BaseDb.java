@@ -22,7 +22,7 @@ public abstract class BaseDb<ME extends BaseDb> implements Serializable {
         if(id==null){
             throw new SystemException("id不能为空");
         }
-        final BaseDb me = DB.Pojo.select(getClass()).eq("id", id).queryBean();
+        final BaseDb me = DB.Pojo.selectW(getClass()).eq("id", id).queryBean();
         if(me==null){
             throw new SystemException("id不存在");
         }
@@ -43,7 +43,7 @@ public abstract class BaseDb<ME extends BaseDb> implements Serializable {
     }
 
     public ME selectOne(Consumer<PojoQuery<ME>> ors){
-        final PojoQuery<ME> query = DB.Pojo.select((Class<ME>)this.getClass());
+        final PojoQuery<ME> query = DB.Pojo.selectW((Class<ME>)this.getClass());
         ors.accept(query);
         return query.queryBean();
     }

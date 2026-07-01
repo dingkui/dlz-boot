@@ -46,7 +46,7 @@ public class RoleController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入role")
 	public R<RoleVO> detail(Role role) {
-		Role detail = DB.Pojo.select(role).queryBean();
+		Role detail = DB.Pojo.selectW(role).queryBean();
 		return R.data(RoleWrapper.build().entityVO(detail));
 	}
 
@@ -60,7 +60,7 @@ public class RoleController extends BaseController {
 	})
 	@ApiOperation(value = "列表", notes = "传入role")
 	public R<List<RoleVO>> list(@ApiIgnore @RequestParam Map<String, Object> role) throws SQLException {
-		List<Role> list = DB.Pojo.select(Role.class).auto(role).queryBeanList();
+		List<Role> list = DB.Pojo.selectW(Role.class).auto(role).queryBeanList();
 		return R.data(RoleWrapper.build().listNodeVO(list));
 	}
 
@@ -126,7 +126,7 @@ public class RoleController extends BaseController {
 			User user = SysCache.getUser(userId);
 			roleId = user.getRoleId();
 		}
-		List<Role> list = DB.Pojo.select(Role.class).in(Role::getId,roleId).queryBeanList();
+		List<Role> list = DB.Pojo.selectW(Role.class).in(Role::getId,roleId).queryBeanList();
 		return R.data(list);
 	}
 

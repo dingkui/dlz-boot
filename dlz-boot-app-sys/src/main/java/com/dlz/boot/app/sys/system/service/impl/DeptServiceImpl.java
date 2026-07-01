@@ -67,7 +67,7 @@ public class DeptServiceImpl implements IDeptService {
 
 	@Override
 	public String getDeptIds(String deptNames) {
-		List<Dept> deptList = DB.Pojo.select(Dept.class).in(Dept::getDeptName, Func.toStrList(deptNames)).queryBeanList();
+		List<Dept> deptList = DB.Pojo.selectW(Dept.class).in(Dept::getDeptName, Func.toStrList(deptNames)).queryBeanList();
 		if (deptList != null && deptList.size() > 0) {
 			return deptList.stream().map(dept -> ValUtil.toStr(dept.getId())).distinct().collect(Collectors.joining(","));
 		}
@@ -76,7 +76,7 @@ public class DeptServiceImpl implements IDeptService {
 
 	@Override
 	public String getDeptIdsByFuzzy(String deptNames) {
-		final PojoQuery<Dept> queryWrapper = DB.Pojo.select(Dept.class);
+		final PojoQuery<Dept> queryWrapper = DB.Pojo.selectW(Dept.class);
 		queryWrapper.ors(wrapper -> {
 			List<String> names = Func.toStrList(deptNames);
 			names.forEach(name -> wrapper.like(Dept::getDeptName, name));
@@ -90,17 +90,17 @@ public class DeptServiceImpl implements IDeptService {
 
 	@Override
 	public List<String> getDeptNames(String deptIds) {
-		return DB.Pojo.select(Dept.class).columns(Dept::getDeptName).in(Dept::getId, deptIds).queryStrList();
+		return DB.Pojo.selectW(Dept.class).select(Dept::getDeptName).in(Dept::getId, deptIds).queryStrList();
 	}
 
 	@Override
 	public List<Dept> getDeptChild(Long deptId) {
-		return DB.Pojo.select(Dept.class).like(Dept::getAncestors, deptId).queryBeanList();
+		return DB.Pojo.selectW(Dept.class).like(Dept::getAncestors, deptId).queryBeanList();
 	}
 
 	@Override
 	public boolean removeDept(String ids) {
-        long cnt = DB.Pojo.select(Dept.class).in(Dept::getParentId, ids).count();
+        long cnt = DB.Pojo.selectW(Dept.class).in(Dept::getParentId, ids).count();
 		if (cnt > 0) {
 			throw new ValidateException("请先删除子节点!");
 		}
@@ -127,7 +127,7 @@ public class DeptServiceImpl implements IDeptService {
 
 	@Override
 	public List<DeptVO> search(String deptName, Long parentId) {
-		final PojoQuery<Dept> queryWrapper = DB.Pojo.select(Dept.class);
+		final PojoQuery<Dept> queryWrapper = DB.Pojo.selectW(Dept.class);
 		if (StringUtils.isNotEmpty(deptName)) {
 			queryWrapper.like(Dept::getDeptName, deptName);
 		}

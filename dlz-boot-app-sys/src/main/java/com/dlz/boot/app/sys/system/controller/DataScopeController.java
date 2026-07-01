@@ -36,7 +36,7 @@ public class DataScopeController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入dataScope")
 	public R<DataScope> detail(DataScope dataScope) {
-		DataScope detail = DB.Pojo.select(dataScope).queryBean();
+		DataScope detail = DB.Pojo.selectW(dataScope).queryBean();
 		return R.data(detail);
 	}
 

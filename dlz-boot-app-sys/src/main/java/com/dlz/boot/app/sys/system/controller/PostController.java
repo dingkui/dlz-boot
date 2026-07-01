@@ -107,7 +107,7 @@ public class PostController extends BaseController {
 	@GetMapping("/select")
 	@ApiOperation(value = "下拉数据源", notes = "传入post")
 	public R<List<Post>> select() {
-		List<Post> list = DB.Pojo.select(Post.class).setAllowFullQuery(true).queryBeanList();
+		List<Post> list = DB.Pojo.selectW(Post.class).setAllowFullQuery(true).queryBeanList();
 		return R.data(list);
 	}
 

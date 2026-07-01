@@ -90,7 +90,7 @@ public class TopMenuController extends BaseController {
 	@PostMapping("/remove")
 	@ApiOperation(value = "逻辑删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
-		DB.Pojo.delete(TopMenuSetting.class).in(TopMenuSetting::getMenuId,ids).execute();
+		DB.Pojo.deleteW(TopMenuSetting.class).in(TopMenuSetting::getMenuId,ids).execute();
 		return R.status(DB.Pojo.deleteByIds(TopMenu.class,ids)>0);
 	}
 

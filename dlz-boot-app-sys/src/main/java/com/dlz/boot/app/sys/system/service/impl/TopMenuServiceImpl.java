@@ -25,7 +25,7 @@ public class TopMenuServiceImpl implements ITopMenuService {
 	@Transactional(rollbackFor = Exception.class)
 	public boolean grant(@NotEmpty List<Long> topMenuIds, @NotEmpty List<Long> menuIds) {
 		// 删除顶部菜单配置的菜单集合
-		DB.Pojo.delete(TopMenuSetting.class).in(TopMenuSetting::getTopMenuId, topMenuIds).execute();
+		DB.Pojo.deleteW(TopMenuSetting.class).in(TopMenuSetting::getTopMenuId, topMenuIds).execute();
 		// 组装配置
 		List<TopMenuSetting> menuSettings = new ArrayList<>();
 		topMenuIds.forEach(topMenuId -> menuIds.forEach(menuId -> {
@@ -35,7 +35,7 @@ public class TopMenuServiceImpl implements ITopMenuService {
 			menuSettings.add(menuSetting);
 		}));
 		// 新增配置
-		DB.Batch.insert(menuSettings);
+		DB.Batch.pojoInsert(menuSettings);
 		return true;
 	}
 }

@@ -57,7 +57,7 @@ public class TestController extends BaseController {
         user2.setAge(25);
         DB.Pojo.insert(user);
         DB.Pojo.insert(user2);
-        final Page<User> userPage = DB.Pojo.select(User.class).page(1, 10).queryBeanPage();
+        final Page<User> userPage = DB.Pojo.selectW(User.class).page(1, 10).queryBeanPage();
         return R.data(userPage);
     }
 

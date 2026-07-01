@@ -89,7 +89,7 @@ public class DatasourceController extends BaseController {
     @GetMapping("/select")
     @ApiOperation(value = "下拉数据源", notes = "查询列表")
     public R<List<Datasource>> select() {
-        List<Datasource> list = DB.Pojo.select(Datasource.class).setAllowFullQuery(true).queryBeanList();
+        List<Datasource> list = DB.Pojo.selectW(Datasource.class).setAllowFullQuery(true).queryBeanList();
         return R.data(list);
     }
 

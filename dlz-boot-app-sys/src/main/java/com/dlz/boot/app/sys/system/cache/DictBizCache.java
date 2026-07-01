@@ -24,7 +24,7 @@ public class DictBizCache {
      * @return DictBiz
      */
     public static DictBiz getById(Long id) {
-        return SysCacheEnums.DICT_BIZ.get("byId:"+id, () -> DB.Pojo.select(DictBiz.class).eq(DictBiz::getId, id).queryBean());
+        return SysCacheEnums.DICT_BIZ.get("byId:"+id, () -> DB.Pojo.selectW(DictBiz.class).eq(DictBiz::getId, id).queryBean());
     }
 
     /**

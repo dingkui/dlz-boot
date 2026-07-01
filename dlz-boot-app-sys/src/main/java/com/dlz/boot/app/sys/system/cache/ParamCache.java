@@ -32,7 +32,7 @@ public class ParamCache {
      */
     public static String getStr(String paramKey, String defaultValue) {
         return SysCacheEnums.PARAM.get("val:" + paramKey, () -> {
-            Param param = DB.Pojo.select(Param.class).eq(Param::getParamKey, paramKey).queryBean();
+            Param param = DB.Pojo.selectW(Param.class).eq(Param::getParamKey, paramKey).queryBean();
             if (ValUtil.isEmpty(param)|| ValUtil.isEmpty(param.getParamValue())) {
                 return defaultValue;
             }

@@ -39,7 +39,7 @@ public class DictServiceImpl implements IDictService {
 
     @Override
     public boolean submit(Dict dict) {
-        final PojoQuery<Dict> eq = DB.Pojo.select(Dict.class).eq(Dict::getCode, dict.getCode()).eq(Dict::getDictKey, dict.getDictKey());
+        final PojoQuery<Dict> eq = DB.Pojo.selectW(Dict.class).eq(Dict::getCode, dict.getCode()).eq(Dict::getDictKey, dict.getDictKey());
         if (StringUtils.isNotEmpty(dict.getId())) {
             eq.ne(Dict::getId, dict.getId());
         }
@@ -50,7 +50,7 @@ public class DictServiceImpl implements IDictService {
         // 修改顶级字典后同步更新下属字典的编号
         if (StringUtils.isNotEmpty(dict.getId()) && dict.getParentId().longValue() == Const.DlzConstant.TOP_PARENT_ID) {
             Dict parent = DictCache.getById(dict.getId());
-            DB.Pojo.update(Dict.class)
+            DB.Pojo.updateW(Dict.class)
                     .set(Dict::getCode, dict.getCode())
                     .eq(Dict::getCode, parent.getCode())
                     .ne(Dict::getParentId, Const.DlzConstant.TOP_PARENT_ID).execute();
@@ -66,7 +66,7 @@ public class DictServiceImpl implements IDictService {
 
     @Override
     public boolean removeDict(String ids) {
-        long cnt = DB.Pojo.select(Dict.class).in(Dict::getParentId, ids).count();
+        long cnt = DB.Pojo.selectW(Dict.class).in(Dict::getParentId, ids).count();
         if (cnt > 0) {
             throw new ValidateException("请先删除子节点!");
         }
