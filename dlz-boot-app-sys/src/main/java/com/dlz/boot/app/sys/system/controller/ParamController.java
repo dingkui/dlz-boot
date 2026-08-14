@@ -13,9 +13,10 @@ import com.dlz.db.modal.dto.Page;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import springfox.documentation.annotations.ApiIgnore;
+import io.swagger.v3.oas.annotations.Hidden;
+import io.swagger.v3.oas.annotations.Parameter;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Map;
 
 /**
@@ -35,7 +36,7 @@ public class ParamController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入param")
 	public R<Param> detail(Param param) {
-		return R.data(DB.Pojo.selectById(Param.class,param.getId()));
+		return R.data(DB.pojo.selectById(Param.class,param.getId()));
 	}
 
 	/**
@@ -48,8 +49,8 @@ public class ParamController extends BaseController {
 		@ApiImplicitParam(name = "paramValue", value = "参数键值", paramType = "query", dataType = "string")
 	})
 	@ApiOperation(value = "分页", notes = "传入param")
-	public R<Page<Param>> list(@ApiIgnore @RequestParam Map<String, Object> param, Query query) {
-		return R.data(mkQuery(Param.class,query,param).queryBeanPage());
+	public R<Page<Param>> list(@Parameter(hidden = true) @RequestParam Map<String, Object> param, Query query) {
+		return R.data(mkQuery(Param.class,query,param).page());
 	}
 
 	/**
@@ -59,7 +60,7 @@ public class ParamController extends BaseController {
 	@ApiOperation(value = "新增或修改", notes = "传入param")
 	public R submit(@Valid @RequestBody Param param) {
 		SysCacheEnums.PARAM.clear();
-        DB.Pojo.insertOrUpdate(param);
+        DB.pojo.save(param);
 		return R.status(true);
 	}
 
@@ -71,7 +72,7 @@ public class ParamController extends BaseController {
 	@ApiOperation(value = "逻辑删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
 		SysCacheEnums.PARAM.clear();
-		return R.status(DB.Pojo.deleteByIds(Param.class,ids)>0);
+		return R.status(DB.pojo.deleteByIds(Param.class,ids)>0);
 	}
 
 

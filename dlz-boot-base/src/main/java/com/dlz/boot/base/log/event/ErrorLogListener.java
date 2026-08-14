@@ -34,7 +34,7 @@ public class ErrorLogListener {
 		Map<String, Object> source = (Map<String, Object>) event.getSource();
 		LogError logError = (LogError) source.get(Const.LogEvent.EVENT_LOG);
 		LogAbstractUtil.addOtherInfoToLog(logError, bootConfig, serverInfo);
-		DB.Pojo.insertOrUpdate(logError);
+		DB.pojo.save(logError);
 	}
 
 }

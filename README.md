@@ -64,7 +64,7 @@ DLZ.Boot 是一个基于 Spring Boot 的**企业级应用快速开发框架**，
 // 查询用户列表（分页 + 条件查询）
 @GetMapping("/users")
 public R<Page<User>> list(User user, Query query) {
-    Page<User> pages = DB.Pojo.select(User.class)
+    Page<User> pages = DB.pojo.selectWrapper(User.class)
         .like(StringUtil.isNotBlank(user.getName()), User::getName, user.getName())
         .eq(user.getStatus() != null, User::getStatus, user.getStatus())
         .page(query.getCurrent(), query.getSize())
@@ -75,13 +75,13 @@ public R<Page<User>> list(User user, Query query) {
 // 新增/修改用户
 @PostMapping("/user/submit")
 public R submit(@Valid @RequestBody User user) {
-    return R.status(DB.Pojo.insertOrUpdate(user));
+    return R.status(DB.pojo.insertOrUpdate(user));
 }
 
 // 删除用户（自动逻辑删除）
 @PostMapping("/user/remove")
 public R remove(@RequestParam String ids) {
-    return R.status(DB.Pojo.delete(User.class).in(User::getId, Func.toLongList(ids)).execute() > 0);
+    return R.status(DB.pojo.deleteWrapper(User.class).in(User::getId, Func.toLongList(ids)).execute() > 0);
 }
 ```
 
@@ -97,7 +97,7 @@ public R remove(@RequestParam String ids) {
 
 ```java
 // ✅ DLZ-DB 方式：一行代码搞定
-User user = DB.Pojo.select(User.class).eq(User::getId, 1).queryOne();
+User user = DB.pojo.selectWrapper(User.class).eq(User::getId, 1).queryOne();
 
 // ❌ 传统 MyBatis 方式：需要 Mapper 接口 + XML 配置
 User user = userMapper.selectById(1);  // 还要写 UserMapper.java 和 UserMapper.xml
@@ -113,7 +113,7 @@ User user = userMapper.selectById(1);  // 还要写 UserMapper.java 和 UserMapp
 **更多示例**：
 ```java
 // 复杂条件查询
-List<User> users = DB.Pojo.select(User.class)
+List<User> users = DB.pojo.selectWrapper(User.class)
     .eq(User::getStatus, 1)
     .like(User::getName, "张")
     .in(User::getDeptId, deptIds)
@@ -123,14 +123,14 @@ List<User> users = DB.Pojo.select(User.class)
     .list();
 
 // 条件更新
-DB.Pojo.update(User.class)
+DB.pojo.update(User.class)
     .set(User::getStatus, 0)
     .set(User::getUpdateTime, new Date())
     .eq(User::getId, userId)
     .execute();
 
 // 批量插入
-DB.Pojo.insertBatch(userList).execute();
+DB.pojo.insertBatch(userList).execute();
 ```
 
 ### 2️⃣ 完整的权限管理体系
@@ -516,7 +516,7 @@ public class DeptController extends BaseController {
     // 查询部门列表
     @GetMapping("/list")
     public R<List<Dept>> list(Dept dept) {
-        List<Dept> list = DB.Pojo.select(Dept.class)
+        List<Dept> list = DB.pojo.selectWrapper(Dept.class)
             .like(StringUtil.isNotBlank(dept.getDeptName()), Dept::getDeptName, dept.getDeptName())
             .orderByAsc(Dept::getSort)
             .list();
@@ -526,7 +526,7 @@ public class DeptController extends BaseController {
     // 查询部门详情
     @GetMapping("/detail")
     public R<Dept> detail(@RequestParam Long id) {
-        Dept dept = DB.Pojo.selectById(Dept.class, id);
+        Dept dept = DB.pojo.selectById(Dept.class, id);
         return R.data(dept);
     }
     
@@ -534,14 +534,14 @@ public class DeptController extends BaseController {
     @PostMapping("/submit")
     @PreAuth("dept:edit")
     public R submit(@Valid @RequestBody Dept dept) {
-        return R.status(DB.Pojo.insertOrUpdate(dept));
+        return R.status(DB.pojo.insertOrUpdate(dept));
     }
     
     // 删除部门
     @PostMapping("/remove")
     @PreAuth("dept:delete")
     public R remove(@RequestParam String ids) {
-        return R.status(DB.Pojo.delete(Dept.class)
+        return R.status(DB.pojo.delete(Dept.class)
             .in(Dept::getId, Func.toLongList(ids))
             .execute() > 0);
     }
@@ -567,7 +567,7 @@ public class DeptServiceImpl implements IDeptService {
     public boolean saveDept(Dept dept) {
         // 复杂业务逻辑
         // 1. 保存部门
-        DB.Pojo.insertOrUpdate(dept);
+        DB.pojo.insertOrUpdate(dept);
         // 2. 更新祖级列表
         updateAncestors(dept);
         // 3. 更新子部门
@@ -656,7 +656,7 @@ public class DeptServiceImpl implements IDeptService {
 
 **方式一：链式 API**
 ```java
-DB.Pojo.select(User.class)
+DB.pojo.selectWrapper(User.class)
     .eq(User::getStatus, 1)
     .sql("EXISTS (SELECT 1 FROM user_role WHERE user_id = user.id)", null)
     .list();
@@ -711,7 +711,7 @@ dlz:
 // 2. 框架自动在 SQL 中添加数据权限条件
 
 // 例如：用户只能查看本部门数据
-List<User> users = DB.Pojo.select(User.class).list();
+List<User> users = DB.pojo.selectWrapper(User.class).list();
 // 自动生成 SQL: 
 // SELECT * FROM user WHERE dept_id = ? AND deleted = 0
 ```

@@ -23,7 +23,7 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.util.UriUtils;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
@@ -42,19 +42,20 @@ public class BaseController {
         return queryWrapper.page(query.toPage()).queryBeanPage();
     }
     protected <T> T insertOrUpdate(T obj) {
-        return DB.Pojo.insertOrUpdate(obj);
+        return DB.pojo.save(obj);
     }
 
     protected <T> T updateById(T obj) {
-        return DB.Pojo.updateById(obj);
+        final int i = DB.pojo.updateById(obj);
+        return obj;
     }
 
     protected SqlQuery mkQueryMap(String sqlKey, Query query) {
-        return DB.Sql.select(sqlKey).page(query.toPage());
+        return DB.sql.selectWrapper(sqlKey).page(query.toPage());
     }
 
     protected <T> PojoQuery<T> mkQuery(Class<T> tClass, Query query, Map<String, Object> para) {
-        final PojoQuery<T> query1 = DB.Pojo.selectW(tClass);
+        final PojoQuery<T> query1 = DB.pojo.selectWrapper(tClass);
         if (para != null) {
             query1.auto(para);
         }
@@ -69,11 +70,11 @@ public class BaseController {
     }
 
     protected <T> PojoQuery<T> mkQuery(T t, Query query) {
-        return DB.Pojo.selectW(t).page(query.toPage());
+        return DB.pojo.selectWrapper((Class<T>)t.getClass()).auto(t).page(query.toPage());
     }
 
     protected <T> Page<T> queryPage(T t, Query query) {
-        return DB.Pojo.selectW(t).page(query.toPage()).queryBeanPage();
+        return DB.pojo.selectWrapper((Class<T>)t.getClass()).auto(t).page(query.toPage()).queryBeanPage();
     }
 
     protected Page<ResultMap> getPage(Page<ResultMap> page) {

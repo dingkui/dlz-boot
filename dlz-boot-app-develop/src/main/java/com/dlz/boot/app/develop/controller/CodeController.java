@@ -14,9 +14,10 @@ import com.dlz.db.modal.dto.Page;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import springfox.documentation.annotations.ApiIgnore;
+import io.swagger.v3.oas.annotations.Hidden;
+import io.swagger.v3.oas.annotations.Parameter;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Collection;
 import java.util.Map;
 
@@ -25,7 +26,7 @@ import java.util.Map;
  *
  * @author dk
  */
-@ApiIgnore
+@Hidden
 @RestController
 @AllArgsConstructor
 @RequestMapping("/ma-develop/code")
@@ -39,7 +40,7 @@ public class CodeController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入code")
 	public R<Code> detail(Code code) {
-		return R.data(DB.Pojo.selectById(Code.class, code.getId()));
+		return R.data(DB.pojo.selectById(Code.class, code.getId()));
 	}
 
 	/**
@@ -52,7 +53,7 @@ public class CodeController extends BaseController {
 		@ApiImplicitParam(name = "modelName", value = "实体名", paramType = "query", dataType = "string")
 	})
 	@ApiOperation(value = "分页", notes = "传入code")
-	public R<Page<Code>> list(@ApiIgnore @RequestParam Map<String, Object> code, Query query) {
+	public R<Page<Code>> list(@Parameter(hidden = true) @RequestParam Map<String, Object> code, Query query) {
 		return R.data(mkQuery(Code.class,query,code).queryBeanPage());
 	}
 
@@ -62,7 +63,7 @@ public class CodeController extends BaseController {
 	@PostMapping("/submit")
 	@ApiOperation(value = "新增或修改", notes = "传入code")
 	public R submit(@Valid @RequestBody Code code) {
-		return R.status(DB.Pojo.insertOrUpdate(code)!=null);
+		return R.status(DB.pojo.save(code)!=null);
 	}
 
 
@@ -72,7 +73,7 @@ public class CodeController extends BaseController {
 	@PostMapping("/remove")
 	@ApiOperation(value = "删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
-		return R.status(DB.Pojo.deleteByIds(Code.class,ids)>0);
+		return R.status(DB.pojo.deleteByIds(Code.class,ids)>0);
 	}
 
 	/**
@@ -81,10 +82,10 @@ public class CodeController extends BaseController {
 	@PostMapping("/copy")
 	@ApiOperation(value = "复制", notes = "传入id")
 	public R copy(@ApiParam(value = "主键", required = true) @RequestParam Long id) {
-		Code code = DB.Pojo.selectById(Code.class,id);
+		Code code = DB.pojo.selectById(Code.class,id);
 		code.setId(null);
 		code.setCodeName(code.getCodeName() + "-copy");
-		return R.status(DB.Pojo.insert(code)!=null);
+		return R.status(DB.pojo.insert(code)!=null);
 	}
 
 	/**
@@ -93,11 +94,11 @@ public class CodeController extends BaseController {
 	@PostMapping("/gen-code")
 	@ApiOperation(value = "代码生成", notes = "传入ids")
 	public R genCode(@ApiParam(value = "主键集合", required = true) @RequestParam String ids, @RequestParam(defaultValue = "sword") String system) {
-		Collection<Code> codes = DB.Pojo.selectW(Code.class).in(Code::getId,ids).queryBeanList();
+		Collection<Code> codes = DB.pojo.selectWrapper(Code.class).in(Code::getId,ids).list();
 		codes.forEach(code -> {
 			DlzCodeGenerator generator = new DlzCodeGenerator();
 			// 设置数据源
-			Datasource datasource = DB.Pojo.selectById(Datasource.class,code.getDatasourceId());
+			Datasource datasource = DB.pojo.selectById(Datasource.class,code.getDatasourceId());
 			generator.setDriverName(datasource.getDriverClass());
 			generator.setUrl(datasource.getUrl());
 			generator.setUsername(datasource.getUsername());
@@ -126,11 +127,11 @@ public class CodeController extends BaseController {
 	@PostMapping("/gen-code2")
 	@ApiOperation(value = "代码生成", notes = "传入ids")
 	public R genCode2(@ApiParam(value = "主键集合", required = true) @RequestParam String ids, @RequestParam(defaultValue = "sword") String system) {
-		Collection<Code> codes = DB.Pojo.selectW(Code.class).in(Code::getId,ids).queryBeanList();
+		Collection<Code> codes = DB.pojo.selectWrapper(Code.class).in(Code::getId,ids).list();
 		codes.forEach(code -> {
 			DlzCodeGenerator generator = new DlzCodeGenerator();
 			// 设置数据源
-			Datasource datasource = DB.Pojo.selectById(Datasource.class,code.getDatasourceId());
+			Datasource datasource = DB.pojo.selectById(Datasource.class,code.getDatasourceId());
 			generator.setDriverName(datasource.getDriverClass());
 			generator.setUrl(datasource.getUrl());
 			generator.setUsername(datasource.getUsername());

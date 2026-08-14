@@ -10,7 +10,7 @@
 
 | 入口           | 场景                | 占位符      |
 |--------------|-------------------|----------|
-| `DB.Pojo`    | 有 Bean 的 CRUD（首选） | 条件构造器    |
+| `DB.pojo`    | 有 Bean 的 CRUD（首选） | 条件构造器    |
 | `DB.Table`   | 动态表名              | 条件构造器    |
 | `DB.Jdbc`    | 一次性 SQL           | `?`      |
 | `DB.Sql`     | 预设/复杂 SQL         | `#{key}` |
@@ -58,7 +58,7 @@
 
 ```java
 DB.Dynamic.setDataSource(prop);  // 动态注册
-DB.Dynamic.use("slave",() ->DB.Pojo.select(...).queryBean()); // 动态切换，带返回值
+DB.Dynamic.use("slave",() ->DB.pojo.selectWrapper(...).queryBean()); // 动态切换，带返回值
 ```
 
 ## 五、事务
@@ -72,11 +72,11 @@ DB.Tx.run("slave",() ->{...});           // 指定数据源事务,不可与声�
 
 ## 六、硬约束
 
-1. 无 Mapper/DAO/Wrapper 类，直接 `DB.Pojo.*`
+1. 无 Mapper/DAO/Wrapper 类，直接 `DB.pojo.*`
 2. 占位符不混用：`DB.Jdbc` 用 `?`；`DB.Sql` / `sql()` 用 `#{key}`
 3. `queryOne/List/Page` 返回 `ResultMap`，要 Bean 用 `queryBean` 系列
 4. 查询列用 `columns()` 不是 `select()`（`.columns(User::getId, User::getName)`）
-5. `DB.Pojo.insert(entity)` 直接执行并返回 entity（含自动填充主键），无需 `.execute()`
+5. `DB.pojo.insert(entity)` 直接执行并返回 entity（含自动填充主键），无需 `.execute()`
 6. 物理删除 / 查询绕过逻辑删除：`.ignoreLogicDelete(true)`
 7. 预设 SQL key 以 `"key."` 开头
 8. `in()` 仅支持 `List` / CSV / `"sql:子查询"`，不可传单值
@@ -94,12 +94,12 @@ DB.Tx.run("slave",() ->{...});           // 指定数据源事务,不可与声�
 
 ```java
 // CRUD
-User u = DB.Pojo.select(User.class).eq(User::getId, 1).queryBean();
-List<User> list = DB.Pojo.select(User.class).like(User::getName, "张").queryBeanList();
-Page<User> page = DB.Pojo.select(User.class).eq(User::getStatus, 1).page(1, 10).queryBeanPage();
-DB.Pojo.insert(user);  // 直接返回插入后的 entity（含自增 ID）
-DB.Pojo.updateById(user);
-DB.Pojo.delete(User .class).eq(User::getId, 1).execute();
+User u = DB.pojo.selectWrapper(User.class).eq(User::getId, 1).queryBean();
+List<User> list = DB.pojo.selectWrapper(User.class).like(User::getName, "张").queryBeanList();
+Page<User> page = DB.pojo.selectWrapper(User.class).eq(User::getStatus, 1).page(1, 10).queryBeanPage();
+DB.pojo.insert(user);  // 直接返回插入后的 entity（含自增 ID）
+DB.pojo.updateById(user);
+DB.pojo.delete(User .class).eq(User::getId, 1).execute();
 
 // 批量
 DB.Batch.insert(users);
@@ -109,8 +109,8 @@ List<ResultMap> rows = DB.Jdbc.select("SELECT * FROM user WHERE id = ?", 1).quer
 
 // 事务
 DB.Tx.run(() ->{
-        DB.Pojo.insert(order); 
-    DB.Pojo.insert(orderItem); 
+        DB.pojo.insert(order); 
+    DB.pojo.insert(orderItem); 
 });
 
 // 预设 SQL
@@ -123,7 +123,7 @@ List<User> r = DB.Sql.select("key.demo.user.find").addPara("status", "1,2,3".spl
 - #{key} 为参数占位，转换为 `?`
 - ${key}为sql拼接替换，支持${key.xxx}，自动拼接其他预设sql片段.仅适用于列名/排序/SQL片段等场景，不可用于用户输入值
 - param为集合类型，自动生成in sql，已做防sql注入处理
-- 以上语法适用 DB.Pojo.select(Bean.class).sql(" [a=#{a}]",new JSONMap("a",1))
+- 以上语法适用 DB.pojo.selectWrapper(Bean.class).sql(" [a=#{a}]",new JSONMap("a",1))
 
 ### 配置方式1：配置文件
 

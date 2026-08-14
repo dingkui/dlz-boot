@@ -20,9 +20,10 @@ import com.dlz.kit.util.tree.TreeComm;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import springfox.documentation.annotations.ApiIgnore;
+import io.swagger.v3.oas.annotations.Hidden;
+import io.swagger.v3.oas.annotations.Parameter;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
 
@@ -46,7 +47,7 @@ public class DeptController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入dept")
 	public R<DeptVO> detail(Dept dept) {
-		Dept detail = DB.Pojo.selectById(Dept.class,dept.getId());
+		Dept detail = DB.pojo.selectById(Dept.class,dept.getId());
 		return R.data(DeptWrapper.build().entityVO(detail));
 	}
 
@@ -59,8 +60,8 @@ public class DeptController extends BaseController {
 		@ApiImplicitParam(name = "fullName", value = "部门全称", paramType = "query", dataType = "string")
 	})
 	@ApiOperation(value = "列表", notes = "传入dept")
-	public R<List<DeptVO>> list(@ApiIgnore @RequestParam Map<String, Object> dept) {
-		List<Dept> list = mkQuery(Dept.class,null,dept).queryBeanList();
+	public R<List<DeptVO>> list(@Parameter(hidden = true) @RequestParam Map<String, Object> dept) {
+		List<Dept> list = mkQuery(Dept.class,null,dept).list();
 		return R.data(DeptWrapper.build().listNodeVO(list));
 	}
 
@@ -73,7 +74,7 @@ public class DeptController extends BaseController {
 		@ApiImplicitParam(name = "fullName", value = "部门全称", paramType = "query", dataType = "string")
 	})
 	@ApiOperation(value = "懒加载列表", notes = "传入dept")
-	public R<List<DeptVO>> lazyList(@ApiIgnore @RequestParam Map<String, Object> dept, Long parentId) {
+	public R<List<DeptVO>> lazyList(@Parameter(hidden = true) @RequestParam Map<String, Object> dept, Long parentId) {
 		List<DeptVO> list = deptService.lazyList(parentId, dept);
 		return R.data(DeptWrapper.build().listNodeLazyVO(list));
 	}
@@ -135,7 +136,7 @@ public class DeptController extends BaseController {
 			User user = SysCache.getUser(userId);
 			deptId = user.getDeptId();
 		}
-		List<Dept> list = DB.Pojo.selectW(Dept.class).in(Dept::getId, deptId).queryBeanList();
+		List<Dept> list = DB.pojo.selectWrapper(Dept.class).in(Dept::getId, deptId).list();
 		return R.data(list);
 	}
 

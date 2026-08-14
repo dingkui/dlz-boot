@@ -11,8 +11,8 @@ import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 /**
@@ -91,7 +91,7 @@ public class GeController extends BaseGeController {
     @PostMapping("/list/{key}")
     @ApiOperation(value = "执行sql查询-列表")
     public R<List<ResultMap>> keyList(@PathVariable String key, @RequestBody QueryDto query) {
-        return R.data(getParaMap(key, query.param, query.page).queryList());
+        return R.data(getParaMap(key, query.param, query.page).list());
     }
     @PostMapping("/one/{key}")
     @ApiOperation(value = "执行sql查询-单条")
@@ -101,7 +101,7 @@ public class GeController extends BaseGeController {
     @PostMapping("/page/{key}")
     @ApiOperation(value = "执行sql查询-分页")
     public R<Page<ResultMap>> keyPage(@PathVariable String key, @RequestBody QueryDto query) {
-        return R.data(getParaMap(key, query.param, query.page).queryPage());
+        return R.data(getParaMap(key, query.param, query.page).page());
     }
     @PostMapping("/do/{key}")
     @ApiOperation(value = "执行sql数据库更新")

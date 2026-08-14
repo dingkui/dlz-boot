@@ -28,7 +28,7 @@ public class BaseGeController extends BaseController {
 
     protected String getTableName(String appName, String name) {
         return cache.getAndSetForever(appName, name, () -> {
-            String tableName = DB.Jdbc.select("select table_name from sys_code where service_name=? and name=?", appName, name).queryStr();
+            String tableName = DB.jdbc.selectWrapper("select table_name from sys_code where service_name=? and name=?", appName, name).strVal();
             if(tableName==null){
                 tableName =  appName+"_"+name;
             }
@@ -37,7 +37,7 @@ public class BaseGeController extends BaseController {
     }
 
     protected String getTableOptions(String appName, String name) {
-        return SysCacheEnums.CODE.get(getTableName(appName, name), () -> DB.Jdbc.select("select options from sys_code where service_name=? and name=?", appName, name).queryStr());
+        return SysCacheEnums.CODE.get(getTableName(appName, name), () -> DB.jdbc.selectWrapper("select options from sys_code where service_name=? and name=?", appName, name).strVal());
     }
 
 
@@ -49,15 +49,15 @@ public class BaseGeController extends BaseController {
 
     protected ResultMap getDetail(String appName, String name, String id) {
         checkPermision(name, "view");
-        return DB.Table
-                .selectW(getTableName(appName, name))
+        return DB.table
+                .selectWrapper(getTableName(appName, name))
                 .eq("id", id).queryOne();
     }
 
     protected Page<ResultMap> getPage(String appName, String name, QueryDto query) {
         AuthFun.checkPermision(name);
         JSONMap param = query.param;
-        return DB.Table.selectW(getTableName(appName, name))
+        return DB.table.selectWrapper(getTableName(appName, name))
                 .auto(param)
                 .page(query.page)
                 .setAllowFullQuery(true)
@@ -67,7 +67,7 @@ public class BaseGeController extends BaseController {
     protected Long doInsert(String appName, String name, JSONMap body) {
         String tableName = getTableName(appName, name);
         checkPermision(name, "add");
-        final Long re = DB.Table.insertW(tableName).value(body).insertWithAutoKey();
+        final Long re = DB.table.insertWrapper(tableName).value(body).insertWithAutoKey();
         clearSystemCache(appName, name);
         return re;
     }
@@ -95,7 +95,7 @@ public class BaseGeController extends BaseController {
         final JSONMap map = new JSONMap();
         map.putAll(body);
         map.remove("id");
-        final int re = DB.Table.updateW(tableName).set(map).eq("id", id).execute();
+        final int re = DB.table.update(tableName).set(map).eq("id", id).execute();
         clearSystemCache(appName, name);
         return re;
     }
@@ -107,21 +107,21 @@ public class BaseGeController extends BaseController {
         int re;
         int action = 1;//0无效 1 新增 2 修改 3 删除
         if (id != null) {
-            cnt = DB.Table
-                    .selectW(tableName)
+            cnt = DB.table
+                    .select(tableName)
                     .eq("id", id).count();
         }
         if (cnt > 0) {
             checkPermision(name, "edit");
-            re = DB.Table
-                    .updateW(tableName)
+            re = DB.table
+                    .update(tableName)
                     .set(body)
                     .eq("id", id)
                     .execute();
             action = 2;
         } else {
             checkPermision(name, "add");
-            re = DB.Table.insertW(tableName).value(body).execute();
+            re = DB.table.insert(tableName).value(body).execute();
         }
         clearSystemCache(appName, name);
         return re > 0 ? action : 0;
@@ -129,7 +129,7 @@ public class BaseGeController extends BaseController {
 
     protected int doDelete(String appName, String name, String ids) {
         checkPermision(name, "delete");
-        final int re = DB.Table.deleteW(getTableName(appName, name))
+        final int re = DB.table.delete(getTableName(appName, name))
                 .in("id", ids)
                 .execute() > 0 ? 3 : 0;
         clearSystemCache(appName, name);

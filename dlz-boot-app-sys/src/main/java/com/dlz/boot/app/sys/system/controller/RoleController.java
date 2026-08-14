@@ -19,9 +19,10 @@ import com.dlz.kit.util.tree.TreeComm;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import springfox.documentation.annotations.ApiIgnore;
+import io.swagger.v3.oas.annotations.Hidden;
+import io.swagger.v3.oas.annotations.Parameter;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
@@ -46,7 +47,7 @@ public class RoleController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入role")
 	public R<RoleVO> detail(Role role) {
-		Role detail = DB.Pojo.selectW(role).queryBean();
+		Role detail = DB.pojo.selectWrapper(role).one();
 		return R.data(RoleWrapper.build().entityVO(detail));
 	}
 
@@ -59,8 +60,8 @@ public class RoleController extends BaseController {
 		@ApiImplicitParam(name = "roleAlias", value = "角色别名", paramType = "query", dataType = "string")
 	})
 	@ApiOperation(value = "列表", notes = "传入role")
-	public R<List<RoleVO>> list(@ApiIgnore @RequestParam Map<String, Object> role) throws SQLException {
-		List<Role> list = DB.Pojo.selectW(Role.class).auto(role).queryBeanList();
+	public R<List<RoleVO>> list(@Parameter(hidden = true) @RequestParam Map<String, Object> role) throws SQLException {
+		List<Role> list = DB.pojo.selectWrapper(Role.class).auto(role).list();
 		return R.data(RoleWrapper.build().listNodeVO(list));
 	}
 
@@ -126,7 +127,7 @@ public class RoleController extends BaseController {
 			User user = SysCache.getUser(userId);
 			roleId = user.getRoleId();
 		}
-		List<Role> list = DB.Pojo.selectW(Role.class).in(Role::getId,roleId).queryBeanList();
+		List<Role> list = DB.pojo.selectWrapper(Role.class).in(Role::getId,roleId).list();
 		return R.data(list);
 	}
 

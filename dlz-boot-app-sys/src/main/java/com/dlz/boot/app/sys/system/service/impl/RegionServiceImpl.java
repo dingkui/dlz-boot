@@ -23,76 +23,76 @@ import java.util.Map;
 @Service
 public class RegionServiceImpl implements IRegionService {
 
-	@Override
-	public boolean submit(Region region) {
-        long cnt = DB.Pojo.selectW(Region.class).eq(Region::getCode, region.getCode()).count();
-		if (cnt > 0) {
-			return DB.Pojo.updateById(region)!=null;
-		}
-		// 设置祖区划编号
-		Region parent = RegionCache.getByCode(region.getParentCode());
-		if (StringUtils.isNotEmpty(parent) || StringUtils.isNotEmpty(parent.getCode())) {
-			String ancestors = parent.getAncestors() +  Str.COMMA + parent.getCode();
-			region.setAncestors(ancestors);
-		}
-		// 设置省、市、区、镇、村
-		Integer level = region.getRegionLevel();
-		String code = region.getCode();
-		String name = region.getName();
-		if (level == RegionCache.PROVINCE_LEVEL) {
-			region.setProvinceCode(code);
-			region.setProvinceName(name);
-		} else if (level == RegionCache.CITY_LEVEL) {
-			region.setCityCode(code);
-			region.setCityName(name);
-		} else if (level == RegionCache.DISTRICT_LEVEL) {
-			region.setDistrictCode(code);
-			region.setDistrictName(name);
-		} else if (level == RegionCache.TOWN_LEVEL) {
-			region.setTownCode(code);
-			region.setTownName(name);
-		} else if (level == RegionCache.VILLAGE_LEVEL) {
-			region.setVillageCode(code);
-			region.setVillageName(name);
-		}
-		return DB.Pojo.insert(region)!=null;
-	}
+    @Override
+    public boolean submit(Region region) {
+        long cnt = DB.pojo.selectWrapper(Region.class).eq(Region::getCode, region.getCode()).count();
+        if (cnt > 0) {
+            return DB.pojo.updateById(region) != null;
+        }
+        // 设置祖区划编号
+        Region parent = RegionCache.getByCode(region.getParentCode());
+        if (StringUtils.isNotEmpty(parent) || StringUtils.isNotEmpty(parent.getCode())) {
+            String ancestors = parent.getAncestors() + Str.COMMA + parent.getCode();
+            region.setAncestors(ancestors);
+        }
+        // 设置省、市、区、镇、村
+        Integer level = region.getRegionLevel();
+        String code = region.getCode();
+        String name = region.getName();
+        if (level == RegionCache.PROVINCE_LEVEL) {
+            region.setProvinceCode(code);
+            region.setProvinceName(name);
+        } else if (level == RegionCache.CITY_LEVEL) {
+            region.setCityCode(code);
+            region.setCityName(name);
+        } else if (level == RegionCache.DISTRICT_LEVEL) {
+            region.setDistrictCode(code);
+            region.setDistrictName(name);
+        } else if (level == RegionCache.TOWN_LEVEL) {
+            region.setTownCode(code);
+            region.setTownName(name);
+        } else if (level == RegionCache.VILLAGE_LEVEL) {
+            region.setVillageCode(code);
+            region.setVillageName(name);
+        }
+        return DB.pojo.insert(region) != null;
+    }
 
-	@Override
-	public boolean removeRegion(String id) {
-        long cnt = DB.Pojo.selectW(Region.class).eq(Region::getParentCode, id).count();
-		if (cnt > 0) {
-			throw new ValidateException("请先删除子节点!");
-		}
-		return DB.Pojo.deleteByIds(Region.class,id)>0;
-	}
+    @Override
+    public boolean removeRegion(String id) {
+        long cnt = DB.pojo.selectWrapper(Region.class).eq(Region::getParentCode, id).count();
+        if (cnt > 0) {
+            throw new ValidateException("请先删除子节点!");
+        }
+        return DB.pojo.deleteByIds(Region.class, id) > 0;
+    }
 
-	@Override
-	public List<RegionVO> lazyList(String parentCode, Map<String, Object> param) {
-		return DB.Sql.select("key.region.lazyList").
-				addPara("parentCode",parentCode)
-				.addParas(param)
-				.queryList(RegionVO.class);
-	}
+    @Override
+    public List<RegionVO> lazyList(String parentCode, Map<String, Object> param) {
+        return DB.sql.selectWrapper("key.region.lazyList")
+                .addPara("parentCode", parentCode)
+                .addParas(param).page()
+                .queryList(RegionVO.class);
+    }
 
-	@Override
-	public List<RegionVO> lazyTree(String parentCode, Map<String, Object> param) {
-		return DB.Sql.select("key.region.lazyTree").
-				addPara("parentCode",parentCode)
-				.addParas(param)
-				.queryList(RegionVO.class);
-	}
+    @Override
+    public List<RegionVO> lazyTree(String parentCode, Map<String, Object> param) {
+        return DB.sql.selectWrapper("key.region.lazyTree")
+                .addPara("parentCode", parentCode)
+                .addParas(param)
+                .queryList(RegionVO.class);
+    }
 
-	@Override
-	public void importRegion(List<RegionExcel> data, Boolean isCovered) {
-		data.forEach(regionExcel -> {
-			Region region = BeanUtil.copy(regionExcel, Region.class);
-			DB.Pojo.insertOrUpdate(region);
-			if (isCovered) {
-				DB.Pojo.insertOrUpdate(region);
-			} else {
-				DB.Pojo.insert(region);
-			}
-		});
-	}
+    @Override
+    public void importRegion(List<RegionExcel> data, Boolean isCovered) {
+        data.forEach(regionExcel -> {
+            Region region = BeanUtil.copy(regionExcel, Region.class);
+            DB.pojo.save(region);
+            if (isCovered) {
+                DB.pojo.save(region);
+            } else {
+                DB.pojo.insert(region);
+            }
+        });
+    }
 }

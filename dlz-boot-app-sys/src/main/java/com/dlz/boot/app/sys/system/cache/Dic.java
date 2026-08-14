@@ -45,10 +45,10 @@ public class Dic<T extends Dict> {
      */
     public String getValue(String dictKey) {
         return cache.get(code + ":byKey:"+ dictKey, () -> {
-            String value = DB.Table.selectW(table).select("dict_value")
+            String value = DB.table.select(table).select("dict_value")
                     .eq("code", code)
                     .eq("dict_key", dictKey)
-                    .queryStr();
+                    .strVal();
             return value == null ? Str.EMPTY : value;
         });
     }
@@ -61,10 +61,10 @@ public class Dic<T extends Dict> {
      */
     public String getKey(String dictValue) {
         return cache.get(code + ":byVal:"+ dictValue, () -> {
-            String key = DB.Table.selectW(table).select("dict_key")
+            String key = DB.table.select(table).select("dict_key")
                     .eq("code", code)
                     .eq("dict_value", dictValue)
-                    .queryStr();
+                    .strVal();
             return key == null ? Str.EMPTY : key;
         });
     }
@@ -96,11 +96,11 @@ public class Dic<T extends Dict> {
      */
     public List<T> getList() {
         return cache.getList(code, () ->
-                DB.Table.selectW(table).eq("code", code)
+                DB.table.select(table).eq("code", code)
                         .eq(Dict::getIsSealed, 0)
                         .gt(Dict::getParentId, 0)
                         .orderByAsc("sort")
-                        .queryList(tClass), tClass);
+                        .list(tClass), tClass);
 
     }
     /**
@@ -120,6 +120,6 @@ public class Dic<T extends Dict> {
      * @return Dict
      */
     public T getById(Long id) {
-        return cache.get("byId:"+id, () -> DB.Pojo.selectW(tClass).eq("id", id).queryBean());
+        return cache.get("byId:"+id, () -> DB.pojo.selectWrapper(tClass).eq("id", id).queryBean());
     }
 }

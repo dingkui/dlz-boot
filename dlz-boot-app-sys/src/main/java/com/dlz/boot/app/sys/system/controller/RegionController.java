@@ -18,10 +18,11 @@ import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import springfox.documentation.annotations.ApiIgnore;
+import io.swagger.v3.oas.annotations.Hidden;
+import io.swagger.v3.oas.annotations.Parameter;
 
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -45,7 +46,7 @@ public class RegionController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入region")
 	public R<RegionVO> detail(Region region) {
-		return R.data(RegionWrapper.build().entityVO(DB.Pojo.selectById(Region.class,region.getCode())));
+		return R.data(RegionWrapper.build().entityVO(DB.pojo.selectById(Region.class,region.getCode())));
 	}
 
 	/**
@@ -54,7 +55,7 @@ public class RegionController extends BaseController {
 	@GetMapping("/list")
 	@ApiOperation(value = "分页", notes = "传入region")
 	public R<Page<Region>> list(Region region, Query query) {
-		return R.data(mkQuery(region,query).queryBeanPage());
+		return R.data(mkQuery(region,query).page());
 	}
 
 	/**
@@ -66,11 +67,11 @@ public class RegionController extends BaseController {
 		@ApiImplicitParam(name = "name", value = "区划名称", paramType = "query", dataType = "string")
 	})
 	@ApiOperation(value = "懒加载列表", notes = "传入menu")
-	public R<List<RegionVO>> lazyList(String parentCode, @ApiIgnore @RequestParam Map<String, Object> menu) {
-		List<RegionVO> list = DB.Sql.select("key.region.lazyList")
+	public R<List<RegionVO>> lazyList(String parentCode, @Parameter(hidden = true) @RequestParam Map<String, Object> menu) {
+		List<RegionVO> list = DB.sql.selectWrapper("key.region.lazyList")
 				.addParas(menu)
 				.addPara("parentCode", parentCode)
-				.queryList(RegionVO.class);
+				.list(RegionVO.class);
 		return R.data(RegionWrapper.build().listNodeLazyVO(list));
 	}
 
@@ -83,11 +84,11 @@ public class RegionController extends BaseController {
 		@ApiImplicitParam(name = "name", value = "区划名称", paramType = "query", dataType = "string")
 	})
 	@ApiOperation(value = "懒加载列表", notes = "传入menu")
-	public R<List<RegionVO>> lazyTree(String parentCode, @ApiIgnore @RequestParam Map<String, Object> menu) {
-		List<RegionVO> list = DB.Sql.select("key.region.lazyTree")
+	public R<List<RegionVO>> lazyTree(String parentCode, @Parameter(hidden = true) @RequestParam Map<String, Object> menu) {
+		List<RegionVO> list = DB.sql.selectWrapper("key.region.lazyTree")
 				.addParas(menu)
 				.addPara("parentCode", parentCode)
-				.queryList(RegionVO.class);
+				.list(RegionVO.class);
 		return R.data(RegionWrapper.build().listNodeLazyVO(list));
 	}
 
@@ -97,7 +98,7 @@ public class RegionController extends BaseController {
 	@PostMapping("/save")
 	@ApiOperation(value = "新增", notes = "传入region")
 	public R save(@Valid @RequestBody Region region) {
-		return R.status(DB.Pojo.insertOrUpdate(region)!=null);
+		return R.status(DB.pojo.save(region)!=null);
 	}
 
 	/**
@@ -106,7 +107,7 @@ public class RegionController extends BaseController {
 	@PostMapping("/update")
 	@ApiOperation(value = "修改", notes = "传入region")
 	public R update(@Valid @RequestBody Region region) {
-		return R.status(DB.Pojo.updateById(region)!=null);
+		return R.status(DB.pojo.updateById(region)!=null);
 	}
 
 	/**
@@ -134,7 +135,7 @@ public class RegionController extends BaseController {
 	@GetMapping("/select")
 	@ApiOperation(value = "下拉数据源", notes = "传入tenant")
 	public R<List<Region>> select(@RequestParam(required = false, defaultValue = "00") String code) {
-		List<Region> list = DB.Pojo.selectW(Region.class).eq(Region::getParentCode, code).queryBeanList();
+		List<Region> list = DB.pojo.selectWrapper(Region.class).eq(Region::getParentCode, code).list();
 		return R.data(list);
 	}
 
@@ -154,8 +155,8 @@ public class RegionController extends BaseController {
 	 */
 	@GetMapping("export-region")
 	@ApiOperation(value = "导出行政区划", notes = "传入user")
-	public void exportRegion(@ApiIgnore @RequestParam Map<String, Object> region, HttpServletResponse response) {
-		List<RegionExcel> list = DB.Pojo.selectW(Region.class).auto(region).queryList(RegionExcel.class);
+	public void exportRegion(@Parameter(hidden = true) @RequestParam Map<String, Object> region, HttpServletResponse response) {
+		List<RegionExcel> list = DB.pojo.selectWrapper(Region.class).auto(region).list(RegionExcel.class);
 		ExcelUtil.export(response, "行政区划数据" + DateUtil.DATETIME_MINI.formatNow(), "行政区划数据表", list, RegionExcel.class);
 	}
 

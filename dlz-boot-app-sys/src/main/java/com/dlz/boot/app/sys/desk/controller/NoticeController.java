@@ -12,7 +12,8 @@ import com.dlz.db.modal.dto.Page;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import springfox.documentation.annotations.ApiIgnore;
+import io.swagger.v3.oas.annotations.Hidden;
+import io.swagger.v3.oas.annotations.Parameter;
 
 import java.util.Map;
 
@@ -34,7 +35,7 @@ public class NoticeController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入notice")
 	public R<NoticeVO> detail(Notice notice) {
-		return R.data(NoticeWrapper.build().entityVO(DB.Pojo.selectById(Notice.class,notice.getId())));
+		return R.data(NoticeWrapper.build().entityVO(DB.pojo.selectById(Notice.class,notice.getId())));
 	}
 
 	/**
@@ -46,9 +47,9 @@ public class NoticeController extends BaseController {
 		@ApiImplicitParam(name = "title", value = "公告标题", paramType = "query", dataType = "string")
 	})
 	@ApiOperation(value = "分页", notes = "传入notice")
-	public R<Page<NoticeVO>> list(@ApiIgnore @RequestParam Map<String, Object> notice, Query query) {
+	public R<Page<NoticeVO>> list(@Parameter(hidden = true) @RequestParam Map<String, Object> notice, Query query) {
 		NoticeWrapper.build().noticeQuery(notice);
-		Page<Notice> pages = mkQuery(Notice.class,query,notice).queryBeanPage();
+		Page<Notice> pages = mkQuery(Notice.class,query,notice).page();
 		return R.data(NoticeWrapper.build().pageVO(pages));
 	}
 
@@ -61,8 +62,8 @@ public class NoticeController extends BaseController {
 		@ApiImplicitParam(name = "title", value = "公告标题", paramType = "query", dataType = "string")
 	})
 	@ApiOperation(value = "分页", notes = "传入notice")
-	public R<Page<NoticeVO>> page(@ApiIgnore Notice notice, Query query) {
-		return R.data(mkQuery(notice,query).queryPage(NoticeVO.class));
+	public R<Page<NoticeVO>> page(@Parameter(hidden = true) Notice notice, Query query) {
+		return R.data(mkQuery(notice,query).page(NoticeVO.class));
 	}
 
 	/**
@@ -71,7 +72,7 @@ public class NoticeController extends BaseController {
 	@PostMapping("/save")
 	@ApiOperation(value = "新增", notes = "传入notice")
 	public R save(@RequestBody Notice notice) {
-		return R.status(DB.Pojo.insertOrUpdate(notice)!=null);
+		return R.status(DB.pojo.save(notice)!=null);
 	}
 
 	/**
@@ -80,7 +81,7 @@ public class NoticeController extends BaseController {
 	@PostMapping("/update")
 	@ApiOperation(value = "修改", notes = "传入notice")
 	public R update(@RequestBody Notice notice) {
-		return R.status(DB.Pojo.updateById(notice)!=null);
+		return R.status(DB.pojo.updateById(notice)!=null);
 	}
 
 	/**
@@ -89,7 +90,7 @@ public class NoticeController extends BaseController {
 	@PostMapping("/submit")
 	@ApiOperation(value = "新增或修改", notes = "传入notice")
 	public R submit(@RequestBody Notice notice) {
-		return R.status(DB.Pojo.insertOrUpdate(notice)!=null);
+		return R.status(DB.pojo.save(notice)!=null);
 	}
 
 	/**
@@ -98,7 +99,7 @@ public class NoticeController extends BaseController {
 	@PostMapping("/remove")
 	@ApiOperation(value = "逻辑删除", notes = "传入notice")
 	public R remove(@ApiParam(value = "主键集合") @RequestParam String ids) {
-		return R.status(DB.Pojo.deleteByIds(Notice.class,ids)>0);
+		return R.status(DB.pojo.deleteByIds(Notice.class,ids)>0);
 	}
 
 }

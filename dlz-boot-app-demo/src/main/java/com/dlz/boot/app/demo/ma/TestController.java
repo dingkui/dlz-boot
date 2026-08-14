@@ -55,9 +55,9 @@ public class TestController extends BaseController {
         User user2 = new User();
         user2.setName("张三2");
         user2.setAge(25);
-        DB.Pojo.insert(user);
-        DB.Pojo.insert(user2);
-        final Page<User> userPage = DB.Pojo.selectW(User.class).page(1, 10).queryBeanPage();
+        DB.pojo.insert(user);
+        DB.pojo.insert(user2);
+        final Page<User> userPage = DB.pojo.selectWrapper(User.class).page(1, 10).queryBeanPage();
         return R.data(userPage);
     }
 

@@ -6,9 +6,9 @@
     <parent>
         <groupId>top.dlzio</groupId>
         <artifactId>dlz-boot</artifactId>
-        <version>6.6.7</version>
+        <version>7.0.0</version>
     </parent>
-    <version>6.6.7</version>
+    <version>7.0.0</version>
     <artifactId>dlz-boot-app-develop</artifactId>
     <packaging>jar</packaging>
     <dependencies>
@@ -29,12 +29,6 @@
             <artifactId>mybatis-plus-extension</artifactId>
         </dependency>
 
-        <dependency>
-            <groupId>io.springfox</groupId>
-            <artifactId>springfox-core</artifactId>
-            <version>${springfox-core.version}</version>
-            <scope>provided</scope>
-        </dependency>
 <!--        <dependency>-->
 <!--            <groupId>org.springframework.boot</groupId>-->
 <!--            <artifactId>spring-boot-starter-freemarker</artifactId>-->
@@ -42,7 +36,7 @@
         <!--Dynamic-->
         <dependency>
             <groupId>com.baomidou</groupId>
-            <artifactId>dynamic-datasource-spring-boot-starter</artifactId>
+            <artifactId>dynamic-datasource-spring-boot3-starter</artifactId>
         </dependency>
         <dependency>
             <groupId>org.apache.velocity</groupId>

@@ -2,7 +2,7 @@ package com.dlz.boot.base.auth.util;
 
 import com.dlz.boot.base.auth.model.TokenUser;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * Auth工具类

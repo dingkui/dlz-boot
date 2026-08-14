@@ -1,6 +1,6 @@
 package com.dlz.boot.app.sys.auth.provider;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * 授权认证统一接口.

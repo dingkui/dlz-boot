@@ -22,6 +22,6 @@ public class RegionCache {
      * @return Param
      */
     public static Region getByCode(String code) {
-        return SysCacheEnums.REGION.get("byId:"+code, () -> DB.Pojo.selectById(Region.class,code));
+        return SysCacheEnums.REGION.get("byId:"+code, () -> DB.pojo.selectById(Region.class,code));
     }
 }

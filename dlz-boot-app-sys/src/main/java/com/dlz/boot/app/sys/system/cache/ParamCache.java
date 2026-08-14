@@ -21,7 +21,7 @@ public class ParamCache {
      * @return Param
      */
     public static Param getById(Long id) {
-        return SysCacheEnums.PARAM.get("byId:" + id, () -> DB.Pojo.selectById(Param.class,id));
+        return SysCacheEnums.PARAM.get("byId:" + id, () -> DB.pojo.selectById(Param.class,id));
     }
 
     /**
@@ -32,7 +32,7 @@ public class ParamCache {
      */
     public static String getStr(String paramKey, String defaultValue) {
         return SysCacheEnums.PARAM.get("val:" + paramKey, () -> {
-            Param param = DB.Pojo.selectW(Param.class).eq(Param::getParamKey, paramKey).queryBean();
+            Param param = DB.pojo.selectWrapper(Param.class).eq(Param::getParamKey, paramKey).queryBean();
             if (ValUtil.isEmpty(param)|| ValUtil.isEmpty(param.getParamValue())) {
                 return defaultValue;
             }

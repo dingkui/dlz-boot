@@ -48,11 +48,11 @@ public class UserServiceImpl implements IUserService {
         if (StringUtils.isNotEmpty(user.getPassword())) {
             user.setPassword(DigestUtil.encrypt(user.getPassword()));
         }
-        long userCount = DB.Pojo.selectW(User.class).eq(User::getAccount, user.getAccount()).count();
+        long userCount = DB.pojo.selectWrapper(User.class).eq(User::getAccount, user.getAccount()).count();
         if (userCount > 0 && StringUtils.isEmpty(user.getId())) {
             throw new ValidateException(StringUtils.formatMsg("当前用户 [{}] 已存在!", user.getAccount()));
         }
-        DB.Pojo.insert(user);
+        DB.pojo.insert(user);
         return submitUserDept(user);
     }
 
@@ -74,7 +74,7 @@ public class UserServiceImpl implements IUserService {
         } else {
             user.setPassword(null);
         }
-        DB.Pojo.updateById(user);
+        DB.pojo.updateById(user);
         return true;
     }
 
@@ -85,15 +85,15 @@ public class UserServiceImpl implements IUserService {
             userDept.setDeptId(Long.valueOf(deptId));
             return userDept;
         }).collect(Collectors.toList());
-        DB.Pojo.deleteW(UserDept.class).eq(UserDept::getUserId, user.getId()).execute();
-        DB.Batch.pojoInsert(uerDeptList);
+        DB.pojo.delete(UserDept.class).eq(UserDept::getUserId, user.getId()).execute();
+        DB.batch.insert(uerDeptList);
         return true;
     }
 
 
     @Override
     public Page<UserVO> selectUserSearch(UserVO user, Query query) {
-        final PojoQuery<User> queryWrapper = DB.Pojo.selectW(User.class).page(query.toPage());
+        final PojoQuery<User> queryWrapper = DB.pojo.selectWrapper(User.class).page(query.toPage());
         if (StringUtil.isNotBlank(user.getName())) {
             queryWrapper.like(User::getName, user.getName());
         }
@@ -109,14 +109,14 @@ public class UserServiceImpl implements IUserService {
                 queryWrapper.in(User::getPostId, Func.toStrList(postIds));
             }
         }
-        Page<User> pages = queryWrapper.queryPage(User.class);
+        Page<User> pages = queryWrapper.page(User.class);
         return UserWrapper.build().toVo(pages);
     }
 
 
     @Override
     public boolean grant(String userIds, String roleIds) {
-        return DB.Pojo.updateW(User.class)
+        return DB.pojo.updateWrapper(User.class)
                 .set(User::getRoleId, roleIds)
                 .in(User::getId, userIds).execute() > 0;
     }
@@ -128,7 +128,7 @@ public class UserServiceImpl implements IUserService {
         if (len > 0) {
             nPass += getRandom(len);
         }
-        DB.Pojo.updateW(User.class)
+        DB.pojo.updateWrapper(User.class)
                 .set(User::getPassword, DigestUtil.encrypt(nPass))
                 .set(User::getUpdateTime, DateUtil.now())
                 .in(User::getId, userIds).execute();
@@ -158,7 +158,7 @@ public class UserServiceImpl implements IUserService {
             throw new ValidateException("原密码不正确!");
         }
 
-        return DB.Pojo.updateW(User.class).set(User::getPassword, DigestUtil.hex(newPassword)).eq(User::getId, userId).execute() > 0;
+        return DB.pojo.updateWrapper(User.class).set(User::getPassword, DigestUtil.hex(newPassword)).eq(User::getId, userId).execute() > 0;
     }
 
     @Override
@@ -166,7 +166,7 @@ public class UserServiceImpl implements IUserService {
         if (Func.contains(Func.toLongArray(userIds), AuthUtil.getUserId())) {
             throw new ValidateException("不能删除本账号!");
         }
-        return DB.Pojo.updateW(User.class).set(User::getDeleted, 1).in(User::getId, Func.toLongList(userIds)).execute() > 0;
+        return DB.pojo.updateWrapper(User.class).set(User::getDeleted, 1).in(User::getId, Func.toLongList(userIds)).execute() > 0;
     }
 
     @Override
@@ -191,14 +191,14 @@ public class UserServiceImpl implements IUserService {
                     this.updateUser(user);
                     if (!user.getDeptId().equals(oldUser.getDeptId())) {
 
-                        DB.Pojo.deleteW(UserDept.class).eq(UserDept::getUserId, user.getId()).execute();
+                        DB.pojo.delete(UserDept.class).eq(UserDept::getUserId, user.getId()).execute();
                         final List<UserDept> collect = Func.toLongList(user.getDeptId()).stream().map(deptId -> {
                             UserDept userDept = new UserDept();
                             userDept.setUserId(user.getId());
                             userDept.setDeptId(deptId);
                             return userDept;
                         }).collect(Collectors.toList());
-                        DB.Batch.pojoInsert(collect);
+                        DB.batch.insert(collect);
                     }
                     return;
                 }
@@ -209,7 +209,7 @@ public class UserServiceImpl implements IUserService {
                 userDept.setDeptId(deptId);
                 return userDept;
             }).collect(Collectors.toList());
-            DB.Batch.pojoInsert(collect);
+            DB.batch.insert(collect);
             // 获取默认密码配置
             String initPassword = ParamCache.getStr(ParamCache.DEFAULT_PARAM_PASSWORD, "123456");
             user.setPassword(initPassword);
@@ -220,7 +220,7 @@ public class UserServiceImpl implements IUserService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public boolean registerGuest(User user, Long oauthId) {
-        UserOauth userOauth = DB.Pojo.selectById(UserOauth.class, oauthId);
+        UserOauth userOauth = DB.pojo.selectById(UserOauth.class, oauthId);
         if (userOauth == null || userOauth.getId() == null) {
             throw new ValidateException("第三方登陆信息错误!");
         }
@@ -231,7 +231,7 @@ public class UserServiceImpl implements IUserService {
         user.setPostId(Str.MINUS_ONE);
         boolean userTemp = this.submit(user);
         userOauth.setUserId(user.getId());
-        DB.Pojo.updateById(userOauth);
+        DB.pojo.updateById(userOauth);
         return userTemp;
     }
 
@@ -271,7 +271,7 @@ public class UserServiceImpl implements IUserService {
 
     @Override
     public UserVO platformDetail(User user) {
-        User detail = DB.Pojo.selectW(User.class).eq(User::getId, user.getId()).queryBean();
+        User detail = DB.pojo.selectById(User.class, user.getId());
         UserVO userVO = UserWrapper.build().entityVO(detail);
         UserEnum userEnum = UserEnum.valOf(userVO.getUserType());
         if (userEnum == UserEnum.WEB) {
@@ -295,7 +295,7 @@ public class UserServiceImpl implements IUserService {
 
     @Override
     public User getById(Long userId) {
-        return DB.Pojo.selectW(User.class).eq("id", userId).queryBean();
+        return DB.pojo.selectById(User.class, userId);
     }
 
 }

@@ -24,7 +24,7 @@ public class RegexUtil {
 	/**
 	 * 邮箱
 	 */
-	public static final String EMAIL = "^\\w+([-+.]*\\w+)*@([\\da-z](-[\\da-z])?)+(\\.{1,2}[a-z]+)+$";
+	public static final String email = "^\\w+([-+.]*\\w+)*@([\\da-z](-[\\da-z])?)+(\\.{1,2}[a-z]+)+$";
 
 	/**
 	 * 手机号
@@ -34,7 +34,7 @@ public class RegexUtil {
 	/**
 	 * 手机号或者邮箱
 	 */
-	public static final String EMAIL_OR_PHONE = EMAIL + "|" + PHONE;
+	public static final String EMAIL_OR_PHONE = email + "|" + PHONE;
 
 	/**
 	 * URL路径

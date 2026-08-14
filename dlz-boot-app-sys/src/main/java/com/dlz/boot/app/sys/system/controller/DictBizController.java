@@ -21,9 +21,10 @@ import com.dlz.kit.util.tree.TreeUtil;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import springfox.documentation.annotations.ApiIgnore;
+import io.swagger.v3.oas.annotations.Hidden;
+import io.swagger.v3.oas.annotations.Parameter;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -48,7 +49,7 @@ public class DictBizController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入dict")
 	public R<DictBizVO> detail(DictBiz dict) {
-		DictBiz detail = DB.Pojo.selectW(DictBiz.class).eq(DictBiz::getId, dict.getId()).queryBean();
+		DictBiz detail = DB.pojo.selectWrapper(DictBiz.class).eq(DictBiz::getId, dict.getId()).queryBean();
 		return R.data(DictBizWrapper.build().entityVO(detail));
 	}
 
@@ -61,8 +62,8 @@ public class DictBizController extends BaseController {
 			@ApiImplicitParam(name = "dictValue", value = "字典名称", paramType = "query", dataType = "string")
 	})
 	@ApiOperation(value = "列表", notes = "传入dict")
-	public R<List<DictBizVO>> list(@ApiIgnore @RequestParam Map<String, Object> dict) {
-		List<DictBiz> list = DB.Pojo.selectW(DictBiz.class).auto(dict).orderByAsc(DictBiz::getSort).queryBeanList();
+	public R<List<DictBizVO>> list(@Parameter(hidden = true) @RequestParam Map<String, Object> dict) {
+		List<DictBiz> list = DB.pojo.selectWrapper(DictBiz.class).auto(dict).orderByAsc(DictBiz::getSort).list();
 		return R.data(DictBizWrapper.build().listNodeVO(list));
 	}
 
@@ -75,8 +76,8 @@ public class DictBizController extends BaseController {
 			@ApiImplicitParam(name = "dictValue", value = "字典名称", paramType = "query", dataType = "string")
 	})
 	@ApiOperation(value = "列表", notes = "传入dict")
-	public R<Page<DictBizVO>> parentList(@ApiIgnore @RequestParam Map<String, Object> dict, Query query) {
-		return R.data(DB.Pojo.selectW(DictBiz.class)
+	public R<Page<DictBizVO>> parentList(@Parameter(hidden = true) @RequestParam Map<String, Object> dict, Query query) {
+		return R.data(DB.pojo.selectWrapper(DictBiz.class)
 				.eq(DictBiz::getParentId, Const.DlzConstant.TOP_PARENT_ID)
 				.auto(dict)
 				.page(query.toPage())
@@ -95,17 +96,17 @@ public class DictBizController extends BaseController {
 			@ApiImplicitParam(name = "parentId", value = "字典名称", paramType = "query", dataType = "string")
 	})
 	@ApiOperation(value = "列表", notes = "传入dict")
-	public R<List<DictBizVO>> childList(@ApiIgnore @RequestParam Map<String, Object> dict, @RequestParam(required = false, defaultValue = "-1") Long parentId) {
+	public R<List<DictBizVO>> childList(@Parameter(hidden = true) @RequestParam Map<String, Object> dict, @RequestParam(required = false, defaultValue = "-1") Long parentId) {
 		if (parentId < 0) {
 			return R.data(new ArrayList<>());
 		}
 		dict.remove("parentId");
 		final DictBiz byId = DictBizCache.getById(parentId);
-		List<DictBiz> list = DB.Pojo.selectW(DictBiz.class)
+		List<DictBiz> list = DB.pojo.selectWrapper(DictBiz.class)
 				.eq(DictBiz::getCode, byId.getCode())
 				.ne(DictBiz::getId, parentId)
 				.orderByAsc(DictBiz::getSort)
-				.queryBeanList();
+				.list();
 		return R.data(DictBizWrapper.build().listNodeVO(list));
 	}
 

@@ -19,7 +19,7 @@ import io.swagger.annotations.ApiParam;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Date;
 
 /**
@@ -42,7 +42,7 @@ public class TopMenuController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入topMenu")
 	public R<TopMenu> detail(TopMenu topMenu) {
-		return R.data(DB.Pojo.selectById(TopMenu.class,topMenu.getId()));
+		return R.data(DB.pojo.selectById(TopMenu.class,topMenu.getId()));
 	}
 
 	/**
@@ -51,7 +51,7 @@ public class TopMenuController extends BaseController {
 	@GetMapping("/list")
 	@ApiOperation(value = "分页", notes = "传入topMenu")
 	public R<Page<TopMenu>> list(TopMenu topMenu, Query query) {
-		return R.data(mkQuery(topMenu,query).queryBeanPage());
+		return R.data(mkQuery(topMenu,query).page());
 	}
 
 	/**
@@ -60,7 +60,7 @@ public class TopMenuController extends BaseController {
 	@PostMapping("/save")
 	@ApiOperation(value = "新增", notes = "传入topMenu")
 	public R save(@Valid @RequestBody TopMenu topMenu) {
-		return R.status(DB.Pojo.insertOrUpdate(topMenu)!=null);
+		return R.status(DB.pojo.save(topMenu)!=null);
 	}
 
 	/**
@@ -69,7 +69,7 @@ public class TopMenuController extends BaseController {
 	@PostMapping("/update")
 	@ApiOperation(value = "修改", notes = "传入topMenu")
 	public R update(@Valid @RequestBody TopMenu topMenu) {
-		return R.status(DB.Pojo.updateById(topMenu)!=null);
+		return R.status(DB.pojo.updateById(topMenu)!=null);
 	}
 
 	/**
@@ -80,7 +80,7 @@ public class TopMenuController extends BaseController {
 	public R submit(@Valid @RequestBody TopMenu topMenu) {
 		topMenu.setCreateTime(new Date());
 		topMenu.setDeleted(0);
-		return R.status(DB.Pojo.insertOrUpdate(topMenu)!=null);
+		return R.status(DB.pojo.save(topMenu)!=null);
 	}
 
 
@@ -90,8 +90,8 @@ public class TopMenuController extends BaseController {
 	@PostMapping("/remove")
 	@ApiOperation(value = "逻辑删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
-		DB.Pojo.deleteW(TopMenuSetting.class).in(TopMenuSetting::getMenuId,ids).execute();
-		return R.status(DB.Pojo.deleteByIds(TopMenu.class,ids)>0);
+		DB.pojo.delete(TopMenuSetting.class).in(TopMenuSetting::getMenuId,ids).execute();
+		return R.status(DB.pojo.deleteByIds(TopMenu.class,ids)>0);
 	}
 
 	/**

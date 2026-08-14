@@ -12,7 +12,7 @@ import com.dlz.kit.util.DateUtil;
 import com.dlz.kit.util.StringUtils;
 import com.dlz.kit.util.ValUtil;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;

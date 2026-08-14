@@ -6,10 +6,10 @@
     <parent>
         <groupId>top.dlzio</groupId>
         <artifactId>dlz-boot</artifactId>
-        <version>6.6.7</version>
+        <version>7.0.0</version>
     </parent>
     <artifactId>dlz-boot-base</artifactId>
-    <version>6.6.7</version><!--RootVer-->
+    <version>7.0.0</version><!--RootVer-->
     <packaging>jar</packaging>
     <dependencies>
         <!--dlz-db-spring-->
@@ -65,11 +65,11 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        <!-- spring-boot2+undertow 必须添加此依赖 -->
+        <!-- jakarta.annotation（SB3 替代原 javax.annotation-api） -->
         <dependency>
-            <groupId>javax.annotation</groupId>
-            <artifactId>javax.annotation-api</artifactId>
-            <version>${javax-annotation-api.version}</version>
+            <groupId>jakarta.annotation</groupId>
+            <artifactId>jakarta.annotation-api</artifactId>
+            <version>${jakarta-annotation-api.version}</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -119,10 +119,16 @@
             <groupId>commons-lang</groupId>
             <artifactId>commons-lang</artifactId>
         </dependency>
+        <!-- OpenAPI 3 annotations（jakarta，替代原 io.swagger swagger-annotations） -->
+        <dependency>
+            <groupId>io.swagger.core.v3</groupId>
+            <artifactId>swagger-annotations-jakarta</artifactId>
+            <version>${swagger-annotations-jakarta.version}</version>
+        </dependency>
+        <!-- 兼容旧 swagger 1.x 注解（@Api/@ApiModel），纯注解 jar 无 servlet 依赖 -->
         <dependency>
             <groupId>io.swagger</groupId>
             <artifactId>swagger-annotations</artifactId>
-            <version>${swagger.version}</version>
         </dependency>
 
         <!-- easyExcel -->
@@ -155,4 +161,25 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                    <encoding>UTF-8</encoding>
+                    <compilerArgs>
+                        <arg>-parameters</arg>
+                    </compilerArgs>
+                    <!-- TODO: dlz-db 8.0.0 API 变更，BaseController/BaseDb 需适配后取消排除 -->
+                    <excludes>
+                        <exclude>**/api/BaseController.java</exclude>
+                        <exclude>**/api/BaseDb.java</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

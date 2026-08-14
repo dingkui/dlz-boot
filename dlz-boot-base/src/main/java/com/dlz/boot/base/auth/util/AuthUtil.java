@@ -7,7 +7,7 @@ import com.dlz.boot.base.auth.model.TokenUser;
 import com.dlz.boot.base.util.net.WebUtil;
 import com.dlz.kit.consts.Str;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 
 /**

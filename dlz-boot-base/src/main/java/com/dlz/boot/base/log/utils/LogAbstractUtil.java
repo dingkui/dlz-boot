@@ -9,7 +9,7 @@ import com.dlz.kit.consts.Str;
 import com.dlz.kit.util.DateUtil;
 import com.dlz.spring.config.BootConfig;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * Log 相关工具

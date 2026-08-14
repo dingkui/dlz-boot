@@ -33,7 +33,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.Date;
 
 /**
@@ -59,7 +59,7 @@ public class AuthController {
 		if (StringUtils.isNotEmpty(user)){
 			Date date = new Date();
 			Long userId = user.getUserId();
-			final int execute = DB.Pojo.updateW(LoginLog.class)
+			final int execute = DB.pojo.updateWrapper(LoginLog.class)
 					.set(LoginLog::getOnline, online)
 					.set(LoginLog::getLastLoginTime, date)
 					.eq(LoginLog::getUserId, userId)
@@ -72,7 +72,7 @@ public class AuthController {
 			loginLog.setUserName(user.getAccount());
 			loginLog.setLastLoginTime(date);
 			loginLog.setOnline(online);
-			DB.Pojo.insert(loginLog);
+			DB.pojo.insert(loginLog);
 			bool = true;
 		}
 		return  R.status(bool);
@@ -87,14 +87,14 @@ public class AuthController {
 	})
 	@ApiOperation(value = "登录用户信息-分页", notes = "传入proFw")
 	public R<Page<ResultMap>> loginLogList(String id, String userId, String userName, String online, Query query) {
-		DB.Sql.execute("key.sys.loginLog.off",new JSONMap());
-		SqlQuery pm = DB.Sql.select("key.sys.loginLog.list");
+		DB.sql.execute("key.sys.loginLog.off",new JSONMap());
+		SqlQuery pm = DB.sql.selectWrapper("key.sys.loginLog.list");
 		pm.addPara("id", id);
 		pm.addPara("userId", userId);
 		pm.addPara("userName", userName);
 		pm.addPara("online", online);
 		pm.page(query.toPage());
-		return R.data(pm.queryPage());
+		return R.data(pm.page());
 	}
 
 	@ApiLog("登录用户验证")

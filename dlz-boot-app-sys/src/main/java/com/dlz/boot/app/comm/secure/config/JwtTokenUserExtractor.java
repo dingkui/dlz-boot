@@ -5,7 +5,7 @@ import com.dlz.boot.base.auth.model.TokenUser;
 import com.dlz.boot.base.auth.util.ITokenUserExtractor;
 import com.dlz.boot.base.util.net.WebUtil;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * JWT Token用户信息提取器

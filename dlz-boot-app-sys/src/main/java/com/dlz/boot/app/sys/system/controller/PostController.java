@@ -17,7 +17,7 @@ import io.swagger.annotations.ApiParam;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 /**
@@ -38,7 +38,7 @@ public class PostController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入post")
 	public R<PostVO> detail(Post post) {
-		return R.data(PostWrapper.build().entityVO(DB.Pojo.selectById(Post.class,post.getId())));
+		return R.data(PostWrapper.build().entityVO(DB.pojo.selectById(Post.class,post.getId())));
 	}
 
 	/**
@@ -47,7 +47,7 @@ public class PostController extends BaseController {
 	@GetMapping("/list")
 	@ApiOperation(value = "分页", notes = "传入post")
 	public R<Page<PostVO>> list(Post post, Query query) {
-		return R.data(PostWrapper.build().pageVO(mkQuery(post, query).queryBeanPage()));
+		return R.data(PostWrapper.build().pageVO(mkQuery(post, query).page()));
 	}
 
 
@@ -57,7 +57,7 @@ public class PostController extends BaseController {
 	@GetMapping("/page")
 	@ApiOperation(value = "分页", notes = "传入post")
 	public R<Page<Post>> page(PostVO post, Query query) {
-		return R.data(mkQuery(Post.class, query,null).queryBeanPage());
+		return R.data(mkQuery(Post.class, query,null).page());
 	}
 
 	/**
@@ -67,7 +67,7 @@ public class PostController extends BaseController {
 	@ApiOperation(value = "新增", notes = "传入post")
 	public R save(@Valid @RequestBody Post post) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.insert(post)!=null);
+		return R.status(DB.pojo.insert(post)!=null);
 	}
 
 	/**
@@ -77,7 +77,7 @@ public class PostController extends BaseController {
 	@ApiOperation(value = "修改", notes = "传入post")
 	public R update(@Valid @RequestBody Post post) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.updateById(post)!=null);
+		return R.status(DB.pojo.updateById(post)!=null);
 	}
 
 	/**
@@ -87,7 +87,7 @@ public class PostController extends BaseController {
 	@ApiOperation(value = "新增或修改", notes = "传入post")
 	public R submit(@Valid @RequestBody Post post) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.insertOrUpdate(post)!=null);
+		return R.status(DB.pojo.save(post)!=null);
 	}
 
 
@@ -98,7 +98,7 @@ public class PostController extends BaseController {
 	@ApiOperation(value = "逻辑删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.deleteByIds(Param.class,ids)>0);
+		return R.status(DB.pojo.deleteByIds(Param.class,ids)>0);
 	}
 
 	/**
@@ -107,7 +107,7 @@ public class PostController extends BaseController {
 	@GetMapping("/select")
 	@ApiOperation(value = "下拉数据源", notes = "传入post")
 	public R<List<Post>> select() {
-		List<Post> list = DB.Pojo.selectW(Post.class).setAllowFullQuery(true).queryBeanList();
+		List<Post> list = DB.pojo.selectWrapper(Post.class).setAllowFullQuery(true).list();
 		return R.data(list);
 	}
 

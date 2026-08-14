@@ -23,9 +23,10 @@ import com.dlz.kit.util.tree.TreeComm;
 import io.swagger.annotations.*;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-import springfox.documentation.annotations.ApiIgnore;
+import io.swagger.v3.oas.annotations.Hidden;
+import io.swagger.v3.oas.annotations.Parameter;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
 
@@ -50,7 +51,7 @@ public class MenuController extends BaseController {
 	@PreAuth(AuthFun.IS_ADMINISTRATOR)
 	@ApiOperation(value = "详情", notes = "传入menu")
 	public R<MenuVO> detail(Menu menu) {
-		Menu detail = DB.Pojo.selectW(menu).queryBean();
+		Menu detail = DB.pojo.selectWrapper((Class<Menu>)menu.getClass()).auto(menu).queryBean();
 		return R.data(MenuWrapper.build().entityVO(detail));
 	}
 
@@ -64,8 +65,8 @@ public class MenuController extends BaseController {
 	})
 	@PreAuth(AuthFun.IS_ADMINISTRATOR)
 	@ApiOperation(value = "列表", notes = "传入menu")
-	public R<List<MenuVO>> list(@ApiIgnore @RequestParam Map<String, Object> menu) {
-		List<Menu> list = DB.Pojo.selectW(Menu.class).auto(menu).orderByAsc(Menu::getSort).queryBeanList();
+	public R<List<MenuVO>> list(@Parameter(hidden = true) @RequestParam Map<String, Object> menu) {
+		List<Menu> list = DB.pojo.selectWrapper(Menu.class).auto(menu).orderByAsc(Menu::getSort).list();
 		return R.data(MenuWrapper.build().listNodeVO(list));
 	}
 
@@ -79,7 +80,7 @@ public class MenuController extends BaseController {
 	})
 	@PreAuth(AuthFun.IS_ADMINISTRATOR)
 	@ApiOperation(value = "懒加载列表", notes = "传入menu")
-	public R<List<MenuVO>> lazyList(Long parentId, @ApiIgnore @RequestParam Map<String, Object> menu) {
+	public R<List<MenuVO>> lazyList(Long parentId, @Parameter(hidden = true) @RequestParam Map<String, Object> menu) {
 		List<MenuVO> list = menuService.lazyList(parentId, menu);
 		return R.data(MenuWrapper.build().listNodeLazyVO(list));
 	}
@@ -94,8 +95,8 @@ public class MenuController extends BaseController {
 	})
 	@PreAuth(AuthFun.IS_ADMINISTRATOR)
 	@ApiOperation(value = "菜单列表", notes = "传入menu")
-	public R<List<MenuVO>> menuList(@ApiIgnore @RequestParam Map<String, Object> menu) {
-		List<Menu> list = DB.Pojo.selectW(Menu.class).auto(menu).eq(Menu::getCategory, 1).orderByAsc(Menu::getSort).queryBeanList();
+	public R<List<MenuVO>> menuList(@Parameter(hidden = true) @RequestParam Map<String, Object> menu) {
+		List<Menu> list = DB.pojo.selectWrapper(Menu.class).auto(menu).eq(Menu::getCategory, 1).orderByAsc(Menu::getSort).list();
 		return R.data(MenuWrapper.build().listNodeVO(list));
 	}
 
@@ -109,7 +110,7 @@ public class MenuController extends BaseController {
 	})
 	@PreAuth(AuthFun.IS_ADMINISTRATOR)
 	@ApiOperation(value = "懒加载菜单列表", notes = "传入menu")
-	public R<List<MenuVO>> lazyMenuList(Long parentId, @ApiIgnore @RequestParam Map<String, Object> menu) {
+	public R<List<MenuVO>> lazyMenuList(Long parentId, @Parameter(hidden = true) @RequestParam Map<String, Object> menu) {
 		List<MenuVO> list = menuService.lazyMenuList(parentId, menu);
 		return R.data(MenuWrapper.build().listNodeLazyVO(list));
 	}
@@ -242,7 +243,7 @@ public class MenuController extends BaseController {
 		if (StringUtils.isEmpty(user)) {
 			return null;
 		}
-		List<TopMenu> list = DB.Pojo.selectW(TopMenu.class).setAllowFullQuery(true).orderByAsc(TopMenu::getSort).queryBeanList();
+		List<TopMenu> list = DB.pojo.selectWrapper(TopMenu.class).setAllowFullQuery(true).orderByAsc(TopMenu::getSort).list();
 		return R.data(list);
 	}
 

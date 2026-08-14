@@ -16,7 +16,7 @@ import io.swagger.annotations.ApiParam;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 
 /**
  * 数据权限控制器
@@ -36,7 +36,7 @@ public class DataScopeController extends BaseController {
 	@GetMapping("/detail")
 	@ApiOperation(value = "详情", notes = "传入dataScope")
 	public R<DataScope> detail(DataScope dataScope) {
-		DataScope detail = DB.Pojo.selectW(dataScope).queryBean();
+		DataScope detail = DB.pojo.selectWrapper((Class<DataScope>) dataScope.getClass()).auto(dataScope).queryBean();
 		return R.data(detail);
 	}
 
@@ -57,7 +57,7 @@ public class DataScopeController extends BaseController {
 	@ApiOperation(value = "新增", notes = "传入dataScope")
 	public R save(@Valid @RequestBody DataScope dataScope) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.insertOrUpdate(dataScope)!=null);
+		return R.status(DB.pojo.save(dataScope)!=null);
 	}
 
 	/**
@@ -67,7 +67,7 @@ public class DataScopeController extends BaseController {
 	@ApiOperation(value = "修改", notes = "传入dataScope")
 	public R update(@Valid @RequestBody DataScope dataScope) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.updateById(dataScope)!=null);
+		return R.status(DB.pojo.updateById(dataScope)>0);
 	}
 
 	/**
@@ -77,7 +77,7 @@ public class DataScopeController extends BaseController {
 	@ApiOperation(value = "新增或修改", notes = "传入dataScope")
 	public R submit(@Valid @RequestBody DataScope dataScope) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.insertOrUpdate(dataScope)!=null);
+		return R.status(DB.pojo.save(dataScope)!=null);
 	}
 
 
@@ -88,7 +88,7 @@ public class DataScopeController extends BaseController {
 	@ApiOperation(value = "逻辑删除", notes = "传入ids")
 	public R remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
 		CacheHolder.clearAll();
-		return R.status(DB.Pojo.deleteByIds(DataScope.class,ids)>0);
+		return R.status(DB.pojo.deleteByIds(DataScope.class,ids)>0);
 	}
 
 }

@@ -31,10 +31,11 @@ import io.swagger.annotations.ApiParam;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import springfox.documentation.annotations.ApiIgnore;
+import io.swagger.v3.oas.annotations.Hidden;
+import io.swagger.v3.oas.annotations.Parameter;
 
-import javax.servlet.http.HttpServletResponse;
-import javax.validation.Valid;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -44,7 +45,7 @@ import java.util.Map;
  *
  * @author dk
  */
-@ApiIgnore
+@Hidden
 @RestController
 @RequestMapping(Const.AppName.USER_NAME)
 @AllArgsConstructor
@@ -59,7 +60,7 @@ public class UserController extends BaseController {
 	@GetMapping("/detail")
 	@PreAuth(AuthFun.IS_SYS_ADMIN)
 	public R<UserVO> detail(User user) {
-		User detail = DB.Pojo.selectW(User.class).eq("id", user.getId()).queryBean();
+		User detail = DB.pojo.selectById(User.class, user.getId());
 		return R.data(UserWrapper.build().entityVO(detail));
 	}
 
@@ -70,7 +71,7 @@ public class UserController extends BaseController {
 	@GetMapping("/info")
 	public R<UserVO> info() {
         TokenUser user= AuthUtil.getUser();
-		User detail = DB.Pojo.selectW(User.class).eq("id", user.getUserId()).queryBean();
+		User detail = DB.pojo.selectById(User.class, user.getUserId());
 		return R.data(UserWrapper.build().entityVO(detail));
 	}
 
@@ -84,7 +85,7 @@ public class UserController extends BaseController {
 	})
 	@ApiOperation(value = "列表", notes = "传入account和realName")
 	@PreAuth(AuthFun.IS_SYS_ADMIN)
-	public R<Page<UserVO>> list(@ApiIgnore @RequestParam Map<String, Object> user, Query query) {
+	public R<Page<UserVO>> list(@Parameter(hidden = true) @RequestParam Map<String, Object> user, Query query) {
 		Page<User> pages = queryPage(User.class,query,user);
 		return R.data(UserWrapper.build().toVo(pages));
 	}
@@ -99,7 +100,7 @@ public class UserController extends BaseController {
 	})
 	@ApiOperation(value = "列表", notes = "传入account和realName")
 	@PreAuth(AuthFun.IS_SYS_ADMIN)
-	public R<Page<UserVO>> page(@ApiIgnore User user, Query query, Long deptId) {
+	public R<Page<UserVO>> page(@Parameter(hidden = true) User user, Query query, Long deptId) {
 		user.setDeptId(null);
 		final PojoQuery<User> userPojoQuery = mkQuery(user, query)
 				.setAllowFullQuery(true);
@@ -114,7 +115,7 @@ public class UserController extends BaseController {
 			String sql = "id in (SELECT user_id FROM sys_user_dept sd,sys_dept d WHERE sd.dept_id=d.id and (d.id=#{deptId} or d.ancestors like concat(concat('%,',#{deptId}),'%')))";
 			userPojoQuery.sql(sql, new JSONMap("deptId",deptId));
 		}
-		return R.data(UserWrapper.build().pageVO(userPojoQuery.queryBeanPage()));
+		return R.data(UserWrapper.build().pageVO(userPojoQuery.page()));
 	}
 
 	/**
@@ -206,7 +207,7 @@ public class UserController extends BaseController {
 	@GetMapping("/user-list")
 	@ApiOperation(value = "用户列表", notes = "传入user")
 	public R<List<User>> userList(User user) {
-		List<User> list = DB.Pojo.selectW(user).queryBeanList();
+		List<User> list = DB.pojo.selectWrapper(user).list();
 		return R.data(list);
 	}
 
@@ -227,9 +228,9 @@ public class UserController extends BaseController {
 	 */
 	@GetMapping("export-user")
 	@ApiOperation(value = "导出用户", notes = "传入user")
-	public void exportUser(@ApiIgnore @RequestParam Map<String, Object> user, HttpServletResponse response) {
-		final PojoQuery<User> eq = DB.Pojo.selectW(User.class).auto(user).eq(User::getDeleted, Const.DlzConstant.DB_NOT_DELETED);
-		List<UserExcel> list = eq.queryList(UserExcel.class);
+	public void exportUser(@Parameter(hidden = true) @RequestParam Map<String, Object> user, HttpServletResponse response) {
+		final PojoQuery<User> eq = DB.pojo.selectWrapper(User.class).auto(user).eq(User::getDeleted, Const.DlzConstant.DB_NOT_DELETED);
+		List<UserExcel> list = eq.list(UserExcel.class);
 		ExcelUtil.export(response, "用户数据" + DateUtil.DATE_MINI.formatNow(), "用户数据表", list, UserExcel.class);
 	}
 
@@ -285,7 +286,7 @@ public class UserController extends BaseController {
 	})
 	@ApiOperation(value = "用户列表查询", notes = "用户列表查询")
 	@GetMapping("/search/user")
-	public R<Page<UserVO>> userSearch(@ApiIgnore UserVO user, @ApiIgnore Query query) {
+	public R<Page<UserVO>> userSearch(@Parameter(hidden = true) UserVO user, @Parameter(hidden = true) Query query) {
 		return R.data(userService.selectUserSearch(user, query));
 	}
 
@@ -296,7 +297,7 @@ public class UserController extends BaseController {
 	@ApiOperation(value = "账号解锁", notes = "传入id")
 	@PreAuth(AuthFun.IS_SYS_ADMIN)
 	public R unlock(String userIds) {
-		List<User> userList = DB.Pojo.selectW(User.class).in(User::getId, userIds).queryBeanList();
+		List<User> userList = DB.pojo.selectByIds(User.class, userIds);
 		userList.forEach(user -> CacheUtil.evict(CacheNames.USER_FAIL_KEY, user.getAccount()));
 		SysCacheEnums.USER.clear();
 		return R.success("操作成功");

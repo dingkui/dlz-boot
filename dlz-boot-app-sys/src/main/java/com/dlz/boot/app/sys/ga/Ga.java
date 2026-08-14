@@ -15,9 +15,9 @@ import com.dlz.kit.util.web.HttpRequestParam;
 import com.dlz.kit.util.web.HttpUtil;
 import lombok.extern.slf4j.Slf4j;
 
-import javax.servlet.ServletResponse;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.Date;
 import java.util.Locale;

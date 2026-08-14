@@ -7,7 +7,7 @@ import com.dlz.boot.base.log.utils.LogAbstractUtil;
 import com.dlz.boot.base.util.net.WebUtil;
 import com.dlz.spring.holder.SpringHolder;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.HashMap;
 import java.util.Map;
 

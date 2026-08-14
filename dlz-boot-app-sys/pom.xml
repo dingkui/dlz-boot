@@ -6,10 +6,10 @@
     <parent>
         <groupId>top.dlzio</groupId>
         <artifactId>dlz-boot</artifactId>
-        <version>6.6.7</version>
+        <version>7.0.0</version>
     </parent>
     <artifactId>dlz-boot-app-sys</artifactId>
-    <version>6.6.7</version><!--RootVer-->
+    <version>7.0.0</version><!--RootVer-->
     <packaging>jar</packaging>
     <dependencies>
         <dependency>
@@ -32,12 +32,6 @@
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-jackson</artifactId>
             <version>${jjwt.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>io.springfox</groupId>
-            <artifactId>springfox-core</artifactId>
-            <version>${springfox-core.version}</version>
-            <scope>provided</scope>
         </dependency>
 
         <!-- ftpUtil用到-->

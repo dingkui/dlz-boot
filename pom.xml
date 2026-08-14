@@ -6,45 +6,45 @@
     <parent>
         <groupId>top.dlzio</groupId>
         <artifactId>dlz.parent</artifactId>
-        <version>6.6.3.4</version>
+        <version>7.0.0</version>
+        <relativePath>../dlz.parent/pom.xml</relativePath>
     </parent>
     <artifactId>dlz-boot</artifactId>
-    <version>6.6.7</version><!--RootVer-->
+    <version>7.0.0</version><!--RootVer-->
     <packaging>pom</packaging>
     <properties>
-        <java.version>1.8</java.version>
+        <java.version>17</java.version>
 
         <!-- DLZ 内部模块版本 -->
         <dlz-spring.version>6.6.5</dlz-spring.version>
-        <dlz-db.version>7.1.0</dlz-db.version>
-        <dlz-boot.version>6.6.7</dlz-boot.version>
+        <dlz-db.version>8.0.0</dlz-db.version>
+        <dlz-boot.version>7.0.0</dlz-boot.version>
         <dlz-kit.version>6.6.5-2</dlz-kit.version>
 
         <!-- Boot base 依赖版本 -->
-        <commons-fileupload.version>1.6.0</commons-fileupload.version>
-        <javax-annotation-api.version>1.3.2</javax-annotation-api.version>
-        <druid-spring-boot-starter.version>1.2.16</druid-spring-boot-starter.version>
-        <jsoup.version>1.12.1</jsoup.version>
+        <commons-fileupload.version>1.5</commons-fileupload.version>
+        <jakarta-annotation-api.version>2.1.1</jakarta-annotation-api.version>
+        <druid-spring-boot-starter.version>1.2.23</druid-spring-boot-starter.version>
+        <jsoup.version>1.17.2</jsoup.version>
         <qrcode.version>1.0</qrcode.version>
 
         <!-- App 模块依赖版本 -->
-        <springfox-core.version>2.10.5</springfox-core.version>
         <easy-captcha.version>1.6.2</easy-captcha.version>
-        <sqlite-jdbc.version>3.41.2.2</sqlite-jdbc.version>
+        <sqlite-jdbc.version>3.45.1.0</sqlite-jdbc.version>
         <velocity.version>1.7</velocity.version>
-        <hutool.version>5.7.20</hutool.version>
+        <hutool.version>5.8.46</hutool.version>
 
-        <!-- Swagger 插件版本 -->
-        <knife4j-openapi3-spring-boot-starter.version>4.4.0</knife4j-openapi3-spring-boot-starter.version>
-        <knife4j-annotations.version>2.0.9</knife4j-annotations.version>
+        <!-- Swagger 插件版本（knife4j 4.x / springdoc / SB3） -->
+        <knife4j-openapi3-spring-boot-starter.version>4.5.0</knife4j-openapi3-spring-boot-starter.version>
+        <knife4j-annotations.version>4.5.0</knife4j-annotations.version>
 
         <!-- 工具库版本 -->
-        <easyexcel.version>2.2.11</easyexcel.version>
-        <swagger.version>1.6.11</swagger.version>
+        <easyexcel.version>4.0.3</easyexcel.version>
+        <swagger-annotations-jakarta.version>2.2.20</swagger-annotations-jakarta.version>
         <jjwt.version>0.12.5</jjwt.version>
 
         <!-- 插件版本 -->
-        <spring-boot-maven-plugin.version>2.6.2</spring-boot-maven-plugin.version>
+        <spring-boot-maven-plugin.version>3.3.13</spring-boot-maven-plugin.version>
     </properties>
     <modules>
         <module>dlz-boot-base</module>

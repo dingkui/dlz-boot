@@ -8,7 +8,7 @@ import com.dlz.kit.util.ExceptionUtils;
 import com.dlz.kit.util.StringUtils;
 import com.dlz.spring.holder.SpringHolder;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.HashMap;
 import java.util.Map;
 

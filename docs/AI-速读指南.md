@@ -31,7 +31,7 @@ Controller (继承 BaseController)
     ↓ 调用
 Service (可选，复杂业务才需要)
     ↓ 使用
-DLZ-DB (DB.Pojo/DB.Sql/DB.Jdbc)
+DLZ-DB (DB.pojo/DB.Sql/DB.Jdbc)
     ↓ 访问
 Database (MySQL/SQLite)
 ```
@@ -62,7 +62,7 @@ public class UserController extends BaseController {
     // 分页查询
     @GetMapping("/page")
     public R<Page<User>> page(User user, Query query) {
-        Page<User> pages = DB.Pojo.select(User.class)
+        Page<User> pages = DB.pojo.selectWrapper(User.class)
             .like(StringUtil.isNotBlank(user.getName()), User::getName, user.getName())
             .eq(user.getStatus() != null, User::getStatus, user.getStatus())
             .page(query.getCurrent(), query.getSize())
@@ -73,13 +73,13 @@ public class UserController extends BaseController {
     // 新增/修改
     @PostMapping("/submit")
     public R submit(@Valid @RequestBody User user) {
-        return R.status(DB.Pojo.insertOrUpdate(user));
+        return R.status(DB.pojo.insertOrUpdate(user));
     }
     
     // 删除（自动逻辑删除）
     @PostMapping("/remove")
     public R remove(@RequestParam String ids) {
-        return R.status(DB.Pojo.delete(User.class)
+        return R.status(DB.pojo.deleteWrapper(User.class)
             .in(User::getId, ids)
             .execute() > 0);
     }
@@ -97,9 +97,9 @@ public class UserServiceImpl implements IUserService {
     public boolean submit(User user) {
         // 复杂业务逻辑
         if (user.getId() == null) {
-            return DB.Pojo.insert(user) > 0;
+            return DB.pojo.insert(user) > 0;
         } else {
-            return DB.Pojo.updateById(user) > 0;
+            return DB.pojo.updateById(user) > 0;
         }
     }
 }
@@ -110,7 +110,7 @@ public class UserServiceImpl implements IUserService {
 ### 心智模型
 
 ```
-DB.Pojo     —— 有 Bean 的 CRUD（首选）
+DB.pojo     —— 有 Bean 的 CRUD（首选）
 DB.Table    —— 动态表名（无 Bean 或分表）
 DB.Jdbc     —— 一行原生 SQL，占位符 ?
 DB.Sql      —— 预设/复杂 SQL，占位符 #{}
@@ -122,7 +122,7 @@ DB.Dynamic  —— 数据源切换作用域
 
 | 入口 | 场景 | 占位符 |
 |---|---|---|
-| `DB.Pojo.select(T.class)` | 简单 CRUD | 条件构造器 |
+| `DB.pojo.selectWrapper(T.class)` | 简单 CRUD | 条件构造器 |
 | `DB.Table.select("t_202401")` | 运行时表名查询 | 条件构造器 |
 | `DB.Jdbc.select("SELECT ... WHERE x=?", v)` | 一次性 SQL | `?` |
 | `DB.Sql.select("key.xxx")` | 预设 SQL / 复杂 SQL | `#{key}` |
@@ -159,8 +159,8 @@ DB.Dynamic  —— 数据源切换作用域
 
 ### 硬约束（AI 必须遵守）
 
-1. **无 Mapper / DAO**：不写 `@Mapper`、不 `@Autowired UserDao` / `UserMapper`。CRUD 直接 `DB.Pojo.*`。
-2. **无 Wrapper 类**：不写 `new LambdaQueryWrapper<>()` / `new QueryWrapper<>()`。用链式 `DB.Pojo.select(...)`。
+1. **无 Mapper / DAO**：不写 `@Mapper`、不 `@Autowired UserDao` / `UserMapper`。CRUD 直接 `DB.pojo.*`。
+2. **无 Wrapper 类**：不写 `new LambdaQueryWrapper<>()` / `new QueryWrapper<>()`。用链式 `DB.pojo.selectWrapper(...)`。
 3. **无 `selectById` / `selectList` 等 MP 方法**：它们不存在。
 4. **占位符不可混用**：`DB.Jdbc` 用 `?`；`DB.Sql` / `sql(...)` 用 `#{key}`；旧 `apply(...)` 用 `{0}`（新代码请用 `sql`）。
 5. **`queryList()` 返回 `List<ResultMap>`，不是 `List<Bean>`**。要 Bean 用 `queryBeanList()` 或 `queryList(Class)`。
@@ -226,7 +226,7 @@ download(file, response)     // 文件下载
 
 1. **创建 Entity** - 继承 `BaseEntity`，添加业务字段
 2. **创建 Controller** - 继承 `BaseController`，实现 CRUD
-3. **简单业务** - Controller 直接使用 `DB.Pojo`
+3. **简单业务** - Controller 直接使用 `DB.pojo`
 4. **复杂业务** - 创建 Service 层封装业务逻辑
 5. **需要 VO** - 创建 VO 和 Wrapper 进行数据转换
 
@@ -269,7 +269,7 @@ DigestUtil      // 加密工具
 
 ## 注意事项
 
-1. **简单 CRUD** - Controller 直接用 DB.Pojo，无需 Service
+1. **简单 CRUD** - Controller 直接用 DB.pojo，无需 Service
 2. **复杂业务** - 创建 Service 层，使用 @Transactional
 3. **逻辑删除** - Entity 有 deleted 字段自动启用
 4. **分页查询** - 使用 `.page(pageNum, pageSize).queryBeanPage()`

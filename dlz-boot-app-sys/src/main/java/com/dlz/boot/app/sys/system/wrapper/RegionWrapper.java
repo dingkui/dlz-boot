@@ -25,7 +25,9 @@ public class RegionWrapper extends BaseEntityWrapper<Region, RegionVO> {
 	public RegionVO entityVO(Region region) {
 		RegionVO regionVO = Objects.requireNonNull(BeanUtil.copy(region, RegionVO.class));
 		Region parentRegion = RegionCache.getByCode(region.getParentCode());
-		regionVO.setParentName(parentRegion.getName());
+		if(parentRegion != null){
+			regionVO.setParentName(parentRegion.getName());
+		}
 		return regionVO;
 	}
 

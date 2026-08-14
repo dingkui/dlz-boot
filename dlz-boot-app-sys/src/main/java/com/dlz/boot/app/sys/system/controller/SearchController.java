@@ -67,7 +67,7 @@ public class SearchController extends BaseController {
         if (!StringUtils.isBlank(postName)) {
             postPojoQuery.like(Post::getPostName, postName);
         }
-        return R.data(PostWrapper.build().pageVO(postPojoQuery.queryBeanPage()));
+        return R.data(PostWrapper.build().pageVO(postPojoQuery.page()));
     }
 
 }

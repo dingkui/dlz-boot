@@ -4,7 +4,7 @@ import com.dlz.boot.app.sys.system.entity.Role;
 import com.dlz.boot.app.sys.system.vo.RoleVO;
 import com.dlz.kit.util.tree.TreeComm;
 
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 import java.util.List;
 
 /**

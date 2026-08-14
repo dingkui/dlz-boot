@@ -70,6 +70,6 @@ public class DictCache {
      * @return Dict
      */
     public static Dict getById(Long id) {
-        return SysCacheEnums.DICT.get("byId:"+id, () -> DB.Pojo.selectW(Dict.class).eq(Dict::getId, id).queryBean());
+        return SysCacheEnums.DICT.get("byId:"+id, () -> DB.pojo.selectWrapper(Dict.class).eq(Dict::getId, id).queryBean());
     }
 }
