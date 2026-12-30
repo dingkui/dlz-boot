@@ -1,0 +1,35 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: #f3f6fa; color: #192e45; font: 15px/1.6 system-ui, sans-serif }
+main { width: min(680px, 94vw); margin: 6vh auto }
+header, strong, .row, label { display: flex; align-items: center; gap: 12px }
+header, .row { justify-content: space-between }
+header { margin: 0 4px 24px }
+strong { font-size: 17px }
+b { background: #16644e; color: white; width: 32px; line-height: 32px; text-align: center; border-radius: 10px }
+a { text-decoration: none; color: #16644e }
+a:hover { text-decoration: underline }
+section { padding: clamp(18px, 5vw, 36px); background: white; border: 1px solid #dce4eb; border-radius: 18px; box-shadow: 0 8px 36px #243c5010 }
+h1 { margin: 0; font-size: 26px }
+p, footer, #count, #page { color: #536579; font-size: 14px }
+p { margin: 8px 0 24px }
+footer { padding-top: 18px; text-align: center; font-size: 13px }
+button, select, input { font: inherit; border: 1px solid #ccd6e0; border-radius: 8px; padding: 8px 13px; color: inherit; background: white }
+button, select { cursor: pointer; font-size: 14px; flex-shrink: 0 }
+button:hover:not(:disabled) { background: #eff4f6 }
+button:disabled { opacity: .45; cursor: default }
+.primary { background: #16644e; color: white; border-color: #16644e }
+.primary:hover:not(:disabled) { background: #0f503d }
+#login { justify-content: flex-start; flex-wrap: wrap }
+#add { margin-bottom: 24px }
+#title, label { flex: 1; min-width: 0; overflow-wrap: anywhere }
+ul { list-style: none; padding: 0; margin: 16px 0 0 }
+li { border-top: 1px solid #e2e8ee; padding: 15px 0 }
+li button { padding: 4px 6px; border-color: transparent; color: #16644e }
+li .remove, #error { color: #ad3240 }
+input[type=checkbox] { margin: 0; accent-color: #16644e; width: 18px; height: 18px; flex-shrink: 0 }
+input:checked + span { text-decoration: line-through; color: #617385 }
+#pages { margin-top: 12px }
+#error:empty { display: none }
+#error { margin: 16px 0 0 }
+@media(max-width: 440px) { .row { gap: 4px } header a { font-size: 13px } }

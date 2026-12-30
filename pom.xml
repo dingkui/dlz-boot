@@ -1,87 +1,388 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <parent>
-        <groupId>top.dlzio</groupId>
-        <artifactId>dlz.parent</artifactId>
-        <version>7.0.0</version>
-        <relativePath>../dlz.parent/pom.xml</relativePath>
-    </parent>
+    <groupId>top.dlzio</groupId>
     <artifactId>dlz-boot</artifactId>
     <version>7.0.0</version><!--RootVer-->
     <packaging>pom</packaging>
+    <name>dlz-boot</name>
+    <url>https://github.com/dingkui/dlz-boot</url>
+    <description>DLZ Boot 基础框架：Core 契约、Web 基座、可选 Addon、内置 App 与多版本 Spring Boot starter（主线 3.3 / 4.0，按需兼容 2.7）。</description>
     <properties>
         <java.version>17</java.version>
-
-        <!-- DLZ 内部模块版本 -->
-        <dlz-spring.version>6.6.5</dlz-spring.version>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <spring-boot.version>3.3.13</spring-boot.version>
+        <dlz-kit.version>6.8.0</dlz-kit.version>
+        <jedis.version>5.0.2</jedis.version>
         <dlz-db.version>8.0.0</dlz-db.version>
-        <dlz-boot.version>7.0.0</dlz-boot.version>
-        <dlz-kit.version>6.6.5-2</dlz-kit.version>
-
-        <!-- Boot base 依赖版本 -->
-        <commons-fileupload.version>1.5</commons-fileupload.version>
-        <jakarta-annotation-api.version>2.1.1</jakarta-annotation-api.version>
-        <druid-spring-boot-starter.version>1.2.23</druid-spring-boot-starter.version>
-        <jsoup.version>1.17.2</jsoup.version>
-        <qrcode.version>1.0</qrcode.version>
-
-        <!-- App 模块依赖版本 -->
-        <easy-captcha.version>1.6.2</easy-captcha.version>
-        <sqlite-jdbc.version>3.45.1.0</sqlite-jdbc.version>
-        <velocity.version>1.7</velocity.version>
-        <hutool.version>5.8.46</hutool.version>
-
-        <!-- Swagger 插件版本（knife4j 4.x / springdoc / SB3） -->
-        <knife4j-openapi3-spring-boot-starter.version>4.5.0</knife4j-openapi3-spring-boot-starter.version>
-        <knife4j-annotations.version>4.5.0</knife4j-annotations.version>
-
-        <!-- 工具库版本 -->
-        <easyexcel.version>4.0.3</easyexcel.version>
-        <swagger-annotations-jakarta.version>2.2.20</swagger-annotations-jakarta.version>
+        <knife4j.version>4.5.0</knife4j.version>
+        <swagger.annotations.version>2.2.20</swagger.annotations.version>
         <jjwt.version>0.12.5</jjwt.version>
-
-        <!-- 插件版本 -->
-        <spring-boot-maven-plugin.version>3.3.13</spring-boot-maven-plugin.version>
     </properties>
     <modules>
-        <module>dlz-boot-base</module>
-        <module>dlz-boot-app-sys</module>
-        <module>dlz-boot-app-demo</module>
-        <module>dlz-boot-app-develop</module>
-        <module>dlz-boot-plugin-swagger</module>
+        <module>core/core</module>
+        <module>core/web</module>
+        <module>starters/dlz-boot3-starter</module>
+        <module>app/sys</module>
+        <module>addon/swagger</module>
+        <module>starters/dlz-boot4-starter</module>
+        <module>starters/dlz-boot4-starter/sys</module>
+        <module>starters/dlz-boot4-starter/swagger</module>
     </modules>
+    <dependencyManagement>
+        <dependencies>
+            <!-- DLZ 模块及配套组件版本由根 POM 统一管理。 -->
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-boot-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-boot-web</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-boot2-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-boot3-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-boot4-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-boot-app-sys</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-boot4-app-sys</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-boot-plugin-swagger</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-boot4-plugin-swagger</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-kit</artifactId>
+                <version>${dlz-kit.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-json-jackson</artifactId>
+                <version>${dlz-kit.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-redis</artifactId>
+                <version>${dlz-kit.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-caller-mybatis</artifactId>
+                <version>${dlz-kit.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-caller-mybatis-spring-boot-starter</artifactId>
+                <version>${dlz-kit.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-db-core</artifactId>
+                <version>${dlz-db.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>top.dlzio</groupId>
+                <artifactId>dlz-db-spring-boot-starter</artifactId>
+                <version>${dlz-db.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>redis.clients</groupId>
+                <artifactId>jedis</artifactId>
+                <version>${jedis.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>commons-lang</groupId>
+                <artifactId>commons-lang</artifactId>
+                <version>2.6</version>
+            </dependency>
+            <dependency>
+                <groupId>io.swagger</groupId>
+                <artifactId>swagger-annotations</artifactId>
+                <version>1.6.14</version>
+            </dependency>
+            <dependency>
+                <groupId>io.swagger.core.v3</groupId>
+                <artifactId>swagger-annotations-jakarta</artifactId>
+                <version>${swagger.annotations.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jsoup</groupId>
+                <artifactId>jsoup</artifactId>
+                <version>1.17.2</version>
+            </dependency>
+            <dependency>
+                <groupId>comlib.util</groupId>
+                <artifactId>qrcode</artifactId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>easyexcel</artifactId>
+                <version>4.0.3</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-api</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-impl</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-jackson</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.hutool</groupId>
+                <artifactId>hutool-all</artifactId>
+                <version>5.8.46</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.whvcse</groupId>
+                <artifactId>easy-captcha</artifactId>
+                <version>1.6.2</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-fileupload</groupId>
+                <artifactId>commons-fileupload</artifactId>
+                <version>1.5</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.xiaoymin</groupId>
+                <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
+                <version>${knife4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.xiaoymin</groupId>
+                <artifactId>knife4j-openapi3-ui</artifactId>
+                <version>${knife4j.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
     <dependencies>
         <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <scope>test</scope>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
         </dependency>
-        <!-- MySql -->
         <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
-            <scope>test</scope>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
-        <!-- logs -->
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-api</artifactId>
-        </dependency>
-        <!-- logs -->
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <scope>provided</scope>
-        </dependency>
     </dependencies>
+    <profiles>
+        <!-- Boot 2 仅按需构建。主线模块不依赖兼容包。 -->
+        <profile>
+            <id>boot2</id>
+            <modules>
+                <module>starters/dlz-boot2-starter</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>demo</id>
+            <modules>
+                <module>demo</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>test</id>
+            <modules>
+                <module>demo</module>
+                <module>test</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>jdk21</id>
+            <properties>
+                <java.version>21</java.version>
+            </properties>
+        </profile>
+        <profile>
+            <id>central-publish</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.9.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>central</publishingServerId>
+                            <excludeArtifacts>
+                                <excludeArtifact>dlz-boot-demos</excludeArtifact>
+                                <excludeArtifact>dlz-boot-app-demo</excludeArtifact>
+                                <excludeArtifact>dlz-boot-demo-admin</excludeArtifact>
+                                <excludeArtifact>dlz-boot2-demo-admin</excludeArtifact>
+                                <excludeArtifact>dlz-boot4-demo-admin</excludeArtifact>
+                                <excludeArtifact>dlz-boot-tests</excludeArtifact>
+                                <excludeArtifact>dlz-boot-starter-tests</excludeArtifact>
+                                <excludeArtifact>dlz-boot-app-isolation-test</excludeArtifact>
+                                <excludeArtifact>dlz-boot3-starter-test</excludeArtifact>
+                                <excludeArtifact>dlz-boot4-starter-test</excludeArtifact>
+                            </excludeArtifacts>
+                            <autoPublish>true</autoPublish>
+                            <waitUntil>published</waitUntil>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-javadoc-plugin</artifactId>
+                        <version>3.6.0</version>
+                        <configuration>
+                            <source>${java.version}</source>
+                            <additionalJOptions>
+                                <additionalJOption>-Xdoclint:none</additionalJOption>
+                            </additionalJOptions>
+                            <encoding>UTF-8</encoding>
+                            <charset>UTF-8</charset>
+                            <docencoding>UTF-8</docencoding>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>attach-javadocs</id>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <version>3.2.4</version>
+                        <executions>
+                            <execution>
+                                <id>sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.10.1</version>
+                    <configuration>
+                        <parameters>true</parameters>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.1.2</version>
+                </plugin>
+                <plugin>
+                    <artifactId>maven-install-plugin</artifactId>
+                    <version>3.1.2</version>
+                </plugin>
+                <plugin>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>3.3.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring-boot.version}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.0</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-deploy-plugin</artifactId>
+                <version>2.8</version>
+            </plugin>
+        </plugins>
+    </build>
+    <licenses>
+        <license>
+            <name>Apache License 2.0</name>
+            <url>http://www.apache.org/licenses/LICENSE-2.0</url>
+        </license>
+    </licenses>
+    <scm>
+        <url>https://github.com/dingkui/dlz-boot</url>
+        <connection>scm:git:https://github.com/dingkui/dlz-boot.git</connection>
+        <developerConnection>scm:git:https://github.com/dingkui/dlz-boot.git</developerConnection>
+    </scm>
+    <developers>
+        <developer>
+            <id>dk1983</id>
+            <name>dingkui</name>
+            <email>59461202@qq.com</email>
+        </developer>
+    </developers>
     <distributionManagement>
         <repository>
             <id>nexus-sw</id>
@@ -94,48 +395,6 @@
             <url>https://maven.chan3d.com/repository/dlz-snapshots/</url>
         </snapshotRepository>
     </distributionManagement>
-    <build>
-        <plugins>
-            <!-- 打包时跳过测试 -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.1.2</version>
-                <configuration>
-                    <skip>true</skip>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-deploy-plugin</artifactId>
-                <version>2.8</version>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.10.1</version>
-                <configuration>
-                    <source>${java.version}</source>
-                    <target>${java.version}</target>
-                    <encoding>UTF-8</encoding>
-                    <compilerArgs>
-                        <arg>-parameters</arg>
-                    </compilerArgs>
-                </configuration>
-            </plugin>
-        </plugins>
-        <resources>
-            <resource>
-                <directory>src/main/resources</directory>
-            </resource>
-            <resource>
-                <directory>src/main/java</directory>
-                <includes>
-                    <include>**/*.xml</include>
-                </includes>
-            </resource>
-        </resources>
-    </build>
     <repositories>
         <!--阿里云仓库-->
         <repository>

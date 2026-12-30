@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>top.dlzio</groupId>
+        <artifactId>dlz-boot-starter-tests</artifactId>
+        <version>7.0.0</version>
+    </parent>
+    <artifactId>dlz-boot3-starter-test</artifactId>
+    <properties>
+        <boot.major>3</boot.major>
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>top.dlzio</groupId>
+            <artifactId>dlz-boot3-starter</artifactId>
+        </dependency>
+    </dependencies>
+</project>

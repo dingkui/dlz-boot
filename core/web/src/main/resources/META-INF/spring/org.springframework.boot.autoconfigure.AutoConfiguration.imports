@@ -1,0 +1,8 @@
+com.dlz.boot.base.auth.config.AuthAutoConfiguration
+com.dlz.boot.base.config.error.DlzExecutorConfiguration
+com.dlz.boot.base.file.config.DlzUploadConfiguration
+com.dlz.boot.base.log.config.DlzErrorMvcAutoConfiguration
+com.dlz.boot.base.log.config.DlzLogToolAutoConfiguration
+com.dlz.boot.base.log.db.DlzLogDbAutoConfiguration
+com.dlz.boot.base.lookup.LookupAutoConfiguration
+com.dlz.boot.cache.DlzCacheAutoConfiguration

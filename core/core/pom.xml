@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>top.dlzio</groupId>
+        <artifactId>dlz-boot</artifactId>
+        <version>7.0.0</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+    <artifactId>dlz-boot-core</artifactId>
+    <description>DLZ Boot 通用业务契约。Spring Boot 3 和 4 共享，不依赖 Servlet、数据库和应用实现。</description>
+    <dependencies>
+        <dependency>
+            <groupId>top.dlzio</groupId>
+            <artifactId>dlz-kit</artifactId>
+        </dependency>
+        <!-- 保留 TokenUser.infos (Kv) 的大小写无关键语义。 -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-core</artifactId>
+        </dependency>
+    </dependencies>
+</project>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>top.dlzio</groupId>
+        <artifactId>dlz-boot-demos</artifactId>
+        <version>7.0.0</version>
+    </parent>
+    <artifactId>dlz-boot-app-demo</artifactId>
+    <description>示例业务与 SQLite 初始化数据。运行时由宿主选择 starter、数据源和权限实现。</description>
+    <dependencies>
+        <!-- 仅依赖公共 API 编译。宿主无需继承编译时的 Boot 版本或引入 SYS。 -->
+        <dependency>
+            <groupId>top.dlzio</groupId>
+            <artifactId>dlz-boot3-starter</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>top.dlzio</groupId>
+            <artifactId>dlz-db-core</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.swagger.core.v3</groupId>
+            <artifactId>swagger-annotations-jakarta</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+</project>

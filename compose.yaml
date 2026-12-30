@@ -1,0 +1,10 @@
+services:
+  demo:
+    build:
+      context: .
+      target: ${DEMO_TARGET:-demo}
+      args:
+        BOOT_MAJOR: "${BOOT_MAJOR:-3}"
+    image: dlz-boot-demo:boot${BOOT_MAJOR:-3}
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-18730}:8080"

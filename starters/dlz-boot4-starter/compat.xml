@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Boot 3 直接编译共享源码。仅为 Boot 4 在模块的 target 下生成适配副本。 -->
+<project name="boot-api">
+    <target name="boot4">
+        <sync todir="${dest}" overwrite="true">
+            <fileset dir="${src}" includes="**/*.java"/>
+        </sync>
+        <replace dir="${dest}" includes="**/*.java" encoding="UTF-8">
+            <replacefilter token="org.springframework.boot.autoconfigure.web.servlet.error." value="org.springframework.boot.webmvc.autoconfigure.error."/>
+            <replacefilter token="org.springframework.boot.web.servlet.error." value="org.springframework.boot.webmvc.error."/>
+            <replacefilter token="import com.fasterxml.jackson.databind.annotation.JsonSerialize;" value="import tools.jackson.databind.annotation.JsonSerialize;"/>
+            <replacefilter token="import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;" value="import tools.jackson.databind.ser.std.ToStringSerializer;"/>
+            <replacefilter token="org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc" value="org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc"/>
+            <replacefilter token="org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration" value="org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration"/>
+            <replacefilter token="ServerProperties" value="WebProperties"/>
+            <replacefilter token="TaskExecutorCustomizer" value="ThreadPoolTaskExecutorCustomizer"/>
+            <replacefilter token="TaskSchedulerCustomizer" value="ThreadPoolTaskSchedulerCustomizer"/>
+        </replace>
+    </target>
+</project>

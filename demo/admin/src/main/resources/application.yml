@@ -1,0 +1,38 @@
+server:
+  address: 127.0.0.1
+  port: 1870@boot.major@
+spring:
+  application:
+    name: dlz-boot@boot.major@-demo
+  datasource:
+    url: "jdbc:sqlite::memory:"
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:db/sys.sql,classpath:db/code-templates.sql,classpath:db/demo.sql
+dlz:
+  boot:
+    log:
+      db-enabled: false
+    app:
+      code:
+        enabled: true
+      sys:
+        auth-captcha-length: 0
+    jwt:
+      state: true
+    swagger:
+      enable: true
+      title: DLZ Boot @boot.major@ Demo
+      version: "@dlz.boot.version@"
+      description: "系统模块 → 授权接口 → 获取认证令牌。登录后在文档授权中填写 bearer 空格加 infos.access_token。"
+      dockers:
+        - "com.dlz.example.app.demo.controller 业务示例"
+    secure:
+      skip-url:
+        - /doc.html
+        - /v3/api-docs
+        - /v3/api-docs/**
+        - /swagger-ui.html
+        - /swagger-ui/**

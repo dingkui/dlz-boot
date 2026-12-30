@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<configuration scan="false" scanPeriod="60 seconds" debug="false">
-    <contextName>${APP_NAME}</contextName>
-    <include resource="log/include.xml"/>
-    <logger name="com.dlz.boot.DemoApplication" level="info" additivity="true"/>
-    <logger name="com.dlz.boot.app.demo" level="info" additivity="true"/>
-
-</configuration>

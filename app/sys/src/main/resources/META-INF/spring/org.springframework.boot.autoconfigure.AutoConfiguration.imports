@@ -1,0 +1,4 @@
+com.dlz.boot.app.comm.lookup.SysLookupAutoConfiguration
+com.dlz.boot.app.comm.secure.config.DlzSecureConfiguration
+com.dlz.boot.base.config.SysAutoConfiguration
+com.dlz.boot.app.sys.ge.code.CodeAutoConfiguration

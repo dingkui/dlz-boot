@@ -1,0 +1,45 @@
+#dlz配置
+dlz:
+  boot:
+    app:
+      sys:
+        auth-captcha-length: 0
+    log:
+      fw: info
+      app: warn
+      root: warn
+      sql: info
+      error-log: false
+    #jackson配置
+    jackson:
+      #null自动转空值
+      null-to-empty: true
+      #大数字自动转字符串
+      big-num-to-string: true
+      #支持text文本请求,与报文加密同时开启
+      support-text-plain: false
+    #xss配置
+    xss:
+      enabled: true
+      skip-url:
+        - /ma-desk/notice/submit
+        - /scene-portal/rest/api/*/saveJson
+    #安全框架配置
+    secure:
+      #接口放行
+      skip-url:
+        - /v3/api-docs/**
+        - /s/**
+        - /test/**
+        - /favicon.ico
+    #本地文件上传
+    file:
+      remote-mode: true
+      upload-domain: http://localhost:8999
+      remote-path: /usr/share/nginx/html
+    jwt:
+      access-token-validity: 604800
+    ga:
+      enable: true
+      host: "${HOST}"
+      apply-sites: chan3d.com

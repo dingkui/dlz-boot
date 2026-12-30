@@ -1,0 +1,25 @@
+**
+!pom.xml
+!core
+!addon
+!app
+!starters
+!demo
+!test
+**/target
+# The local target takes only the selected executable host.
+!demo/admin/target
+demo/admin/target/*
+!demo/admin/target/dlz-boot-demo-admin-*.jar
+!test/boot[24]/target
+test/boot[24]/target/*
+!test/boot[24]/target/dlz-boot[24]-demo-admin-*.jar
+**/*-sources.jar
+**/*-javadoc.jar
+**/.*
+**/*.iml
+**/logs
+**/*.db
+**/*.sqlite*
+**/*.key
+**/*.pem

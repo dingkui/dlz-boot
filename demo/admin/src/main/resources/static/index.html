@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>团队待办 · DLZ Boot @boot.major@</title>
+  <link rel="stylesheet" href="/tasks.css">
+  <script src="/tasks.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <strong><b>✓</b> DLZ Boot @boot.major@</strong>
+      <a href="/doc.html" target="_blank" rel="noopener">Knife4j 接口文档 ↗</a>
+    </header>
+    <section>
+      <div class="row">
+        <h1>团队待办</h1>
+        <button id="logout" hidden>退出登录</button>
+      </div>
+      <p id="notice" role="status">选择一个演示账号，体验 SYS 登录和按钮权限。</p>
+      <div id="login" class="row">
+        <button class="primary" id="admin">管理员登录</button>
+        <button id="reader">只读成员登录</button>
+      </div>
+      <div id="workspace" hidden>
+        <form id="add" class="row">
+          <input id="title" aria-label="新待办" placeholder="添加一项待办" maxlength="100" required>
+          <button class="primary">添加</button>
+        </form>
+        <div class="row">
+          <select id="filter" aria-label="筛选状态">
+            <option value="">全部状态</option>
+            <option value="false">未完成</option>
+            <option value="true">已完成</option>
+          </select>
+          <span id="count"></span>
+        </div>
+        <ul id="tasks"></ul>
+        <div class="row" id="pages">
+          <button id="previous">上一页</button>
+          <span id="page"></span>
+          <button id="next">下一页</button>
+        </div>
+      </div>
+      <p role="alert" id="error"></p>
+    </section>
+    <footer>Spring Boot @project.parent.version@ · SYS · SQLite 内存库，重启后恢复初始数据</footer>
+  </main>
+  <template id="task">
+    <li class="row">
+      <label><input type="checkbox"><span></span></label>
+      <button class="edit">编辑</button>
+      <button class="remove">删除</button>
+    </li>
+  </template>
+</body>
+</html>

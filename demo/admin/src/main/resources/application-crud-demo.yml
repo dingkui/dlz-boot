@@ -1,0 +1,5 @@
+# Opt-in anonymous address book, isolated in the same disposable in-memory database.
+spring:
+  sql:
+    init:
+      schema-locations: classpath:db/sys.sql,classpath:db/code-templates.sql,classpath:db/demo.sql,classpath:crud-demo.sql

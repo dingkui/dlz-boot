@@ -1,0 +1,35 @@
+# 引入与 Spring Boot 主版本对应的 DLZ Swagger 插件后，将所需配置合并到 application.yml。
+dlz:
+  boot:
+    swagger:
+      enable: true
+      title: 订单服务
+      description: 按系统模块和业务包分组。登录后在授权设置中填写 bearer 空格加令牌。
+      version: "1.0.0"
+      # 每项为“包名 分组名”，同名合并。SYS 自带“系统模块”，不用手工配置。
+      dockers:
+        - "com.example.order.admin 后台接口"
+        - "com.example.order.api 前端接口"
+      # 不使用 dockers 时，可以用 base-packages: [com.example] 限定默认业务分组。
+      base-path: ["/**"]
+      exclude-path: ["/internal/**"]
+      # 文档访问认证，与调试接口所需的 jwt-auth 独立。启用时需同时提供账号和密码。
+      basic:
+        enable: true
+        username: "${DLZ_DOC_USER}"
+        password: "${DLZ_DOC_PASSWORD}"
+      authorization-api-key:
+        name: jwt-auth
+        key-name: jwt-auth
+        pass-as: header
+    # 使用 DLZ Base 登录拦截器时放行文档路径，文档仍由上面的 Basic 认证保护。
+    # 业务项目应与已有 skip-url 列表合并，保留原来的其他配置。
+    secure:
+      skip-url:
+        - /doc.html
+        - /v3/api-docs
+        - /v3/api-docs/**
+        - /v3/api-docs.yaml
+        - /v3/api-docs.yaml/**
+        - /swagger-ui.html
+        - /swagger-ui/**

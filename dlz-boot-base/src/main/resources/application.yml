@@ -1,6 +1,0 @@
-# 主配置文件
-spring:
-  profiles:
-    active: dev
-  application:
-    name: dlz-boot

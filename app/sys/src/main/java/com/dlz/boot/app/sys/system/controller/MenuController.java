@@ -1,0 +1,261 @@
+package com.dlz.boot.app.sys.system.controller;
+
+import com.dlz.boot.app.comm.constant.Const;
+import com.dlz.boot.app.sys.auth.aspect.AuthFun;
+import com.dlz.boot.base.auth.annotation.PreAuth;
+import com.dlz.boot.app.sys.system.cache.SysCache;
+import com.dlz.boot.app.sys.system.cache.SysCacheEnums;
+import com.dlz.boot.app.sys.system.entity.Menu;
+import com.dlz.boot.app.sys.system.entity.TopMenu;
+import com.dlz.boot.app.sys.system.service.IMenuService;
+import com.dlz.boot.app.sys.system.vo.CheckedTreeVO;
+import com.dlz.boot.app.sys.system.vo.GrantTreeVO;
+import com.dlz.boot.app.sys.system.vo.MenuVO;
+import com.dlz.boot.app.sys.system.wrapper.MenuWrapper;
+import com.dlz.boot.base.api.BaseController;
+import com.dlz.boot.base.api.Kv;
+import com.dlz.boot.base.api.R;
+import com.dlz.boot.base.auth.model.TokenUser;
+import com.dlz.boot.base.auth.util.AuthUtil;
+import com.dlz.db.DB;
+import com.dlz.kit.util.StringUtils;
+import com.dlz.kit.util.tree.TreeComm;
+import io.swagger.annotations.*;
+import lombok.AllArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.Parameter;
+
+import jakarta.validation.Valid;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * 控制器
+ *
+ * @author dk
+ */
+@RestController
+@AllArgsConstructor
+@SuppressWarnings("unchecked")
+@RequestMapping(Const.AppName.SYSTEM_NAME + "/menu")
+@Api(value = "菜单", tags = "菜单")
+public class MenuController extends BaseController {
+
+	private final IMenuService menuService;
+
+	/**
+	 * 详情
+	 */
+	@GetMapping("/detail")
+	@PreAuth(AuthFun.IS_ADMINISTRATOR)
+	@ApiOperation(value = "详情", notes = "传入menu")
+	public R<MenuVO> detail(Menu menu) {
+		Menu detail = DB.pojo.selectWrapper((Class<Menu>)menu.getClass()).auto(menu).queryBean();
+		return R.data(MenuWrapper.build().entityVO(detail));
+	}
+
+	/**
+	 * 列表
+	 */
+	@GetMapping("/list")
+	@ApiImplicitParams({
+		@ApiImplicitParam(name = "code", value = "菜单编号", paramType = "query", dataType = "string"),
+		@ApiImplicitParam(name = "name", value = "菜单名称", paramType = "query", dataType = "string")
+	})
+	@PreAuth(AuthFun.IS_ADMINISTRATOR)
+	@ApiOperation(value = "列表", notes = "传入menu")
+	public R<List<MenuVO>> list(@Parameter(hidden = true) @RequestParam Map<String, Object> menu) {
+		List<Menu> list = DB.pojo.selectWrapper(Menu.class).auto(menu).orderByAsc(Menu::getSort).queryBeanList();
+		return R.data(MenuWrapper.build().listNodeVO(list));
+	}
+
+	/**
+	 * 懒加载列表
+	 */
+	@GetMapping("/lazy-list")
+	@ApiImplicitParams({
+		@ApiImplicitParam(name = "code", value = "菜单编号", paramType = "query", dataType = "string"),
+		@ApiImplicitParam(name = "name", value = "菜单名称", paramType = "query", dataType = "string")
+	})
+	@PreAuth(AuthFun.IS_ADMINISTRATOR)
+	@ApiOperation(value = "懒加载列表", notes = "传入menu")
+	public R<List<MenuVO>> lazyList(Long parentId, @Parameter(hidden = true) @RequestParam Map<String, Object> menu) {
+		List<MenuVO> list = menuService.lazyList(parentId, menu);
+		return R.data(MenuWrapper.build().listNodeLazyVO(list));
+	}
+
+	/**
+	 * 菜单列表
+	 */
+	@GetMapping("/menu-list")
+	@ApiImplicitParams({
+		@ApiImplicitParam(name = "code", value = "菜单编号", paramType = "query", dataType = "string"),
+		@ApiImplicitParam(name = "name", value = "菜单名称", paramType = "query", dataType = "string")
+	})
+	@PreAuth(AuthFun.IS_ADMINISTRATOR)
+	@ApiOperation(value = "菜单列表", notes = "传入menu")
+	public R<List<MenuVO>> menuList(@Parameter(hidden = true) @RequestParam Map<String, Object> menu) {
+		List<Menu> list = DB.pojo.selectWrapper(Menu.class).auto(menu).eq(Menu::getCategory, 1).orderByAsc(Menu::getSort).queryBeanList();
+		return R.data(MenuWrapper.build().listNodeVO(list));
+	}
+
+	/**
+	 * 懒加载菜单列表
+	 */
+	@GetMapping("/lazy-menu-list")
+	@ApiImplicitParams({
+		@ApiImplicitParam(name = "code", value = "菜单编号", paramType = "query", dataType = "string"),
+		@ApiImplicitParam(name = "name", value = "菜单名称", paramType = "query", dataType = "string")
+	})
+	@PreAuth(AuthFun.IS_ADMINISTRATOR)
+	@ApiOperation(value = "懒加载菜单列表", notes = "传入menu")
+	public R<List<MenuVO>> lazyMenuList(Long parentId, @Parameter(hidden = true) @RequestParam Map<String, Object> menu) {
+		List<MenuVO> list = menuService.lazyMenuList(parentId, menu);
+		return R.data(MenuWrapper.build().listNodeLazyVO(list));
+	}
+
+	/**
+	 * 新增或修改
+	 */
+	@PostMapping("/submit")
+	@PreAuth(AuthFun.IS_ADMINISTRATOR)
+	@ApiOperation(value = "新增或修改", notes = "传入menu")
+	public R<?> submit(@Valid @RequestBody Menu menu) {
+		if (menuService.submit(menu)) {
+			SysCacheEnums.MENU.clear();
+			SysCacheEnums.USER.clear();
+			// 返回懒加载树更新节点所需字段
+			Kv kv = Kv.create().set("id", String.valueOf(menu.getId()));
+			return R.data(kv);
+		}
+		return R.fail("操作失败");
+	}
+
+	/**
+	 * 删除
+	 */
+	@PostMapping("/remove")
+	@PreAuth(AuthFun.IS_ADMINISTRATOR)
+	@ApiOperation(value = "删除", notes = "传入ids")
+	public R<?> remove(@ApiParam(value = "主键集合", required = true) @RequestParam String ids) {
+		SysCacheEnums.MENU.clear();
+		SysCacheEnums.USER.clear();
+		return R.status(menuService.removeMenu(ids));
+	}
+
+	/**
+	 * 前端菜单数据
+	 */
+	@GetMapping("/routes")
+	@ApiOperation(value = "前端菜单数据", notes = "前端菜单数据")
+	public R<List<MenuVO>> routes(Long topMenuId) {
+        TokenUser user=AuthUtil.getUser();
+        List<MenuVO> list = menuService.routes((user == null) ? null : user.getRoleId(), topMenuId);
+		return R.data(list);
+	}
+
+	/**
+	 * 前端按钮数据
+	 */
+	@GetMapping("/buttons")
+	@ApiOperation(value = "前端按钮数据", notes = "前端按钮数据")
+	public R<List<MenuVO>> buttons() {
+        TokenUser user=AuthUtil.getUser();
+		List<MenuVO> list = menuService.buttons(user.getRoleId());
+		return R.data(list);
+	}
+	/**
+	 * 前端按钮数据
+	 */
+	@GetMapping("/rights")
+	@ApiOperation(value = "前端权限数据", notes = "前端权限数据")
+	public R<List<String>> rights() {
+		return R.data(menuService.rights());
+	}
+
+	/**
+	 * 获取菜单树形结构
+	 */
+	@GetMapping("/tree")
+	@ApiOperation(value = "树形结构", notes = "树形结构")
+	public R<List<TreeComm>> tree() {
+		return R.data(menuService.tree("1"));
+	}
+
+	/**
+	 * 获取权限分配树形结构
+	 */
+	@GetMapping("/grant-tree")
+	@ApiOperation(value = "权限分配树形结构", notes = "权限分配树形结构")
+	public R<GrantTreeVO> grantTree() {
+        TokenUser user=AuthUtil.getUser();
+		GrantTreeVO vo = new GrantTreeVO();
+		vo.setMenu(menuService.tree(null));
+		vo.setDataScope(menuService.grantDataScopeTree(user));
+		vo.setApiScope(menuService.grantApiScopeTree(user));
+		return R.data(vo);
+	}
+
+	/**
+	 * 获取权限分配树形结构
+	 */
+	@GetMapping("/role-tree-keys")
+	@ApiOperation(value = "角色所分配的树", notes = "角色所分配的树")
+	public R<CheckedTreeVO> roleTreeKeys(String roleIds) {
+		CheckedTreeVO vo = new CheckedTreeVO();
+		vo.setMenu(menuService.roleTreeKeys(roleIds));
+		vo.setDataScope(menuService.dataScopeTreeKeys(roleIds));
+		vo.setApiScope(menuService.apiScopeTreeKeys(roleIds));
+		return R.data(vo);
+	}
+
+	/**
+	 * 获取顶部菜单树形结构
+	 */
+	@GetMapping("/grant-top-tree")
+	@ApiOperation(value = "顶部菜单树形结构", notes = "顶部菜单树形结构")
+	public R<GrantTreeVO> grantTopTree() {
+		GrantTreeVO vo = new GrantTreeVO();
+		vo.setMenu(menuService.tree("1"));
+		return R.data(vo);
+	}
+
+	/**
+	 * 获取顶部菜单树形结构
+	 */
+	@GetMapping("/top-tree-keys")
+	@ApiOperation(value = "顶部菜单所分配的树", notes = "顶部菜单所分配的树")
+	public R<CheckedTreeVO> topTreeKeys(String topMenuIds) {
+		CheckedTreeVO vo = new CheckedTreeVO();
+		vo.setMenu(menuService.topTreeKeys(topMenuIds));
+		return R.data(vo);
+	}
+
+	/**
+	 * 顶部菜单数据
+	 */
+	@GetMapping("/top-menu")
+	@ApiOperation(value = "顶部菜单数据", notes = "顶部菜单数据")
+	public R<List<TopMenu>> topMenu() {
+        TokenUser user=AuthUtil.getUser();
+		if (StringUtils.isEmpty(user)) {
+			return null;
+		}
+		List<TopMenu> list = DB.pojo.selectWrapper(TopMenu.class).setAllowFullQuery(true).orderByAsc(TopMenu::getSort).queryBeanList();
+		return R.data(list);
+	}
+
+	/**
+	 * 获取配置的角色权限
+	 */
+	@GetMapping("auth-routes")
+	@ApiOperation(value = "菜单的角色权限")
+	public R<List<Kv>> authRoutes() {
+        TokenUser user=AuthUtil.getUser();
+		if (StringUtils.isEmpty(user)) {
+			return null;
+		}
+		return R.data(SysCache.authRoutes(user.getRoleId()));
+	}
+
+}

@@ -6,4 +6,6 @@ logs
 caches
 *.iml
 .idea
+/.openidea/
 pom.xml.versionsBackup
+/docs/old/

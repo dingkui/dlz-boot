@@ -1,0 +1,86 @@
+package com.dlz.boot.base.log.model;
+
+import com.dlz.kit.util.DateUtil;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.io.Serializable;
+import java.util.Date;
+
+/**
+ * logApi、logError、logUsual父类
+ *
+ * @author dk
+ */
+@Data
+public class LogAbstract implements Serializable {
+
+	protected static final long serialVersionUID = 1L;
+
+	/**
+	 * 主键id
+	 */
+	@JsonSerialize(using = ToStringSerializer.class)
+	protected Long id;
+
+    /** 请求关联标识只保留在事件内，无需变更历史表结构。 */
+    protected transient String traceId;
+	/**
+	 * 服务ID
+	 */
+	protected String serviceId;
+	/**
+	 * 服务器 ip
+	 */
+	protected String serverIp;
+	/**
+	 * 服务器名
+	 */
+	protected String serverHost;
+	/**
+	 * 环境
+	 */
+	protected String env;
+	/**
+	 * 操作IP地址
+	 */
+	protected String remoteIp;
+	/**
+	 * 用户代理
+	 */
+	protected String userAgent;
+	/**
+	 * 请求URI
+	 */
+	protected String requestUri;
+	/**
+	 * 操作方式
+	 */
+	protected String method;
+	/**
+	 * 方法类
+	 */
+	protected String methodClass;
+	/**
+	 * 方法名
+	 */
+	protected String methodName;
+	/**
+	 * 操作提交的数据
+	 */
+	protected String params;
+	/**
+	 * 创建人
+	 */
+	protected String createBy;
+	/**
+	 * 创建时间
+	 */
+	@DateTimeFormat(pattern = DateUtil.PATTERN_DATETIME)
+	@JsonFormat(pattern = DateUtil.PATTERN_DATETIME)
+	protected Date createTime;
+
+}

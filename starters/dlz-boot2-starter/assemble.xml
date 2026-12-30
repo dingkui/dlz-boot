@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="dlz-boot2-starter">
+    <target name="assemble">
+        <property name="java.out" location="${out}/generated-sources/boot2"/>
+        <property name="resources.out" location="${out}/generated-resources/boot2"/>
+        <property name="imports" value="META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports"/>
+
+        <!-- 每次从主线重新同步，包括没有 clean 的增量构建。只改 target 中的副本。 -->
+        <sync todir="${java.out}" overwrite="true">
+            <fileset dir="${root}/core/core/src/main/java" includes="**/*.java"/>
+            <fileset dir="${root}/core/web/src/main/java" includes="**/*.java"/>
+            <fileset dir="${root}/app/sys/src/main/java" includes="**/*.java"/>
+            <fileset dir="${root}/addon/swagger/src/main/java" includes="**/*.java"/>
+        </sync>
+        <replace dir="${java.out}" includes="**/*.java" encoding="UTF-8">
+            <replacefilter token="jakarta.servlet." value="javax.servlet."/>
+            <replacefilter token="jakarta.validation." value="javax.validation."/>
+            <replacefilter token="org.springdoc.core.models.GroupedOpenApi" value="org.springdoc.core.GroupedOpenApi"/>
+        </replace>
+
+        <sync todir="${resources.out}" overwrite="true">
+            <fileset dir="${root}/core/web/src/main/resources" excludes="${imports}"/>
+            <fileset dir="${root}/app/sys/src/main/resources" excludes="${imports}"/>
+            <fileset dir="${root}/addon/swagger/src/main/resources" excludes="${imports}"/>
+        </sync>
+        <!-- 不让后一个模块的同名清单覆盖前一个。缺少任一清单时构建失败。 -->
+        <fail message="缺少 Boot 2 合并所需的自动配置清单，请检查共享模块目录。">
+            <condition>
+                <not>
+                    <and>
+                        <available file="${root}/core/web/src/main/resources/${imports}"/>
+                        <available file="${root}/app/sys/src/main/resources/${imports}"/>
+                        <available file="${root}/addon/swagger/src/main/resources/${imports}"/>
+                    </and>
+                </not>
+            </condition>
+        </fail>
+        <mkdir dir="${resources.out}/META-INF/spring"/>
+        <concat destfile="${resources.out}/${imports}" encoding="UTF-8" fixlastline="yes" eol="lf">
+            <filelist dir="${root}">
+                <file name="core/web/src/main/resources/${imports}"/>
+                <file name="app/sys/src/main/resources/${imports}"/>
+                <file name="addon/swagger/src/main/resources/${imports}"/>
+            </filelist>
+        </concat>
+    </target>
+</project>
